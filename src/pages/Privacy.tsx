@@ -16,6 +16,7 @@ type Section = {
     headers: string[];
     rows: string[][];
   };
+  afterTable?: (string | ReactNode)[];
 };
 
 const details: Detail[] = [
@@ -52,9 +53,46 @@ const sections: Section[] = [
       "Billing/payment metadata: plan, transaction references and payer details handled by our payment processor. We do not store card numbers.",
       "Support communications: messages you send us.",
       "Meeting recordings and transcripts: when you use Ubik's meeting capture, our desktop application records meeting audio and/or video via our recording subprocessor, which transcribes the meeting. Recordings and transcripts are streamed to our backend, stored, and processed by AI models to produce summaries, action items and operational insight.",
-      "Ingested customer content: where a customer connects integrations, we ingest content from Google Workspace (Gmail/Drive), Slack, and Zoho ERP - for example purchase orders, invoices, contracts, inventory and CRM data, and the personal data contained within them. Ubik acts as a processor for this content.",
+      "Ingested customer content: where a customer connects integrations, we ingest content from Google Workspace (Gmail, Google Calendar, Contacts and Drive), Microsoft 365 (Outlook mail, calendar and contacts), Slack, and Zoho ERP - for example purchase orders, invoices, contracts, inventory and CRM data, and the personal data contained within them. Gmail, Google Calendar and Contacts are accessed through Aurinko, our email and calendar API provider. Ubik acts as a processor for this content.",
       "Data collected automatically: product/usage analytics via PostHog, application/session data necessary to operate the service, and device/security data for managed workforce devices.",
       "LLM prompts and outputs: to deliver AI features, customer content is sent as prompts to large language models and the outputs are returned and stored."
+    ]
+  },
+  {
+    title: "3a. Google user data",
+    paragraphs: [
+      "When you connect your Google account, ubik uses your Google data to do the job you asked it to do. Here is what that means, item by item."
+    ],
+    table: {
+      headers: ["What", "What ubik does with it"],
+      rows: [
+        ["Gmail messages and attachments", "Reads them to show your inbox, sort what needs action, pull out tasks and draft replies for you to review."],
+        ["Sending mail", "Sends an email only when you click Send."],
+        ["Mailbox changes", "Marks read or unread, archives, labels or saves a draft in Gmail only when you do it in ubik."],
+        ["Google Calendar", "Shows your meetings, prepares pre-reads, and creates or deletes an event only when you schedule or cancel a meeting."],
+        ["Contacts and Other contacts", "Shows names and photos next to your mail. Read-only: ubik never creates, edits or deletes a contact."],
+        ["Profile and email address", "Signs you in and shows who you are."]
+      ]
+    },
+    afterTable: [
+      "Your Google data is shown only to you and your organisation's ubik workspace. We never sell it and never use it for advertising.",
+      "We do not use Google user data to develop, improve or train AI or machine-learning models, ours or anyone else's.",
+      "People at ubik do not read your Google data, except with your consent for a specific request such as support, for security investigations, or where the law requires it.",
+      "We keep it while your account is connected. You can disconnect in Settings, or at myaccount.google.com/permissions. Synced Google data is deleted within 7 days of a disconnect or a deletion request. To ask for deletion, use the deletion form or write to founders@theubik.com.",
+      "We reach Gmail, Google Calendar and Contacts through Aurinko, our email and calendar API provider. Google data is also processed by our hosting provider (Google Cloud) and the AI processors in section 7, only to provide these features.",
+      "Outlook users connect mail, calendar and contacts through Microsoft Graph, with the same uses and limits.",
+      <>
+        ubik&apos;s use and transfer to any other app of information received from Google APIs will adhere to the{" "}
+        <a
+          href="https://developers.google.com/terms/api-services-user-data-policy"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-primary-text underline underline-offset-4"
+        >
+          Google API Services User Data Policy
+        </a>
+        , including the Limited Use requirements.
+      </>
     ]
   },
   {
@@ -102,7 +140,7 @@ const sections: Section[] = [
     paragraphs: [
       "We share personal data with vendors that help us deliver the service, with our cloud infrastructure provider, and with professional advisers or authorities where legally required. We do not sell personal data.",
       "Our current list of subprocessors is published on our subprocessor page and on our Trust Center. We notify customers of changes per our DPA: 30-day advance notice.",
-      "Primary infrastructure is Google Cloud Platform. AI processing is performed by Anthropic and OpenAI, accessed via OpenRouter, with embeddings by Voyage AI. Recording/transcription is performed by Recall.ai. See the subprocessor list for the full set."
+      "Primary infrastructure is Google Cloud Platform. AI processing is performed by Anthropic and OpenAI, accessed via OpenRouter, with embeddings by Voyage AI. Gmail, Google Calendar and Contacts are accessed through Aurinko. Recording/transcription is performed by Recall.ai. See the subprocessor list for the full set."
     ]
   },
   {
@@ -222,7 +260,7 @@ export default function Privacy() {
       />
       <main className="container-page section-y">
         <article className="mx-auto max-w-4xl">
-          <p className="text-sm font-medium text-muted-foreground">Version 1.0 — effective on publication</p>
+          <p className="text-sm font-medium text-muted-foreground">Version 1.1, effective 6 December 2026</p>
           <h1 className="mt-3 text-5xl font-semibold">Privacy Notice</h1>
           <p className="mt-6 text-lg leading-8 text-muted-foreground">
             This notice explains how Ubik handles personal data across our website, app, desktop product, and customer workflows.
@@ -238,7 +276,7 @@ export default function Privacy() {
           </div>
 
           <div className="mt-12 flex flex-col gap-10">
-            {sections.map(({ title, paragraphs, bullets, table }) => (
+            {sections.map(({ title, paragraphs, bullets, table, afterTable }) => (
               <section key={title}>
                 <h2 className="text-2xl font-semibold">{title}</h2>
                 <div className="mt-4 grid gap-3 leading-7 text-muted-foreground">
@@ -254,6 +292,13 @@ export default function Privacy() {
                   ) : null}
                 </div>
                 {table ? <LegalTable table={table} /> : null}
+                {afterTable ? (
+                  <div className="mt-5 grid gap-3 leading-7 text-muted-foreground">
+                    {afterTable.map((item, index) => (
+                      <p key={typeof item === "string" ? item : `after-${index}`}>{item}</p>
+                    ))}
+                  </div>
+                ) : null}
               </section>
             ))}
           </div>

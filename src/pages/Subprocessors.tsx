@@ -25,6 +25,12 @@ const subprocessors: Subprocessor[] = [
     location: "India (asia-south1) and United States (us-central1)"
   },
   {
+    name: "Aurinko",
+    purpose: "Email and calendar API provider (Gmail, Google Calendar, Contacts, Outlook)",
+    data: "Mailbox, calendar and contact content (customer content)",
+    location: "United States"
+  },
+  {
     name: "Google Workspace",
     purpose: "Identity provider (SSO) and Gmail/Drive ingestion",
     data: "User identifiers and customer content",

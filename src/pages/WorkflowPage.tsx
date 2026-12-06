@@ -1,7 +1,8 @@
-import { Link, Navigate, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowRightIcon, CheckIcon } from "@phosphor-icons/react";
 import { DiscussButton } from "@/components/landing/DiscussButton";
+import NotFound from "@/pages/NotFound";
 import { PageShell } from "@/components/landing/PageShell";
 import { WorkflowRun } from "@/components/landing/WorkflowRun";
 import { WorkflowVisual } from "@/components/landing/WorkflowVisuals";
@@ -16,7 +17,7 @@ import { isWorkflowSlug, workflowPath, workflowSlugs, type WorkflowCopy } from "
 export default function WorkflowPage() {
   const { slug } = useParams();
   const { t } = useTranslation();
-  if (!isWorkflowSlug(slug)) return <Navigate to="/workflows" replace />;
+  if (!isWorkflowSlug(slug)) return <NotFound />;
 
   const item = t(`workflows.items.${slug}`, { returnObjects: true }) as WorkflowCopy;
   const label = (key: string, values?: Record<string, number>) => t(`workflows.labels.${key}`, values);
@@ -38,7 +39,7 @@ export default function WorkflowPage() {
         <section className="container-page grid gap-12 py-16 sm:py-24 lg:grid-cols-[1fr_1fr] lg:items-center">
           <div>
             <p className="text-[12.5px] font-medium text-muted-foreground">
-              <Link to="/workflows" className="hover:underline">{label("all")}</Link>
+              <Link to="/workflows/" className="hover:underline">{label("all")}</Link>
               <span aria-hidden className="mx-1.5 text-border-strong">/</span>
               {item.audience}
             </p>

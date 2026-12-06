@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
-import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 import { DotLoader } from "@/components/landing/DotLoader";
 import { trackEvent } from "@/lib/posthog";
 
@@ -18,6 +18,7 @@ const GoogleWorkspaceAdminGuide = lazy(() => import("@/pages/GoogleWorkspaceAdmi
 const Workflows = lazy(() => import("@/pages/Workflows"));
 const WorkflowPage = lazy(() => import("@/pages/WorkflowPage"));
 const Demo = lazy(() => import("@/pages/Demo"));
+const NotFound = lazy(() => import("@/pages/NotFound"));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -70,28 +71,21 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/try" element={<Try />} />
-          <Route path="/privacy" element={<Privacy />} />
-          <Route path="/privacy-policy" element={<Privacy />} />
-          <Route path="/privacy-policy.html" element={<Privacy />} />
           <Route path="/legal/privacy" element={<Privacy />} />
           <Route path="/legal/subprocessors" element={<Subprocessors />} />
           <Route path="/legal/cookies" element={<Cookies />} />
           <Route path="/terms-of-service" element={<Terms />} />
-          <Route path="/terms-of-service.html" element={<Terms />} />
           <Route path="/security" element={<SecurityMemo />} />
           <Route path="/platform" element={<HowItWorks />} />
-          <Route path="/learn" element={<Navigate to="/platform" replace />} />
-          <Route path="/how-it-works" element={<Navigate to="/platform" replace />} />
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/workflows" element={<Workflows />} />
           <Route path="/workflows/:slug" element={<WorkflowPage />} />
           <Route path="/demo" element={<Demo />} />
-          <Route path="/trade-notes" element={<Navigate to="/blog" replace />} />
           <Route path="/download" element={<Download />} />
           <Route path="/google-workspace-admin-guide" element={<GoogleWorkspaceAdminGuide />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<Blog />} />
-          <Route path="*" element={<Index />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
         <RevealApp />
       </Suspense>

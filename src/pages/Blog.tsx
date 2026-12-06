@@ -10,6 +10,7 @@ import {
 import { AiMonitorLayerArticle } from "@/components/blog/AiMonitorLayerVisuals";
 import { MarginLeakArticle } from "@/components/blog/MarginLeakVisuals";
 import { DecisionTreeTable, OriginFlowMap, OriginPortraitRail, TariffDifferentialMatrix } from "@/components/blog/OriginRouletteVisuals";
+import NotFound from "@/pages/NotFound";
 import { PageShell } from "@/components/landing/PageShell";
 import { SharePostPanel } from "@/components/landing/SharePostPanel";
 import { MarginBleedFigure, MonitorGateFigure, OriginRouletteFigure } from "@/components/landing/iso-scenes/scenes";
@@ -176,7 +177,7 @@ function TradeNotesNewsletter({ source }: { source: string }) {
           </div>
           <p className="text-xs leading-5 text-muted-foreground">
             We use your email to send Trade Notes and product-relevant operator updates. You can unsubscribe any time. Read Ubik&apos;s{" "}
-            <Link to="/legal/privacy" className="font-medium text-primary underline-offset-4 hover:underline">
+            <Link to="/legal/privacy/" className="font-medium text-primary underline-offset-4 hover:underline">
               Privacy Notice
             </Link>
             {" "}and Loops&apos;{" "}
@@ -216,7 +217,7 @@ function ArticleShell({ post, children }: ArticleShellProps) {
     publisher: {
       "@type": "Organization",
       name: "Ubik",
-      url: "https://theubik.com"
+      url: "https://theubik.com/"
     },
     mainEntityOfPage: post.canonical,
     url: post.canonical,
@@ -235,7 +236,7 @@ function ArticleShell({ post, children }: ArticleShellProps) {
       />
       <JsonLd data={jsonLd} />
       <main className="trade-notes-article container-page section-y">
-        <Link to="/blog" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
+        <Link to="/blog/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeftIcon aria-hidden /> Trade Notes
         </Link>
         <article className="mt-10 grid gap-10 xl:grid-cols-[minmax(0,1fr)_16rem] xl:items-start">
@@ -462,32 +463,6 @@ function ArticleBody({ post }: { post: BlogPost }) {
   return <TemplatePlaceholder template={post.template} />;
 }
 
-function BlogNotFound() {
-  return (
-    <PageShell>
-      <Seo
-        title="Trade Note not found | Ubik"
-        description="The requested Ubik Trade Note could not be found."
-        canonical="https://theubik.com/blog"
-      />
-      <main className="trade-notes-empty container-page section-y">
-        <Link to="/blog" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
-          <ArrowLeftIcon aria-hidden /> Trade Notes
-        </Link>
-        <div className="mt-10 max-w-2xl border bg-card p-6">
-          <h1 className="mt-4 text-4xl font-semibold">This Trade Note is not published</h1>
-          <p className="mt-5 text-base leading-8 text-muted-foreground">
-            The blog route is live, but this slug does not match a published Ubik Trade Note.
-          </p>
-          <Link to="/blog" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary">
-            Back to Trade Notes <ArrowRightIcon aria-hidden />
-          </Link>
-        </div>
-      </main>
-    </PageShell>
-  );
-}
-
 function CategoryTab({ to, active, children }: { to: string; active: boolean; children: React.ReactNode }) {
   return (
     <Link
@@ -525,7 +500,7 @@ export default function Blog() {
   const selected = slug ? getBlogPostBySlug(slug) : null;
 
   if (slug && !selected) {
-    return <BlogNotFound />;
+    return <NotFound />;
   }
 
   if (selected) {
@@ -551,23 +526,23 @@ export default function Blog() {
       <Seo
         title="Ubik Trade Notes"
         description="Buyer strategy notes on food trade operations, sourcing, reviewed automation, and the operator layer above existing systems."
-        canonical="https://theubik.com/blog"
+        canonical="https://theubik.com/blog/"
       />
       <main className="trade-notes-page">
         <section className="border-b border-border">
           <div className="container-page pt-16 pb-10 sm:pt-24 sm:pb-12">
             <h1 className="home-display">Trade Notes</h1>
             <nav aria-label="Trade Notes categories" className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <CategoryTab to="/blog" active={activeCategory === null}>All notes</CategoryTab>
+              <CategoryTab to="/blog/" active={activeCategory === null}>All notes</CategoryTab>
               {topCategories.map((parent) => (
                 <div key={parent.slug} className="flex flex-wrap items-center gap-2">
-                  <CategoryTab to={`/blog?category=${parent.slug}`} active={activeCategory === parent.slug}>
+                  <CategoryTab to={`/blog/?category=${parent.slug}`} active={activeCategory === parent.slug}>
                     {parent.label}
                   </CategoryTab>
                   {blogCategories
                     .filter((category) => category.parent === parent.slug)
                     .map((category) => (
-                      <CategoryLabel key={category.slug} to={`/blog?category=${category.slug}`} active={activeCategory === category.slug}>
+                      <CategoryLabel key={category.slug} to={`/blog/?category=${category.slug}`} active={activeCategory === category.slug}>
                         {category.label}
                       </CategoryLabel>
                     ))}
@@ -587,7 +562,7 @@ export default function Blog() {
               return (
                 <Link
                   key={post.slug}
-                  to={`/blog/${post.slug}`}
+                  to={`/blog/${post.slug}/`}
                   className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-[box-shadow,border-color] hover:border-border-strong hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <div className="border-b border-border bg-background">
@@ -617,7 +592,7 @@ export default function Blog() {
         ) : (
           <div className="rounded-xl border border-border bg-card p-6 sm:p-8">
             <h2 className="text-2xl font-semibold">{categoryMetadata?.emptyState}</h2>
-            <Link to="/blog" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary">
+            <Link to="/blog/" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary">
               View published notes <ArrowRightIcon aria-hidden />
             </Link>
           </div>

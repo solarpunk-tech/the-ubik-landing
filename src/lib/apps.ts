@@ -1,4 +1,3 @@
-import { DRIVE, SHEETS } from "@/components/landing/DocumentVersions";
 import type { WorkflowSlug } from "@/lib/workflows";
 
 const composio = (slug: string) => `https://logos.composio.dev/api/${slug}`;
@@ -8,14 +7,14 @@ export const appIcons: Record<string, string> = {
   Gmail: "/logos/gmail.svg",
   Outlook: "/logos/outlook.svg",
   WhatsApp: "/logos/whatsapp.svg",
-  Zoho: "https://www.google.com/s2/favicons?domain=zoho.com&sz=64",
-  Excel: "https://www.google.com/s2/favicons?domain=office.com&sz=64",
-  Slack: composio("slack"),
-  "Google Sheets": SHEETS,
-  "Google Drive": DRIVE,
+  Zoho: "/logos/zoho.png",
+  Excel: "/logos/excel.svg",
+  Slack: "/logos/slack.svg",
+  "Google Sheets": "/logos/google-sheets.svg",
+  "Google Drive": "/logos/google-drive.svg",
   "Google Docs": composio("googledocs"),
   "Google Calendar": composio("googlecalendar"),
-  SharePoint: composio("share_point"),
+  SharePoint: "/logos/sharepoint.svg",
   "Microsoft Teams": composio("microsoft_teams"),
   NetSuite: composio("netsuite"),
   Odoo: composio("odoo"),
@@ -34,9 +33,9 @@ export const appIcons: Record<string, string> = {
   ClickUp: composio("clickup"),
   Zoom: composio("zoom"),
   Calendly: composio("calendly"),
-  BigQuery: "https://www.google.com/s2/favicons?domain=cloud.google.com&sz=64",
-  "Business Central": "https://www.google.com/s2/favicons?domain=dynamics.microsoft.com&sz=64",
-  Exa: "https://www.google.com/s2/favicons?domain=exa.ai&sz=64",
+  BigQuery: "/logos/bigquery.png",
+  "Business Central": "/logos/business-central.png",
+  Exa: "/logos/exa.png",
   Maersk: "/integrations/MAERSK-B.CO.svg",
   WeTransfer: composio("wetransfer"),
   Dropbox: composio("dropbox"),

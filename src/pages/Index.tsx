@@ -18,7 +18,6 @@ import {
   SupplierCompareArtifact
 } from "@/components/landing/motion/RunArtifacts";
 import { useInView } from "@/lib/use-in-view";
-import { VisualPanel } from "@/components/landing/VisualPanel";
 import { BlueLattice } from "@/components/landing/BlueLattice";
 import { StatCard } from "@/components/landing/StatCard";
 import { HeroJourney } from "@/components/landing/iso-scenes/HeroJourney";
@@ -173,9 +172,9 @@ function WorkflowLibrary() {
                 onClick={() => trackEvent("workflow_card_clicked", { workflow: slug, location: "home" })}
                 className="group relative isolate flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-[box-shadow,border-color] hover:border-border-strong hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <VisualPanel lattice>
-                  <WorkflowVisual slug={slug} visual={item.visual} className="h-[17.5rem]" />
-                </VisualPanel>
+                <div className="p-2">
+                  <WorkflowVisual slug={slug} visual={item.visual} className="h-[17.5rem] border-0 shadow-none" />
+                </div>
                 <div className="flex flex-1 flex-col p-5">
                   <h3 className="text-lg font-semibold">{item.name}</h3>
                   <p className="mt-2 flex-1 text-sm leading-6 text-muted-foreground">{item.summary}</p>

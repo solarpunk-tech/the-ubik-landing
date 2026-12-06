@@ -48,7 +48,7 @@ export default function WorkflowPage() {
             <DiscussButton location={`workflow_${slug}_hero`} label={item.cta} className="mt-8" />
           </div>
           <div className="home-stage relative">
-            <WorkflowVisual slug={slug} visual={item.visual} className="min-h-[19rem] p-5 text-[13.5px] shadow-2xl" />
+            <WorkflowVisual slug={slug} visual={item.visual} className="min-h-[19rem] p-5 text-[13.5px]" />
           </div>
         </section>
 
@@ -66,7 +66,7 @@ export default function WorkflowPage() {
           <ConnectsTo key={slug} apps={workflowApps[slug]} label={label} />
         </section>
 
-        <section className="border-y border-border bg-card/60">
+        <section className="border-y border-border">
           <div className="container-page py-14 sm:py-20">
             <WorkflowRun slug={slug} steps={item.steps} title={label("steps")} />
           </div>
@@ -115,7 +115,7 @@ export default function WorkflowPage() {
 function AppChip({ name, small = false }: { name: string; small?: boolean }) {
   return (
     <li className={cn("flex items-center gap-2 rounded-lg border border-border bg-card font-medium", small ? "px-2 py-1 text-[12.5px]" : "px-2.5 py-1.5 text-[13px]")}>
-      {appIcons[name] ? <img src={appIcons[name]} alt="" className="size-4 rounded-[3px] object-contain" loading="lazy" /> : null}
+      {appIcons[name] ? <img src={appIcons[name]} alt="" className="size-4 object-contain" loading="lazy" /> : null}
       {name}
     </li>
   );
@@ -135,11 +135,11 @@ function ConnectsTo({ apps, label }: { apps: { core: string[]; more: string[] };
               type="button"
               aria-expanded={open}
               onClick={() => setOpen((value) => !value)}
-              className="flex items-center gap-1.5 rounded-lg border border-dashed border-border-strong px-2.5 py-1.5 text-[13px] font-medium text-primary-text hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="flex items-center gap-1.5 rounded-lg border border-dashed border-border-strong px-2.5 py-1.5 text-[13px] font-medium text-primary-text hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <span className="flex -space-x-1.5" aria-hidden>
+              <span className="flex gap-0.5" aria-hidden>
                 {apps.more.slice(0, 3).map((name) => (
-                  <img key={name} src={appIcons[name]} alt="" className="size-4 rounded-full bg-card object-contain ring-2 ring-card" loading="lazy" />
+                  <img key={name} src={appIcons[name]} alt="" className="size-4 object-contain" loading="lazy" />
                 ))}
               </span>
               {open ? "−" : label("more", { n: apps.more.length })}
@@ -148,7 +148,7 @@ function ConnectsTo({ apps, label }: { apps: { core: string[]; more: string[] };
         ) : null}
       </ul>
       {open ? (
-        <div className="mt-4 rounded-xl border border-border bg-secondary/40 p-4 sm:p-5">
+        <div className="mt-4 rounded-xl border border-border p-4 sm:p-5">
           <p className="flex flex-wrap items-center gap-2 text-[13px] text-muted-foreground">
             <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2 py-0.5 text-[12.5px] font-medium text-foreground">
               <span aria-hidden className="size-2 bg-primary" />

@@ -115,7 +115,9 @@ export default function Pricing() {
         data={{
           "@context": "https://schema.org",
           "@type": "Product",
-          name: "Ubik",
+          name: "ubik",
+          image: "https://theubik.com/og-image.png",
+          brand: { "@type": "Brand", name: "ubik" },
           description: "AI operating workspace for perishable trade operators, priced per workflow with no user or token limit.",
           offers: [
             { "@type": "Offer", name: "First workflow", price: "0", priceCurrency: "USD", description: "One workflow run end to end for a month, free; then priced per workflow with no user or token limit." }

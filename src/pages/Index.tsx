@@ -447,8 +447,7 @@ export default function Index() {
           name: "Ubik",
           applicationCategory: "BusinessApplication",
           description: t("home.hero.definition"),
-          operatingSystem: "Web",
-          offers: { "@type": "Offer", price: "1000", priceCurrency: "USD", url: "https://theubik.com/pricing/" }
+          operatingSystem: "Web"
         }}
       />
       <JsonLd

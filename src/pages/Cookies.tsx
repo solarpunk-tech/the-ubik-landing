@@ -103,7 +103,7 @@ export default function Cookies() {
       <Seo
         title="Cookie & Tracker Inventory | Ubik"
         description="Cookies and similar technologies used across Ubik web properties."
-        canonical="https://theubik.com/legal/cookies"
+        canonical="https://theubik.com/legal/cookies/"
       />
       <main className="container-page section-y">
         <article className="mx-auto max-w-6xl">

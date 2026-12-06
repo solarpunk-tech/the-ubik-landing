@@ -76,7 +76,7 @@ export type WorkflowCopy = {
   visual?: SupplierUpdatesVisual | DocumentCheckVisual | PlanningVisual | PackagingVisual;
 };
 
-export const workflowPath = (slug: WorkflowSlug) => `/workflows/${slug}`;
+export const workflowPath = (slug: WorkflowSlug) => `/workflows/${slug}/`;
 
 export const isWorkflowSlug = (value: string | undefined): value is WorkflowSlug =>
   (workflowSlugs as readonly string[]).includes(value ?? "");

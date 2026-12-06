@@ -51,7 +51,7 @@ export default function Try() {
       <Seo
         title="Try ubik Now | ubik"
         description="Request early access to run one ubik workflow above your existing CRM, programs, ERP, inbox, and sales stack."
-        canonical="https://theubik.com/try"
+        canonical="https://theubik.com/try/"
       />
       <main className="relative overflow-hidden">
         <MatrixField variant="hero" density="medium" seed="try-workflow" />

@@ -22,7 +22,7 @@ export default function HowItWorks() {
       <Seo
         title={t("learn.seo.title")}
         description={t("learn.seo.description")}
-        canonical="https://theubik.com/platform"
+        canonical="https://theubik.com/platform/"
       />
       <main className="overflow-hidden">
         <section className="branded-page-hero relative border-b">

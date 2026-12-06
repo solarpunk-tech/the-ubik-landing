@@ -14,7 +14,7 @@ export function DiscussButton({ location, label, className }: { location: string
   const { t } = useTranslation();
   return (
     <Button asChild size="lg" className={cn("home-primary-action", className)}>
-      <Link to="/demo" onClick={() => trackEvent("cta_clicked", { cta: "discuss_workflow", location })}>
+      <Link to="/demo/" onClick={() => trackEvent("cta_clicked", { cta: "discuss_workflow", location })}>
         {label ?? t("cta.discuss")} <ArrowRightIcon aria-hidden />
       </Link>
     </Button>

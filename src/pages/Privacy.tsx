@@ -218,7 +218,7 @@ export default function Privacy() {
       <Seo
         title="Privacy Notice | Ubik"
         description="How Ubik handles personal data across the website, app, desktop product, and customer workflows."
-        canonical="https://theubik.com/legal/privacy"
+        canonical="https://theubik.com/legal/privacy/"
       />
       <main className="container-page section-y">
         <article className="mx-auto max-w-4xl">

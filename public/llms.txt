@@ -18,10 +18,10 @@ Trade context arrives as email, WhatsApp threads, spreadsheets, PDFs, meetings a
 
 Each workflow has a trigger, the evidence behind it, a reviewed action and a recorded outcome. Coverage for a customer's systems is confirmed during scoping.
 
-- Supplier updates (/workflows/supplier-followups): sends each supplier their open POs as a weekly sheet, chases replies, and reads them back as ETD, ETA, container and B/L changes.
-- Document verification (/workflows/shipment-documents): files supplier documents to their PO, checks invoice, packing list, bill of lading and certificates against each other and the order, and drafts the email that fixes what disagrees.
-- Production planning (/workflows/production-planning): tracks each load in the monthly plan against daily production, computes raw material need, flags loads at risk and sends a weekly plant report.
-- Packaging tracker (/workflows/packaging-quality): turns artwork, dieline, label and carton emails into tasks with an owner and a deadline, and follows them across customer, printer and vendor until closed on evidence.
+- Supplier updates (/workflows/supplier-followups/): sends each supplier their open POs as a weekly sheet, chases replies, and reads them back as ETD, ETA, container and B/L changes.
+- Document verification (/workflows/shipment-documents/): files supplier documents to their PO, checks invoice, packing list, bill of lading and certificates against each other and the order, and drafts the email that fixes what disagrees.
+- Production planning (/workflows/production-planning/): tracks each load in the monthly plan against daily production, computes raw material need, flags loads at risk and sends a weekly plant report.
+- Packaging tracker (/workflows/packaging-quality/): turns artwork, dieline, label and carton emails into tasks with an owner and a deadline, and follows them across customer, printer and vendor until closed on evidence.
 
 ## Who it is for
 

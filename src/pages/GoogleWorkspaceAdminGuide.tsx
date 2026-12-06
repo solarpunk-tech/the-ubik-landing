@@ -154,7 +154,7 @@ export default function GoogleWorkspaceAdminGuide() {
       <Seo
         title="ubik | Google Workspace Setup & Security"
         description="Approve ubik in your Google Workspace Admin console, and see exactly what it accesses and why."
-        canonical="https://theubik.com/google-workspace-admin-guide"
+        canonical="https://theubik.com/google-workspace-admin-guide/"
         image="/og-image.jpg?v=4"
         imageAlt="ubik: Google Workspace setup and security"
       />
@@ -280,11 +280,11 @@ export default function GoogleWorkspaceAdminGuide() {
               <h2 className="text-2xl font-semibold">Security &amp; data handling</h2>
               <p className="mt-2 text-muted-foreground">
                 A summary for security review. Full detail in our{" "}
-                <Link to="/legal/privacy" className="text-primary underline underline-offset-2">
+                <Link to="/legal/privacy/" className="text-primary underline underline-offset-2">
                   Privacy Policy
                 </Link>{" "}
                 and{" "}
-                <Link to="/terms-of-service" className="text-primary underline underline-offset-2">
+                <Link to="/terms-of-service/" className="text-primary underline underline-offset-2">
                   Terms
                 </Link>
                 .

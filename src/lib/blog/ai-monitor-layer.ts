@@ -53,7 +53,7 @@ export const aiMonitorPost: BlogPost = {
   seoTitle: "Why seafood AI needs a monitor layer",
   seoDescription:
     "A Ubik Trade Note on AI monitoring for seafood operators: evidence capture, model disagreement, confidence routing, green amber red review queues, and workflow-safe AI adoption.",
-  canonical: "https://theubik.com/blog/ai-monitor-layer-seafood-trade",
+  canonical: "https://theubik.com/blog/ai-monitor-layer-seafood-trade/",
   author: "Ubik field team",
   readingTime: "13 min read",
   template: "visual-analysis",

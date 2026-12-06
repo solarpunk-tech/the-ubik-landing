@@ -153,7 +153,7 @@ export default function Terms() {
       <Seo
         title="Terms and Conditions | Ubik"
         description="The terms governing access to and use of Ubik."
-        canonical="https://theubik.com/terms-of-service"
+        canonical="https://theubik.com/terms-of-service/"
       />
       <main className="container-page section-y">
         <article className="mx-auto max-w-4xl">

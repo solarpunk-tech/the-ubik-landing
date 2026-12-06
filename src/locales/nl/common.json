@@ -47,7 +47,7 @@
   "step.3.p": "Ubik brengt naar voren wat jou nodig heeft, stelt op wat het kan, en wacht op jouw beslissing voor de rest. Elke actie wordt gelogd; niets gaat de deur uit zonder jouw goedkeuring.",
   "security.h2": "Beveiliging &amp; datagebruik",
   "security.p1": "Ubik vraagt alleen de Google- en Microsoft OAuth-scopes aan die nodig zijn voor de functies die je inschakelt. We verkopen je gegevens niet, we gebruiken ze niet om modellen van derden te trainen, en je kunt toegang op elk moment intrekken via je Google- of Microsoft-accountinstellingen.",
-  "security.p2": "Voor de volledige details over wat we verzamelen, waarom en hoe lang we het bewaren, zie onze <a href=\"/privacy-policy.html\">Privacybeleid</a> en <a href=\"/terms-of-service.html\">Servicevoorwaarden</a>.",
+  "security.p2": "Voor de volledige details over wat we verzamelen, waarom en hoe lang we het bewaren, zie onze <a href=\"/legal/privacy/\">Privacybeleid</a> en <a href=\"/terms-of-service/\">Servicevoorwaarden</a>.",
   "footer.privacy": "Privacybeleid",
   "footer.terms": "Servicevoorwaarden",
   "footer.contact": "Talk to founders",

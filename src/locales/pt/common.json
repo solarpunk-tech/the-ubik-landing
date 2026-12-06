@@ -44,7 +44,7 @@
   "step.3.p": "O Ubik destaca o que precisa da sua atenção, prepara o que consegue e aguarda a sua decisão para o resto. Cada ação fica registada; nada é enviado sem a sua confirmação.",
   "security.h2": "Segurança &amp; utilização de dados",
   "security.p1": "O Ubik solicita apenas os âmbitos OAuth do Google e da Microsoft necessários para as funcionalidades que ativa. Não vendemos os seus dados, não os utilizamos para treinar modelos de terceiros e pode revogar o acesso a qualquer momento nas definições da sua conta Google ou Microsoft.",
-  "security.p2": "Para todos os detalhes sobre o que recolhemos, por que motivo e durante quanto tempo o conservamos, consulte a nossa <a href=\"/privacy-policy.html\">Política de Privacidade</a> e os <a href=\"/terms-of-service.html\">Termos de Utilização</a>.",
+  "security.p2": "Para todos os detalhes sobre o que recolhemos, por que motivo e durante quanto tempo o conservamos, consulte a nossa <a href=\"/legal/privacy/\">Política de Privacidade</a> e os <a href=\"/terms-of-service/\">Termos de Utilização</a>.",
   "footer.privacy": "Política de Privacidade",
   "footer.terms": "Termos de Utilização",
   "footer.contact": "Talk to founders",

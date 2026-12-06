@@ -122,7 +122,7 @@ export default function Subprocessors() {
       <Seo
         title="Subprocessors | Ubik"
         description="Third-party subprocessors used to deliver Ubik services."
-        canonical="https://theubik.com/legal/subprocessors"
+        canonical="https://theubik.com/legal/subprocessors/"
       />
       <main className="container-page section-y">
         <article className="mx-auto max-w-5xl">

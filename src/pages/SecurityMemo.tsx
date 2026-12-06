@@ -131,7 +131,7 @@ export default function SecurityMemo() {
       <Seo
         title="Ubik Security Note for Frozen Food Operators"
         description="A client-facing trust note for frozen food importers, exporters, processors, and their customers."
-        canonical="https://theubik.com/security"
+        canonical="https://theubik.com/security/"
         image="/security/og-image.png"
         imageAlt="Ubik security note preview"
       />
@@ -167,7 +167,7 @@ export default function SecurityMemo() {
 
             <div className="mb-10 flex flex-col gap-3 sm:flex-row">
               <Button asChild>
-                <Link to="/demo">
+                <Link to="/demo/">
                   Review access before onboarding <ArrowRightIcon data-icon="inline-end" />
                 </Link>
               </Button>
@@ -270,9 +270,9 @@ export default function SecurityMemo() {
               <p className="mt-2 text-muted-foreground">
                 SOC 2, GDPR, DPDP and ISO 27001 work is in progress. None of them is certified yet. What we
                 process, where and with whom is set out in the{" "}
-                <Link to="/legal/privacy" className="font-semibold text-primary hover:underline">privacy notice</Link>,{" "}
-                <Link to="/legal/subprocessors" className="font-semibold text-primary hover:underline">subprocessor list</Link> and{" "}
-                <Link to="/legal/cookies" className="font-semibold text-primary hover:underline">cookie notice</Link>.
+                <Link to="/legal/privacy/" className="font-semibold text-primary hover:underline">privacy notice</Link>,{" "}
+                <Link to="/legal/subprocessors/" className="font-semibold text-primary hover:underline">subprocessor list</Link> and{" "}
+                <Link to="/legal/cookies/" className="font-semibold text-primary hover:underline">cookie notice</Link>.
               </p>
             </section>
 
@@ -287,7 +287,7 @@ export default function SecurityMemo() {
                   </p>
                 </div>
                 <Button asChild variant="secondary">
-                  <Link to="/demo">
+                  <Link to="/demo/">
                     Review access before onboarding <ArrowRightIcon data-icon="inline-end" />
                   </Link>
                 </Button>

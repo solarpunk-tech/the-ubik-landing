@@ -53,8 +53,8 @@ const ConnectorsFeature = ({ label, more }: { label: string; more: string }) => 
 );
 
 const desktopApps = [
-  { label: "Mac", href: "/download?os=mac", icon: AppleLogoIcon },
-  { label: "Windows", href: "/download?os=windows", icon: WindowsLogoIcon }
+  { label: "Mac", href: "/download/?os=mac", icon: AppleLogoIcon },
+  { label: "Windows", href: "/download/?os=windows", icon: WindowsLogoIcon }
 ];
 
 const mobileApps: { label: string; icon: typeof AppStoreLogoIcon; href?: string }[] = [
@@ -109,7 +109,7 @@ export default function Pricing() {
       <Seo
         title={t("pricing.seo.title")}
         description={t("pricing.seo.description")}
-        canonical="https://theubik.com/pricing"
+        canonical="https://theubik.com/pricing/"
       />
       <JsonLd
         data={{
@@ -162,7 +162,7 @@ export default function Pricing() {
                 <FeatureList features={enterpriseFeatures} />
                 <div className="grid gap-3">
                   <Button asChild size="lg">
-                    <Link to="/demo" onClick={() => trackEvent("cta_clicked", { cta: "request_demo", location: "pricing_start" })}>
+                    <Link to="/demo/" onClick={() => trackEvent("cta_clicked", { cta: "request_demo", location: "pricing_start" })}>
                       {t("pricing.start.cta")} <ArrowRightIcon data-icon="inline-end" />
                     </Link>
                   </Button>

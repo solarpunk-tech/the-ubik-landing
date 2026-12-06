@@ -379,7 +379,7 @@ function PilotSteps() {
           <div className="flex flex-wrap items-center gap-3">
             <DiscussButton location="pilot" />
             <Button asChild variant="outline" size="lg" className="home-secondary-action">
-              <Link to="/pricing">{t("cta.pricing")}</Link>
+              <Link to="/pricing/">{t("cta.pricing")}</Link>
             </Button>
           </div>
         </div>
@@ -448,7 +448,7 @@ export default function Index() {
           applicationCategory: "BusinessApplication",
           description: t("home.hero.definition"),
           operatingSystem: "Web",
-          offers: { "@type": "Offer", price: "1000", priceCurrency: "USD", url: "https://theubik.com/pricing" }
+          offers: { "@type": "Offer", price: "1000", priceCurrency: "USD", url: "https://theubik.com/pricing/" }
         }}
       />
       <JsonLd
@@ -474,7 +474,7 @@ export default function Index() {
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <DiscussButton location="hero" />
                 <Button asChild variant="outline" size="lg" className="home-secondary-action">
-                  <Link to="/workflows" onClick={() => trackEvent("cta_clicked", { cta: "workflows", location: "hero" })}>
+                  <Link to="/workflows/" onClick={() => trackEvent("cta_clicked", { cta: "workflows", location: "hero" })}>
                     {t("home.hero.example")}
                   </Link>
                 </Button>
@@ -536,7 +536,7 @@ export default function Index() {
                 <h2 className="home-section-title closing-cta-title">{t("home.closing.title")}</h2>
                 <p className="mt-3 text-sm text-muted-foreground">
                   {t("home.closing.pricing")}{" "}
-                  <Link to="/pricing" className="font-semibold text-primary hover:underline">{t("cta.pricing")}</Link>
+                  <Link to="/pricing/" className="font-semibold text-primary hover:underline">{t("cta.pricing")}</Link>
                 </p>
               </div>
               <DiscussButton location="closing" />
@@ -553,7 +553,7 @@ export default function Index() {
             </div>
             <div className="border-l-2 border-primary pl-6 sm:pl-8">
               <h3 className="max-w-2xl text-2xl font-semibold leading-tight sm:text-3xl">{featuredBlogPost.title}</h3>
-              <Link to="/blog" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">{t("home.journal.readLatest")} <ArrowRightIcon /></Link>
+              <Link to="/blog/" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">{t("home.journal.readLatest")} <ArrowRightIcon /></Link>
             </div>
           </div>
         </section>

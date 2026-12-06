@@ -17,7 +17,7 @@ type SharePostPanelProps = {
   url?: string;
 };
 
-export function SharePostPanel({ title, url = "https://theubik.com/blog" }: SharePostPanelProps) {
+export function SharePostPanel({ title, url = "https://theubik.com/blog/" }: SharePostPanelProps) {
   const [expanded, setExpanded] = useState(false);
   const [copied, setCopied] = useState(false);
 

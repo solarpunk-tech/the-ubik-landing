@@ -21,43 +21,65 @@
 [build.processing]
   skip_processing = true
 
+# The homepage has one URL; dist/index.html would otherwise answer at both.
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/terms"
-  to = "/terms-of-service"
+  to = "/terms-of-service/"
+  status = 301
+
+[[redirects]]
+  from = "/terms-of-service.html"
+  to = "/terms-of-service/"
   status = 301
 
 [[redirects]]
   from = "/privacy"
-  to = "/legal/privacy"
+  to = "/legal/privacy/"
+  status = 301
+
+[[redirects]]
+  from = "/privacy-policy"
+  to = "/legal/privacy/"
+  status = 301
+
+[[redirects]]
+  from = "/privacy-policy.html"
+  to = "/legal/privacy/"
   status = 301
 
 # A malformed link somewhere (markdown with the closing paren swallowed into
 # the URL) sent ~44 visits in 90 days to the homepage instead of the policy.
 [[redirects]]
   from = "/privacy-policy)"
-  to = "/legal/privacy"
+  to = "/legal/privacy/"
   status = 301
 
 [[redirects]]
   from = "/ubik-workspace-admin-guide.html"
-  to = "/google-workspace-admin-guide"
+  to = "/google-workspace-admin-guide/"
   status = 301
 
 # Paths from the workbook's proposed sitemap that live under existing URLs,
 # so a link written from that plan still lands on the right page.
 [[redirects]]
   from = "/learn"
-  to = "/platform"
+  to = "/platform/"
   status = 301
 
 [[redirects]]
   from = "/how-it-works"
-  to = "/platform"
+  to = "/platform/"
   status = 301
 
 [[redirects]]
   from = "/trade-notes"
-  to = "/blog"
+  to = "/blog/"
   status = 301
 
 [[redirects]]
@@ -72,16 +94,10 @@
   status = 302
   force = true
 
-# Prerendered routes are served from their own dist/<route>/index.html (files
-# win over this rule). Everything else gets the bare shell, not the
-# prerendered homepage, so an unknown path never shows homepage copy under
-# its own URL.
 [[redirects]]
   from = "/workflows/order-promises"
-  to = "/workflows/production-planning"
+  to = "/workflows/production-planning/"
   status = 301
 
-[[redirects]]
-  from = "/*"
-  to = "/spa.html"
-  status = 200
+# Unknown paths fall through to dist/404.html, which Netlify serves with a 404
+# status. There is deliberately no /* fallback: every real route is prerendered.

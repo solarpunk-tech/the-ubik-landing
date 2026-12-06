@@ -1261,7 +1261,7 @@
       "supplier-followups": {
         "name": "Supplier updates",
         "audience": "Procurement and import operations",
-        "seoTitle": "Supplier updates | ubik",
+        "seoTitle": "Supplier follow-up for importers: weekly ETD and ETA updates | ubik",
         "seoDescription": "ubik sends each supplier their open POs as a weekly sheet, chases replies, and shows only what changed: ETD, ETA, container and B/L.",
         "summary": "A weekly sheet to every supplier. Replies read back as changes.",
         "lede": "Each supplier gets their open POs as a sheet every week. ubik chases the reply, reads it back and shows you only what changed.",
@@ -1334,7 +1334,7 @@
       "shipment-documents": {
         "name": "Document verification",
         "audience": "Import documents team",
-        "seoTitle": "Document verification | ubik",
+        "seoTitle": "Import document verification: invoice, packing list and B/L checked against the PO | ubik",
         "seoDescription": "ubik files supplier documents to their PO, checks invoice, packing list, bill of lading and certificates against each other and the order, and drafts the email to fix what disagrees.",
         "summary": "Every document for a PO, checked against the others and the order.",
         "lede": "ubik files each supplier document to its PO, checks it against the other documents and the order, and drafts the email that fixes what disagrees.",
@@ -1424,7 +1424,7 @@
       "production-planning": {
         "name": "Production planning",
         "audience": "Planning and production",
-        "seoTitle": "Production planning | ubik",
+        "seoTitle": "Production planning for food processors: the monthly plan against daily output | ubik",
         "seoDescription": "Upload the monthly production plan. ubik tracks every load against daily production, computes raw material need, flags loads at risk and sends the weekly plant report.",
         "summary": "The monthly plan, against what the plant actually produced.",
         "lede": "Upload the month’s plan. ubik tracks every load against daily production, flags the ones at risk and sends the plant report.",
@@ -1500,7 +1500,7 @@
       "packaging-quality": {
         "name": "Packaging tracker",
         "audience": "Packaging and artwork",
-        "seoTitle": "Packaging tracker | ubik",
+        "seoTitle": "Packaging artwork and label approval tracker for food importers | ubik",
         "seoDescription": "ubik turns artwork, dieline, label and carton emails into tasks with an owner and a deadline, follows them across customer, printer and vendor, and closes them on evidence.",
         "summary": "Every artwork, label and carton request, tracked from email to done.",
         "lede": "ubik turns packaging emails into tasks with an owner and a deadline, follows them across customer, printer and vendor, and closes them on evidence.",
@@ -1582,7 +1582,7 @@
       "export-shipments": {
         "name": "Export shipments",
         "audience": "Export documentation team",
-        "seoTitle": "Export shipments | ubik",
+        "seoTitle": "Export shipment documentation: booking to draft B/L in 15 stages | ubik",
         "seoDescription": "ubik matches carrier and forwarder email to each export shipment, moves it through 15 stages on evidence, and drafts booking, SI and draft B/L emails for approval.",
         "summary": "Every export shipment, staged by what has arrived.",
         "lede": "ubik reads booking, SI, VGM and draft B/L mail, moves each shipment through 15 stages on evidence alone, and drafts the next email for you to approve.",
@@ -1628,7 +1628,7 @@
       "production-reconciliation": {
         "name": "Production reconciliation",
         "audience": "Plant and finance",
-        "seoTitle": "Production reconciliation | ubik",
+        "seoTitle": "Production yield reconciliation for processing plants | ubik",
         "seoDescription": "ubik reads a plant's daily grading, value addition and soaking reports, checks yields against your policy, asks the plant about every gap and sends the tallying report once all three are approved.",
         "summary": "Three plant reports a day, tallied, every gap asked and answered.",
         "lede": "Each plant sends its grading, value addition and soaking reports. ubik reads them cell by cell, tests every yield against your policy and drafts the question for each gap.",
@@ -1720,7 +1720,7 @@
       "replenishment": {
         "name": "Replenishment",
         "audience": "Purchasing and inventory",
-        "seoTitle": "Replenishment | ubik",
+        "seoTitle": "Replenishment for importers: reorder from stock, forecast and what is at sea | ubik",
         "seoDescription": "ubik combines ERP stock, open POs, your forecast and supplier ETAs into a reorder call per item: reorder, no order, shortage, excess or watch. A person approves; nothing goes to suppliers.",
         "summary": "What to reorder, from stock, forecast and what is already at sea.",
         "lede": "ubik reads ERP stock and open POs, your forecast and the ETAs suppliers report, and queues one call per item for a person to approve.",
@@ -1766,7 +1766,7 @@
       "customer-planning": {
         "name": "Customer planning",
         "audience": "Sales and planning",
-        "seoTitle": "Customer planning | ubik",
+        "seoTitle": "Customer order planning: every open order against production | ubik",
         "seoDescription": "ubik joins production status and unissued sales orders per customer, flags late and unissued orders, and sends a weekly order-book brief when an admin turns it on.",
         "summary": "Every open order, per customer, against what the plant made.",
         "lede": "ubik joins production status with the sales orders not yet issued, customer by customer, flags what is late and sends the weekly order-book brief once you switch it on.",
@@ -1812,7 +1812,7 @@
       "ceo-control-panel": {
         "name": "CEO control panel",
         "audience": "Founders and CEOs",
-        "seoTitle": "CEO control panel | ubik",
+        "seoTitle": "CEO daily brief from Business Central: exceptions and payment promises by 07:00 | ubik",
         "seoDescription": "A nightly snapshot of Business Central turned into exceptions, payment promises and a 07:00 brief in French or English. Acknowledge, snooze or resolve each one.",
         "summary": "Last night's books as exceptions and promises, before 7 am.",
         "lede": "Every night ubik snapshots Business Central, lists what is new or worse since yesterday, tracks who promised to pay, and sends a 07:00 brief in French or English.",
@@ -1858,7 +1858,7 @@
       "csr-monitor": {
         "name": "CSR monitor",
         "audience": "Sustainability and compliance",
-        "seoTitle": "CSR monitor | ubik",
+        "seoTitle": "CSR, regulation and certificate expiry monitor | ubik",
         "seoDescription": "ubik monitors regulation, peer claims and certificate expiry, grades each source, keeps title-only sources out of stated fact and writes a weekly CSR memo.",
         "summary": "Regulators, peers and certificates, read weekly and never overstated.",
         "lede": "ubik watches the regulators, peers and certification bodies you name, grades every source it reads, and writes a weekly memo that never states a headline it could not open.",
@@ -1904,7 +1904,7 @@
       "packaging-specs": {
         "name": "Packaging specifications",
         "audience": "Packaging and procurement",
-        "seoTitle": "Packaging specifications | ubik",
+        "seoTitle": "Packaging specification register by SKU, supplier and country | ubik",
         "seoDescription": "A packaging register from country to supplier to SKU to layer, with photos and a completeness check per SKU and supplier.",
         "summary": "Every pack layer per SKU, per supplier, per country, with the photo.",
         "lede": "One register of packaging, from country to supplier to SKU to each layer, with the photo that proves it and a completeness check that names what is missing.",

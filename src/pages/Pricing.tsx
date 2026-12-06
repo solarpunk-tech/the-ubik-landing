@@ -111,19 +111,6 @@ export default function Pricing() {
         description={t("pricing.seo.description")}
         canonical="https://theubik.com/pricing/"
       />
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Product",
-          name: "ubik",
-          image: "https://theubik.com/og-image.png",
-          brand: { "@type": "Brand", name: "ubik" },
-          description: "AI operating workspace for perishable trade operators, priced per workflow with no user or token limit.",
-          offers: [
-            { "@type": "Offer", name: "First workflow", price: "0", priceCurrency: "USD", description: "One workflow run end to end for a month, free; then priced per workflow with no user or token limit." }
-          ]
-        }}
-      />
 
       <JsonLd
         data={{

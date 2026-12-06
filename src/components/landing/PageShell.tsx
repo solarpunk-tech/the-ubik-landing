@@ -1,5 +1,6 @@
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { AppleLogoIcon, PlusIcon, WindowsLogoIcon, XIcon } from "@phosphor-icons/react";
+import { PlusIcon, XIcon } from "@phosphor-icons/react";
+import { useReducedMotion } from "motion/react";
 import { useDetectedOS } from "@/lib/use-detected-os";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -18,6 +19,35 @@ import { externalLinks } from "@/lib/links";
 import { trackEvent } from "@/lib/posthog";
 import { cn } from "@/lib/utils";
 
+/** Mac, Windows, iPhone and Android marks taking turns beside "ubik app". Reduced motion holds on the first. */
+const platformMarks = [
+  { src: "/logos/apple.svg", mono: true },
+  { src: "/logos/windows.svg" },
+  { src: "/logos/appstore.svg" },
+  { src: "/logos/googleplay.svg" }
+];
+
+function PlatformMark() {
+  const reducedMotion = Boolean(useReducedMotion());
+  const [index, setIndex] = useState(0);
+  useEffect(() => {
+    if (reducedMotion) return;
+    const timer = window.setInterval(() => setIndex((value) => (value + 1) % platformMarks.length), 1800);
+    return () => window.clearInterval(timer);
+  }, [reducedMotion]);
+  return (
+    <span className="platform-mark" aria-hidden>
+      {platformMarks.map((mark, i) => (
+        <span
+          key={mark.src}
+          className={cn("platform-mark-item", i === index && "is-on", mark.mono && "is-mono")}
+          style={mark.mono ? { WebkitMaskImage: `url(${mark.src})`, maskImage: `url(${mark.src})` } : { backgroundImage: `url(${mark.src})` }}
+        />
+      ))}
+    </span>
+  );
+}
+
 export function PageShell({ children }: { children: React.ReactNode }) {
   const { i18n, t } = useTranslation();
   const { pathname } = useLocation();
@@ -25,8 +55,7 @@ export function PageShell({ children }: { children: React.ReactNode }) {
   const [hasScrolled, setHasScrolled] = useState(false);
   const detectedOS = useDetectedOS();
   const downloadHref = `/download/?os=${detectedOS}`;
-  const DownloadOSIcon = detectedOS === "windows" ? WindowsLogoIcon : AppleLogoIcon;
-  const downloadAriaLabel = `Download ubik Meetings for ${detectedOS === "windows" ? "Windows" : "Mac"}`;
+  const downloadAriaLabel = "Download the ubik app for Mac, Windows, iPhone or Android";
   const resolvedLanguage = (i18n.resolvedLanguage ?? i18n.language ?? "en").split("-")[0];
   const selectedLanguage = supportedLanguages.includes(resolvedLanguage)
     ? resolvedLanguage
@@ -70,14 +99,9 @@ export function PageShell({ children }: { children: React.ReactNode }) {
           <nav className="hidden items-center gap-4 text-sm lg:flex">
             {navItems.map((item) =>
               item.download ? (
-                <NavLink key={item.to} to={item.to} aria-label={downloadAriaLabel} className="nav-meetings-link">
-                  <span className="nav-local-copy nav-local-rest" aria-hidden>
-                    {item.label}
-                  </span>
-                  <span className="nav-local-copy nav-local-action" aria-hidden>
-                    <DownloadOSIcon weight="fill" />
-                    Download
-                  </span>
+                <NavLink key={item.to} to={item.to} aria-label={downloadAriaLabel} className="nav-meetings-link nav-app-link">
+                  <PlatformMark />
+                  <span aria-hidden>{item.label}</span>
                 </NavLink>
               ) : item.to === "/workflows/" ? (
                 <WorkflowsMenu key={item.to} label={item.label} />

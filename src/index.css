@@ -5285,3 +5285,35 @@
 @media (prefers-reduced-motion: reduce) {
   .trade-work-progress { animation: none; width: 100%; }
 }
+/* "ubik app" nav link: one platform mark at a time, the label never moves. */
+.nav-app-link {
+  @apply gap-1.5;
+}
+
+.platform-mark {
+  @apply relative inline-block size-4 shrink-0;
+}
+
+.platform-mark-item {
+  @apply absolute inset-0 bg-contain bg-center bg-no-repeat;
+  opacity: 0;
+  transform: translateY(0.3rem);
+  transition:
+    opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.platform-mark-item.is-on {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.platform-mark-item.is-mono {
+  background-color: currentColor;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}

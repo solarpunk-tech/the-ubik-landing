@@ -144,7 +144,7 @@ type WorkflowCopy = {
 
 type RunLabels = { step: string; agent: string; reads: string; review: string; approve: string; open: string; memory: string; links: string; subagents: string };
 
-/* Bios are background, not job description. What each person does at Ubik is
+/* Bios are background, not job description. What each person does at ubik is
    already the whole page above them; what a buyer cannot tell from the product
    is who built it and what they saw before this. Role and bio live under
    home.team.profiles, in this order. */
@@ -444,7 +444,7 @@ export default function Index() {
         data={{
           "@context": "https://schema.org",
           "@type": "SoftwareApplication",
-          name: "Ubik",
+          name: "ubik",
           applicationCategory: "BusinessApplication",
           description: t("home.hero.definition"),
           operatingSystem: "Web"

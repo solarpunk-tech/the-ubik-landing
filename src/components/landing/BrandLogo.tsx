@@ -15,7 +15,7 @@ export function BrandLogo({ compact = false, className, inverse = false }: Brand
   if (inverse) {
     return (
       <span className={cn("inline-flex items-center gap-2", className)}>
-        <img src={darkSource} alt="Ubik" className={sizeClass} />
+        <img src={darkSource} alt="ubik" className={sizeClass} />
       </span>
     );
   }
@@ -24,12 +24,12 @@ export function BrandLogo({ compact = false, className, inverse = false }: Brand
     <span className={cn("inline-flex items-center gap-2", className)}>
       <img
         src={lightSource}
-        alt="Ubik"
+        alt="ubik"
         className={cn(sizeClass, "dark:hidden")}
       />
       <img
         src={darkSource}
-        alt="Ubik"
+        alt="ubik"
         className={cn(sizeClass, "hidden dark:block")}
       />
     </span>

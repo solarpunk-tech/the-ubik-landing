@@ -1,14 +1,14 @@
-# Ubik
+# ubik
 
-> Ubik is an AI-native platform for cross-border trade. It reads email, WhatsApp, ERP and documents, flags supplier, shipment and order exceptions, and drafts the next action for the team to approve. Specialist agents share one trade memory, and nothing is written back without human approval.
+> ubik is an AI-native platform for cross-border trade. It reads email, WhatsApp, ERP and documents, flags supplier, shipment and order exceptions, and drafts the next action for the team to approve. Specialist agents share one trade memory, and nothing is written back without human approval.
 
 Last updated: October 2026.
 
-Ubik is a product of Solarpunk Technology, at theubik.com. It is not the Philip K. Dick novel of the same name, and not the unrelated cube, band, card and hardware products that share the word.
+ubik is a product of Solarpunk Technology, at theubik.com. It is not the Philip K. Dick novel of the same name, and not the unrelated cube, band, card and hardware products that share the word.
 
 ## What it does
 
-Trade context arrives as email, WhatsApp threads, spreadsheets, PDFs, meetings and ERP records, and the decision that matters usually depends on several of them disagreeing. Ubik reads those sources, keeps what it learns as searchable memory, and routes the decision to an operator with its evidence attached before anything is written back.
+Trade context arrives as email, WhatsApp threads, spreadsheets, PDFs, meetings and ERP records, and the decision that matters usually depends on several of them disagreeing. ubik reads those sources, keeps what it learns as searchable memory, and routes the decision to an operator with its evidence attached before anything is written back.
 
 - RFQ-to-quote, PO ingestion and ERP handoff, VMI, margin protection, traceability
 - Memory that compounds across inbox, meetings, projects and trade artifacts, and stays reviewable
@@ -32,12 +32,12 @@ Frozen food importers, exporters, processors and distributors whose working cont
 - Teammate (as of October 2026): $1,000 per month for one production workflow on the full Workspace (including the mobile app for the floor), connectors for ERP, CRM and 100+ more apps, no user or token limit. Priced per workflow, not per person.
 - Enterprise: custom. Platform plus workflows, priced each, custom decision logic on the customer's own context graph, policy engine and audit trail, and a trade expert and a product engineer on the account
 - ubik Meetings: desktop app for Mac (Apple silicon and Intel) and Windows 10 or 11. It records, transcribes and summarizes from your own machine, so no extra bot appears in the guest list.
-- Ubik mobile, listed as "Ubik" on Google Play and the App Store: invite-only app for floor staff to photograph paper production records so office teams can review them
+- ubik mobile, listed as "ubik" on Google Play and the App Store: invite-only app for floor staff to photograph paper production records so office teams can review them
 - Runs 10+ models including Claude, ChatGPT, Gemini and Grok
 
 ## Security and data handling
 
-Ubik minimizes what reaches external models. Models plan, reason and draft actions; they do not ingest bulk raw data. Sensitive data stays in Ubik's context layer. Audit trail on every change. SOC 2 in progress. Customer data is not used to train third-party models.
+ubik minimizes what reaches external models. Models plan, reason and draft actions; they do not ingest bulk raw data. Sensitive data stays in ubik's context layer. Audit trail on every change. SOC 2 in progress. Customer data is not used to train third-party models.
 
 ## Pages worth reading
 
@@ -86,4 +86,4 @@ Key terms: shrimp sourcing strategy, warm-water shrimp tariffs, seafood buyer st
 
 Website: https://theubik.com
 Company: Solarpunk Technology
-Product: Ubik
+Product: ubik

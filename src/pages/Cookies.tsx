@@ -16,7 +16,7 @@ type CookieRow = {
 const cookies: CookieRow[] = [
   {
     name: "Session / auth token (e.g., __session)",
-    provider: "Ubik (first-party)",
+    provider: "ubik (first-party)",
     purpose: "Maintain authenticated session",
     type: "Strictly necessary",
     duration: "Session",
@@ -34,7 +34,7 @@ const cookies: CookieRow[] = [
   },
   {
     name: "Sidebar / UI state (e.g., sidebar_state)",
-    provider: "Ubik (first-party)",
+    provider: "ubik (first-party)",
     purpose: "Remember sidebar expanded/collapsed and UI prefs",
     type: "Strictly necessary (preference)",
     duration: "Persistent",
@@ -43,7 +43,7 @@ const cookies: CookieRow[] = [
   },
   {
     name: "CSRF / security token",
-    provider: "Ubik (first-party)",
+    provider: "ubik (first-party)",
     purpose: "Request forgery protection",
     type: "Strictly necessary",
     duration: "Session",
@@ -52,7 +52,7 @@ const cookies: CookieRow[] = [
   },
   {
     name: "Language preference cookie (theubik.com)",
-    provider: "Ubik (first-party)",
+    provider: "ubik (first-party)",
     purpose: "Remember the language you chose. Set only when you switch language",
     type: "Strictly necessary (preference)",
     duration: "1 year",
@@ -61,7 +61,7 @@ const cookies: CookieRow[] = [
   },
   {
     name: "ubik-theme (theubik.com, localStorage)",
-    provider: "Ubik (first-party)",
+    provider: "ubik (first-party)",
     purpose: "Remember light or dark mode. Stays on your device",
     type: "Strictly necessary (preference)",
     duration: "Persistent",
@@ -80,7 +80,7 @@ const cookies: CookieRow[] = [
   {
     name: "ph_<key>_posthog (app.theubik.com, localStorage)",
     provider: "PostHog",
-    purpose: "Product analytics linked to your Ubik account, and masked session replays",
+    purpose: "Product analytics linked to your ubik account, and masked session replays",
     type: "Analytics",
     duration: "Until you sign out or withdraw consent",
     personalData: "Yes: pseudonymous account ID, email, name, organisation",
@@ -88,7 +88,7 @@ const cookies: CookieRow[] = [
   },
   {
     name: "Cookie-consent preference",
-    provider: "Ubik (first-party)",
+    provider: "ubik (first-party)",
     purpose: "Store the visitor's consent choice",
     type: "Strictly necessary",
     duration: "Persistent",
@@ -101,16 +101,16 @@ export default function Cookies() {
   return (
     <PageShell>
       <Seo
-        title="Cookie & Tracker Inventory | Ubik"
-        description="Cookies and similar technologies used across Ubik web properties."
+        title="Cookie & Tracker Inventory | ubik"
+        description="Cookies and similar technologies used across ubik web properties."
         canonical="https://theubik.com/legal/cookies/"
       />
       <main className="container-page section-y">
         <article className="mx-auto max-w-6xl">
-          <p className="text-sm font-medium text-muted-foreground">Version 1.0 — effective on publication</p>
+          <p className="text-sm font-medium text-muted-foreground">Version 1.0, effective on publication</p>
           <h1 className="mt-3 text-5xl font-semibold">We don&apos;t track you on theubik.com</h1>
           <p className="mt-6 max-w-3xl text-lg leading-8 text-muted-foreground">
-            No tracking cookies, no advertising trackers and no session recordings. Below is what that looks like, then the full inventory for the marketing site and the Ubik app at app.theubik.com.
+            No tracking cookies, no advertising trackers and no session recordings. Below is what that looks like, then the full inventory for the marketing site and the ubik app at app.theubik.com.
           </p>
 
           <CookieProof />
@@ -165,7 +165,7 @@ export default function Cookies() {
             <div className="mt-4 grid gap-3 leading-7 text-muted-foreground">
               <p>Strictly-necessary cookies are set without consent because they are required to deliver the service.</p>
               <p>Analytics are provided by PostHog, which we operate as controller. It runs in three tiers:</p>
-              <p><strong>Service telemetry (signed-in users, no banner):</strong> our servers record what happens in your Ubik account, such as signing in, connecting a mailbox or closing a task, linked to your account and organisation. Nothing is stored on or read from your device for this. Lawful basis: performance of our contract with your organisation and our legitimate interest in running and improving the service. To object, email founders@theubik.com.</p>
+              <p><strong>Service telemetry (signed-in users, no banner):</strong> our servers record what happens in your ubik account, such as signing in, connecting a mailbox or closing a task, linked to your account and organisation. Nothing is stored on or read from your device for this. Lawful basis: performance of our contract with your organisation and our legitimate interest in running and improving the service. To object, email founders@theubik.com.</p>
               <p><strong>Cookieless counts (theubik.com, and the app if you have not accepted):</strong> no cookie or local storage. PostHog derives a daily-rotating hash from the request so a visit can be counted, without identifying you or storing anything on your device.</p>
               <p><strong>Identified analytics and session replay (only if you accept):</strong> the app stores an analytics identifier in local storage, links your activity to your account, and records session replays with all form inputs masked.</p>
               <p>Client IP addresses are not stored. Analytics data is retained for up to 14 months; session replays for 30 days.</p>

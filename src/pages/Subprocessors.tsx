@@ -120,16 +120,16 @@ export default function Subprocessors() {
   return (
     <PageShell>
       <Seo
-        title="Subprocessors | Ubik"
-        description="Third-party subprocessors used to deliver Ubik services."
+        title="Subprocessors | ubik"
+        description="Third-party subprocessors used to deliver ubik services."
         canonical="https://theubik.com/legal/subprocessors/"
       />
       <main className="container-page section-y">
         <article className="mx-auto max-w-5xl">
-          <p className="text-sm font-medium text-muted-foreground">Version 1.0 — effective on publication</p>
+          <p className="text-sm font-medium text-muted-foreground">Version 1.0, effective on publication</p>
           <h1 className="mt-3 text-5xl font-semibold">Subprocessors</h1>
           <p className="mt-6 max-w-3xl text-lg leading-8 text-muted-foreground">
-            This page lists the third-party subprocessors that Ubik (Solarpunk Technology) engages to process customer personal data or content in delivering the Ubik service.
+            This page lists the third-party subprocessors that ubik (Solarpunk Technology) engages to process customer personal data or content in delivering the ubik service.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Button asChild>
@@ -185,7 +185,7 @@ export default function Subprocessors() {
           <section className="mt-10 grid gap-3 leading-7 text-muted-foreground">
             <h2 className="text-2xl font-semibold text-foreground">Transfers</h2>
             <p>
-              For transfers to US-based subprocessors, Ubik relies on the EU Standard Contractual Clauses (SCCs, Modules 2 and 3) together with a Data Processing Agreement per subprocessor. See our Privacy Notice and Data Processing Agreement for detail.
+              For transfers to US-based subprocessors, ubik relies on the EU Standard Contractual Clauses (SCCs, Modules 2 and 3) together with a Data Processing Agreement per subprocessor. See our Privacy Notice and Data Processing Agreement for detail.
             </p>
           </section>
         </article>

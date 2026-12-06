@@ -176,7 +176,7 @@ function TradeNotesNewsletter({ source }: { source: string }) {
             </Button>
           </div>
           <p className="text-xs leading-5 text-muted-foreground">
-            We use your email to send Trade Notes and product-relevant operator updates. You can unsubscribe any time. Read Ubik&apos;s{" "}
+            We use your email to send Trade Notes and product-relevant operator updates. You can unsubscribe any time. Read ubik&apos;s{" "}
             <Link to="/legal/privacy/" className="font-medium text-primary underline-offset-4 hover:underline">
               Privacy Notice
             </Link>
@@ -216,7 +216,7 @@ function ArticleShell({ post, children }: ArticleShellProps) {
     },
     publisher: {
       "@type": "Organization",
-      name: "Ubik",
+      name: "ubik",
       url: "https://theubik.com/"
     },
     mainEntityOfPage: post.canonical,
@@ -227,7 +227,7 @@ function ArticleShell({ post, children }: ArticleShellProps) {
   return (
     <PageShell>
       <Seo
-        title={`${post.seoTitle} | Ubik Trade Notes`}
+        title={`${post.seoTitle} | ubik Trade Notes`}
         description={post.seoDescription}
         canonical={post.canonical}
         image={post.ogImage}
@@ -524,7 +524,7 @@ export default function Blog() {
   return (
     <PageShell>
       <Seo
-        title="Ubik Trade Notes"
+        title="ubik Trade Notes"
         description="Buyer strategy notes on food trade operations, sourcing, reviewed automation, and the operator layer above existing systems."
         canonical="https://theubik.com/blog/"
       />

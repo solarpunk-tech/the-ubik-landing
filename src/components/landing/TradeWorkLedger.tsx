@@ -242,7 +242,7 @@ function ShipmentRouteArtifact() {
   return (
     <div className="shipment-route-artifact">
       <div className="route-canvas">
-        <svg viewBox="0 0 640 220" role="img" aria-label="Booked Maersk route and a dotted lower-cost alternative proposed by Ubik">
+        <svg viewBox="0 0 640 220" role="img" aria-label="Booked Maersk route and a dotted lower-cost alternative proposed by ubik">
           <path className="route-coast" d="M46 23c41 35 24 72 62 94 27 16 12 52 48 78M584 16c-28 42-14 75-52 98-34 21-17 57-58 87" />
           <path className="route-current" d="M112 154C220 61 391 55 528 145" />
           <path className="route-alternate" d="M112 154C233 197 394 194 528 145" />
@@ -257,7 +257,7 @@ function ShipmentRouteArtifact() {
       </div>
       <div className="route-comparison">
         <div><span>Booked route</span><strong>38 days · $46.2K</strong></div>
-        <div className="is-better"><span>Ubik alternative</span><strong>34 days · $37.8K</strong></div>
+        <div className="is-better"><span>ubik alternative</span><strong>34 days · $37.8K</strong></div>
         <p>−4 days <b>and</b> −$8.4K</p>
       </div>
     </div>
@@ -315,7 +315,7 @@ function ApprovalArtifact() {
         {approvals.map(([initials, role, decision, tradeoff]) => (
           <div key={role}>
             <span className="approval-person"><Identicon seed={role} /><b>{initials}</b></span>
-            <p><strong>{role}</strong><small>Approved in their Ubik</small></p>
+            <p><strong>{role}</strong><small>Approved in their ubik</small></p>
             <p><strong>{decision}</strong><small>{tradeoff}</small></p>
             <span className="approval-check">✓</span>
           </div>

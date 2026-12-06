@@ -36,9 +36,9 @@ export const marginLeakPost: BlogPost = {
     "One anonymized shrimp trade shows how quote latency, freight drift, detention, deglazed weight, remedy reserves, and cash timing can quietly turn a clean order into a lower-margin book.",
   seoTitle: "The 60-bps bleed: shrimp margin loss from RFQ to PO",
   seoDescription:
-    "A visual Ubik Trade Note on seafood margin leakage: RFQ latency, counterparty scoring, FX, freight, demurrage, temperature events, deglazed weight, AD/CVD reserves, financing, and drawback discipline.",
+    "A visual ubik Trade Note on seafood margin leakage: RFQ latency, counterparty scoring, FX, freight, demurrage, temperature events, deglazed weight, AD/CVD reserves, financing, and drawback discipline.",
   canonical: "https://theubik.com/blog/the-60-bps-bleed-shrimp-margin-loss/",
-  author: "Ubik field team",
+  author: "ubik field team",
   readingTime: "11 min read",
   template: "visual-analysis",
   featured: true,

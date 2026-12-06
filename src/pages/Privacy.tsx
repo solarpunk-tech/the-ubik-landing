@@ -216,8 +216,8 @@ export default function Privacy() {
   return (
     <PageShell>
       <Seo
-        title="Privacy Notice | Ubik"
-        description="How Ubik handles personal data across the website, app, desktop product, and customer workflows."
+        title="Privacy Notice | ubik"
+        description="How ubik handles personal data across the website, app, desktop product, and customer workflows."
         canonical="https://theubik.com/legal/privacy/"
       />
       <main className="container-page section-y">

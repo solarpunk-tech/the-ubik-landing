@@ -900,7 +900,7 @@
   },
   "pricing": {
     "seo": {
-      "title": "Pricing | Ubik",
+      "title": "Pricing | ubik",
       "description": "ubik is priced per workflow, not per person, with no user or token limit. Enterprise adds more workflows and decision briefs."
     },
     "badge": "Pricing",
@@ -926,7 +926,7 @@
     "replaces": {
       "title": "Only pay for outcomes",
       "oldWay": "The old way",
-      "ubik": "Ubik",
+      "ubik": "ubik",
       "rows": [
         {
           "old": "Per-seat SaaS, price grows with headcount",
@@ -968,8 +968,8 @@
         {
           "q": "What data is shared with LLMs?",
           "a": [
-            "Ubik minimizes what is sent to external LLMs. Models are used for planning, reasoning and drafting actions, not for bulk raw-data ingestion.",
-            "Sensitive context like RFQs, supplier pricing, margins, customer names and credentials is kept in Ubik's context layer. Customer data is never used to train third-party models."
+            "ubik minimizes what is sent to external LLMs. Models are used for planning, reasoning and drafting actions, not for bulk raw-data ingestion.",
+            "Sensitive context like RFQs, supplier pricing, margins, customer names and credentials is kept in ubik's context layer. Customer data is never used to train third-party models."
           ]
         },
         {

@@ -131,12 +131,12 @@ const scopes = [
 ];
 
 const dataSpec = [
-  { term: "Data accessed", detail: "Gmail, Calendar, and contacts for users who explicitly connect their account — scoped to the permissions above." },
+  { term: "Data accessed", detail: "Gmail, Calendar, and contacts for users who explicitly connect their account, scoped to the permissions above." },
   { term: "Connection method", detail: "Google is connected via Aurinko over OAuth 2.0. ubik stores access tokens, never Google passwords." },
   { term: "Permanent deletion", detail: "Never. Archive and trash actions move mail within Gmail only; messages stay recoverable." },
   { term: "Write actions", detail: "Human-approved only. Sends, drafts, and calendar events go out solely on a user's explicit approval." },
   { term: "Encryption", detail: "TLS 1.3 in transit; AES-256 at rest across Postgres, S3, and application storage." },
-  { term: "Hosting & region", detail: "Mumbai, India — AWS (ap-south-1) and Google Cloud (asia-south1)." },
+  { term: "Hosting & region", detail: "Mumbai, India, on AWS (ap-south-1) and Google Cloud (asia-south1)." },
   { term: "Retention", detail: "180 days by default, configurable by your admin, and deleted on request." },
   { term: "Sub-processors", detail: "Aurinko, Amazon Web Services, Google Cloud, and Anthropic (AI summarization)." },
   { term: "Disconnect", detail: "Any user can disconnect in ubik or at myaccount.google.com/connections; an admin can revoke trust here." },
@@ -212,14 +212,14 @@ export default function GoogleWorkspaceAdminGuide() {
                 ))}
               </ol>
               <p className="mt-5 text-sm text-muted-foreground">
-                That&rsquo;s it — the warning clears within minutes for whoever this applies to.
+                That&rsquo;s it. The warning clears within minutes for whoever this applies to.
               </p>
 
               <div className="mt-6 flex gap-3 border border-primary/30 bg-primary/5 p-5">
                 <InfoIcon className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
                 <p className="text-sm leading-6 text-foreground">
                   <strong className="text-foreground">Does Trusted mean full access? No.</strong> It only
-                  clears the warning for the scopes ubik already requests, below — an app can never receive
+                  clears the warning for the scopes ubik already requests, below. An app can never receive
                   a scope it doesn&rsquo;t ask for. To keep other apps least-privilege, leave them Restricted
                   under <Path>Manage Google Services</Path>; this setting allow-lists ubik specifically.
                 </p>
@@ -229,7 +229,7 @@ export default function GoogleWorkspaceAdminGuide() {
             <Separator className="my-10" />
 
             <section>
-              <h2 className="text-2xl font-semibold">What ubik accesses — and why</h2>
+              <h2 className="text-2xl font-semibold">What ubik accesses, and why</h2>
               <p className="mt-2 text-muted-foreground">
                 The minimum scope each connected feature needs. Nothing more.
               </p>
@@ -268,7 +268,7 @@ export default function GoogleWorkspaceAdminGuide() {
                 <CheckCircleIcon className="mt-0.5 size-5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden />
                 <p className="text-sm leading-6 text-foreground">
                   <strong className="text-foreground">Nothing happens without a person.</strong> ubik never
-                  sends mail or touches a calendar on its own — every send and every change goes out only
+                  sends mail or touches a calendar on its own. Every send and every change goes out only
                   after a user reviews and approves it.
                 </p>
               </div>

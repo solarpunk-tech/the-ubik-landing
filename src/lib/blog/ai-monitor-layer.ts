@@ -52,9 +52,9 @@ export const aiMonitorPost: BlogPost = {
     "A case study on 735 seafood exhibitor records, model disagreement, and why practical AI adoption depends on evidence routing before an answer becomes a workflow decision.",
   seoTitle: "Why seafood AI needs a monitor layer",
   seoDescription:
-    "A Ubik Trade Note on AI monitoring for seafood operators: evidence capture, model disagreement, confidence routing, green amber red review queues, and workflow-safe AI adoption.",
+    "A ubik Trade Note on AI monitoring for seafood operators: evidence capture, model disagreement, confidence routing, green amber red review queues, and workflow-safe AI adoption.",
   canonical: "https://theubik.com/blog/ai-monitor-layer-seafood-trade/",
-  author: "Ubik field team",
+  author: "ubik field team",
   readingTime: "13 min read",
   template: "visual-analysis",
   featured: true,
@@ -130,7 +130,7 @@ export const monitorSteps: MonitorStep[] = [
   {
     id: "learning",
     kicker: "06 / Learning loop",
-    title: "Corrections become operating memory",
+    title: "Corrections become the context engine",
     copy:
       "The durable layer is not the model call. It is the monitor that remembers failure clusters: English-law suffix overreach, sales-market confusion, distributor geography, and unsupported country drift.",
     operatorQuestion: "What should the system catch next time?",

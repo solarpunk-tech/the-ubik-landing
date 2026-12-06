@@ -37,7 +37,7 @@ export function PageShell({ children }: { children: React.ReactNode }) {
     { to: "/pricing/", label: t("nav.pricing", { defaultValue: "Pricing" }) },
     { to: "/security/", label: t("nav.trust", { defaultValue: "Security" }) },
     { to: "/blog/", label: t("nav.journal", { defaultValue: "Trade Notes" }) },
-    { to: downloadHref, label: "Ubik App", download: true }
+    { to: downloadHref, label: "ubik app", download: true }
   ];
 
   function handleLanguageChange(language: string) {
@@ -189,7 +189,7 @@ export function PageShell({ children }: { children: React.ReactNode }) {
               <Link to="/workflows/" className="hover:text-primary-text">{t("footer.workflows")}</Link>
               <Link to="/platform/" className="hover:text-primary-text">{t("footer.platform")}</Link>
               <Link to="/pricing/" className="hover:text-primary-text">{t("footer.pricing")}</Link>
-              <Link to={downloadHref} className="hover:text-primary-text">Ubik App</Link>
+              <Link to={downloadHref} className="hover:text-primary-text">ubik app</Link>
             </nav>
             <nav aria-label={t("footer.resources")} className="grid content-start gap-2.5 text-sm">
               <p className="text-[12.5px] font-medium text-muted-foreground">{t("footer.resources")}</p>

@@ -109,7 +109,7 @@ export const howWorkflows = [
       type: "video",
       src: "/prototypes/home-task-nav.mp4",
       poster: "/prototypes/posters/home-task-nav.jpg",
-      alt: "Ubik home workspace showing operating metrics and execution queue"
+      alt: "ubik home workspace showing operating metrics and execution queue"
     },
     steps: ["Read the morning brief", "Prioritize urgent tasks", "Open the work artifact"]
   },
@@ -121,7 +121,7 @@ export const howWorkflows = [
       type: "video",
       src: "/prototypes/inbox-navigation.mp4",
       poster: "/prototypes/posters/inbox-navigation.jpg",
-      alt: "Ubik inbox review surface showing a rate confirmation requiring approval"
+      alt: "ubik inbox review surface showing a rate confirmation requiring approval"
     },
     steps: ["Read the thread", "Surface what changed", "Approve the reply"]
   },
@@ -133,7 +133,7 @@ export const howWorkflows = [
       type: "video",
       src: "/prototypes/meeting-nav.mp4",
       poster: "/prototypes/posters/meeting-nav.jpg",
-      alt: "Ubik meetings view with supplier review and logistics sync calls"
+      alt: "ubik meetings view with supplier review and logistics sync calls"
     },
     steps: ["Capture the call", "Attach account context", "Recover the decision trail"]
   },
@@ -145,7 +145,7 @@ export const howWorkflows = [
       type: "video",
       src: "/prototypes/know-anything-navigation.mp4",
       poster: "/prototypes/posters/know-anything-navigation.jpg",
-      alt: "Ubik Know Anything search across meetings, chats, and project context"
+      alt: "ubik Know Anything search across meetings, chats, and project context"
     },
     steps: ["Search linked work", "Pull source context", "Return the action thread"]
   },
@@ -156,7 +156,7 @@ export const howWorkflows = [
     media: {
       type: "image",
       src: "/prototypes/screenshots/vmi-dashboard-wide.png",
-      alt: "Ubik VMI dashboard showing container ETA auto-adjustment and inventory risk"
+      alt: "ubik VMI dashboard showing container ETA auto-adjustment and inventory risk"
     },
     secondaryMedia: [
       {
@@ -196,7 +196,7 @@ export const securityCards = [
   {
     icon: LockKeyIcon,
     title: "Bounded model access",
-    copy: "Ubik limits the context sent to external models and keeps sensitive context in its own context layer."
+    copy: "ubik limits the context sent to external models and keeps sensitive context in its own context layer."
   },
   {
     icon: FingerprintIcon,
@@ -207,12 +207,12 @@ export const securityCards = [
 
 export const faqs: Faq[] = [
   {
-    question: "What is Ubik?",
-    answer: "Ubik is the decision intelligence workspace for perishable trade, built for frozen food importers, exporters, and processors. It connects your CRM, ERP, email, WhatsApp, and shared drives, then runs reviewed agent workflows that handle the work most teams hire 4 to 7 people to do: turning RFQs into quotes, processing POs, tracking transit, monitoring margin, and tracing lots from container to customer. Ubik is built by ex-operators from frozen food, supply chain, and AI-native product teams. It is in production with companies moving $25Mn+ or 100+ containers a year.",
+    question: "What is ubik?",
+    answer: "ubik is the decision intelligence workspace for perishable trade, built for frozen food importers, exporters, and processors. It connects your CRM, ERP, email, WhatsApp, and shared drives, then runs reviewed agent workflows that handle the work most teams hire 4 to 7 people to do: turning RFQs into quotes, processing POs, tracking transit, monitoring margin, and tracing lots from container to customer. ubik is built by ex-operators from frozen food, supply chain, and AI-native product teams. It is in production with companies moving $25Mn+ or 100+ containers a year.",
     paragraphs: [
-      "Ubik is the decision intelligence workspace for perishable trade, built for frozen food importers, exporters, and processors.",
+      "ubik is the decision intelligence workspace for perishable trade, built for frozen food importers, exporters, and processors.",
       "It connects your CRM, ERP, email, WhatsApp, and shared drives, then runs reviewed agent workflows that handle the work most teams hire 4 to 7 people to do.",
-      "Ubik is built by ex-operators from frozen food, supply chain, and AI-native product teams. It is in production with companies moving $25Mn+ or 100+ containers a year."
+      "ubik is built by ex-operators from frozen food, supply chain, and AI-native product teams. It is in production with companies moving $25Mn+ or 100+ containers a year."
     ],
     bullets: [
       "Turning RFQs into quotes.",
@@ -223,34 +223,34 @@ export const faqs: Faq[] = [
     ]
   },
   {
-    question: "Who is Ubik for?",
-    answer: "Ubik is for frozen food importers, exporters, and processors with meaningful cross-border trade volume, typically family-owned or founder-led, moving frozen products across borders. Active deployments include US, French, Canadian, and Indian operators across importing, processing, pilots, and PO automation. If your team handles 100+ containers a year and your inbox is the de facto ERP, you are our customer.",
+    question: "Who is ubik for?",
+    answer: "ubik is for frozen food importers, exporters, and processors with meaningful cross-border trade volume, typically family-owned or founder-led, moving frozen products across borders. Active deployments include US, French, Canadian, and Indian operators across importing, processing, pilots, and PO automation. If your team handles 100+ containers a year and your inbox is the de facto ERP, you are our customer.",
     paragraphs: [
-      "Ubik is for frozen food importers, exporters, and processors with meaningful cross-border trade volume, typically family-owned or founder-led, moving frozen products across borders.",
+      "ubik is for frozen food importers, exporters, and processors with meaningful cross-border trade volume, typically family-owned or founder-led, moving frozen products across borders.",
       "Active deployments include US, French, Canadian, and Indian operators across importing, processing, pilots, and PO automation.",
       "If your team handles 100+ containers a year and your inbox is the de facto ERP, you are our customer."
     ]
   },
   {
-    question: "How is Ubik different from ChatGPT, Claude, Gemini or Perplexity?",
-    answer: "Ubik is an operator layer for trade work. It knows frozen food trade out of the box, runs inside your stack, makes the artifact (not just the text), remembers your meetings and suppliers, and never trains the model on your RFQs or pricing.",
+    question: "How is ubik different from ChatGPT, Claude, Gemini or Perplexity?",
+    answer: "ubik is an operator layer for trade work. It knows frozen food trade out of the box, runs inside your stack, makes the artifact (not just the text), remembers your meetings and suppliers, and never trains the model on your RFQs or pricing.",
     paragraphs: [
-      "Generic AI answers. Ubik carries the work.",
+      "Generic AI answers. ubik carries the work.",
       "ubik knows frozen food trade (HS codes, BOL, lot codes, cold chain, FDA holds), runs inside Gmail, Outlook, WhatsApp, Zoho, SAP, makes the artifact, remembers your trade, and never trains the model on your RFQs or pricing."
     ],
     seeMore: { label: "See the full comparison", href: "https://docs.theubik.com/getting-started/vs-other-llms" }
   },
   {
-    question: "Does Ubik replace my ERP or CRM?",
-    answer: "No. Ubik sits on top of your ERP and CRM and makes them useful. Most perishable-trade operators run a stack of one ERP (Zoho, SAP, NetSuite, or a custom build), one CRM, plus 10 to 15 other tools. Ninety percent of trade still happens in email and WhatsApp, which never reach the ERP. Ubik unifies that into a single workspace where agents read across systems, trigger actions, and write back. Customers keep their ERP as the system of record. Ubik becomes the system of action.",
+    question: "Does ubik replace my ERP or CRM?",
+    answer: "No. ubik sits on top of your ERP and CRM and makes them useful. Most perishable-trade operators run a stack of one ERP (Zoho, SAP, NetSuite, or a custom build), one CRM, plus 10 to 15 other tools. Ninety percent of trade still happens in email and WhatsApp, which never reach the ERP. ubik unifies that into a single workspace where agents read across systems, trigger actions, and write back. Customers keep their ERP as the system of record. ubik becomes the system of action.",
     paragraphs: [
-      "No. Ubik sits on top of your ERP and CRM and makes them useful.",
+      "No. ubik sits on top of your ERP and CRM and makes them useful.",
       "Most perishable-trade operators run a stack of one ERP (Zoho, SAP, NetSuite, or a custom build), one CRM, plus 10 to 15 other tools. Ninety percent of trade still happens in email and WhatsApp, which never reach the ERP.",
-      "Ubik unifies that into a single workspace where agents read across systems, trigger actions, and write back. Customers keep their ERP as the system of record. Ubik becomes the system of action."
+      "ubik unifies that into a single workspace where agents read across systems, trigger actions, and write back. Customers keep their ERP as the system of record. ubik becomes the system of action."
     ]
   },
   {
-    question: "How fast can I get value from Ubik?",
+    question: "How fast can I get value from ubik?",
     answer: "Most customers see measurable outcomes within 4 weeks. Onboarding runs week 1 mapping your value chain, week 2 building your first agent playbooks, week 3 driving operator adoption, week 4 delivering measurable results: time saved, margin recovered, decisions taken faster. One customer found $200K in recovered margin on a single account in month one. Another went from manual PO processing to 30-second extraction with ERP push. A third surfaced lot traceability from container to retailer in under 3 minutes. If you do not see ROI in 90 days, we work for free until you do.",
     paragraphs: [
       "Most customers see measurable outcomes within 4 weeks.",
@@ -264,10 +264,10 @@ export const faqs: Faq[] = [
     ]
   },
   {
-    question: "What does Ubik cost?",
-    answer: "Ubik is priced per workflow, not per person. Teammate is $1,000 per month for one production workflow on the full Workspace, with connectors and no user or token limit. Enterprise is custom: platform plus workflows, priced each, with decisions run on your own context graph.",
+    question: "What does ubik cost?",
+    answer: "ubik is priced per workflow, not per person. Teammate is $1,000 per month for one production workflow on the full Workspace, with connectors and no user or token limit. Enterprise is custom: platform plus workflows, priced each, with decisions run on your own context graph.",
     paragraphs: [
-      "Ubik is priced per workflow, not per person."
+      "ubik is priced per workflow, not per person."
     ],
     bullets: [
       "Teammate is $1,000 per month for one production workflow on the full Workspace, with connectors and no user or token limit.",
@@ -275,10 +275,10 @@ export const faqs: Faq[] = [
     ]
   },
   {
-    question: "Is my data safe with Ubik?",
-    answer: "Yes. Audit trail on every change. SOC 2 in progress. Ubik supports GDPR-compliant handling for EU customers, and is aligned to ISO 27001 controls. Data is encrypted AES-256 at rest and TLS 1.3 in transit. Data residency is available in the US, EU, and APAC. LLM models are called only for planning and action steps, never for training. Role-based permissions, SSO with Okta, Azure AD, and Google Workspace, and audit logging on every action are standard. Your prompts, RFQs, supplier pricing, and margin data never become training input for any third-party model. Contractually guaranteed.",
+    question: "Is my data safe with ubik?",
+    answer: "Yes. Audit trail on every change. SOC 2 in progress. ubik supports GDPR-compliant handling for EU customers, and is aligned to ISO 27001 controls. Data is encrypted AES-256 at rest and TLS 1.3 in transit. Data residency is available in the US, EU, and APAC. LLM models are called only for planning and action steps, never for training. Role-based permissions, SSO with Okta, Azure AD, and Google Workspace, and audit logging on every action are standard. Your prompts, RFQs, supplier pricing, and margin data never become training input for any third-party model. Contractually guaranteed.",
     paragraphs: [
-      "Yes. Audit trail on every change. SOC 2 in progress. Ubik supports GDPR-compliant handling for EU customers, and is aligned to ISO 27001 controls.",
+      "Yes. Audit trail on every change. SOC 2 in progress. ubik supports GDPR-compliant handling for EU customers, and is aligned to ISO 27001 controls.",
       "Your prompts, RFQs, supplier pricing, and margin data never become training input for any third-party model. Contractually guaranteed."
     ],
     bullets: [
@@ -290,19 +290,19 @@ export const faqs: Faq[] = [
   },
   {
     question: "What data is shared with LLMs?",
-    answer: "Ubik minimizes what is sent to external LLMs. Models are used for planning, reasoning and drafting actions, not for bulk raw-data ingestion. Sensitive context like RFQs, supplier pricing, margins, customer names and credentials is kept in Ubik's context layer. Customer data is never used to train third-party models.",
+    answer: "ubik minimizes what is sent to external LLMs. Models are used for planning, reasoning and drafting actions, not for bulk raw-data ingestion. Sensitive context like RFQs, supplier pricing, margins, customer names and credentials is kept in ubik's context layer. Customer data is never used to train third-party models.",
     paragraphs: [
-      "Ubik minimizes what is sent to external LLMs.",
+      "ubik minimizes what is sent to external LLMs.",
       "Models are used for planning, reasoning and drafting actions, not for bulk raw-data ingestion.",
-      "Sensitive context like RFQs, supplier pricing, margins, customer names and credentials is kept in Ubik's context layer.",
+      "Sensitive context like RFQs, supplier pricing, margins, customer names and credentials is kept in ubik's context layer.",
       "Customer data is never used to train third-party models."
     ]
   },
   {
-    question: "Which integrations does Ubik support?",
-    answer: "Ubik connects to over 800 apps. Email: Gmail, Outlook, and Microsoft 365 with admin-approved app access. ERP and accounting: Zoho Books, Zoho Inventory, SAP, NetSuite, QuickBooks. CRM: Salesforce, HubSpot, Zoho CRM. Chat: WhatsApp Business, Slack, Microsoft Teams. Logistics and pricing intelligence: SeaRates, Expana, Maersk, custom carrier portals. Productivity: Google Drive, OneDrive, Dropbox, Notion. If a system has an API or a structured export, we connect it during onboarding. If it does not, the engineer on your account builds the integration in week 2.",
+    question: "Which integrations does ubik support?",
+    answer: "ubik connects to over 800 apps. Email: Gmail, Outlook, and Microsoft 365 with admin-approved app access. ERP and accounting: Zoho Books, Zoho Inventory, SAP, NetSuite, QuickBooks. CRM: Salesforce, HubSpot, Zoho CRM. Chat: WhatsApp Business, Slack, Microsoft Teams. Logistics and pricing intelligence: SeaRates, Expana, Maersk, custom carrier portals. Productivity: Google Drive, OneDrive, Dropbox, Notion. If a system has an API or a structured export, we connect it during onboarding. If it does not, the engineer on your account builds the integration in week 2.",
     paragraphs: [
-      "Ubik connects to over 800 apps.",
+      "ubik connects to over 800 apps.",
       "If a system has an API or a structured export, we connect it during onboarding. If it does not, the engineer on your account builds the integration in week 2."
     ],
     bullets: [
@@ -315,9 +315,9 @@ export const faqs: Faq[] = [
     ]
   },
   {
-    question: "What workflows does Ubik run today?",
-    answer: "Ubik runs five workflow primitives in production. RFQ to quote: assembles inventory, COGS, past quotes, and margin targets, then drafts a quote with human approval, compressing 5-7 day cycles to 6 hours. PO ingestion: extracts line items from PDF emails, maps to internal SKUs, pushes to ERP, and sends confirmation in a 30-second cycle. Transit-aware scheduling: when India to NJ shifts from 34 to 52 days, all downstream timelines auto-recalculate. VMI pull-rate dashboard: 90-day vs 120-day actuals and pricing-formula validation. Lot traceability: container number to retailer in under 3 minutes.",
-    paragraphs: ["Ubik runs five workflow primitives in production."],
+    question: "What workflows does ubik run today?",
+    answer: "ubik runs five workflow primitives in production. RFQ to quote: assembles inventory, COGS, past quotes, and margin targets, then drafts a quote with human approval, compressing 5-7 day cycles to 6 hours. PO ingestion: extracts line items from PDF emails, maps to internal SKUs, pushes to ERP, and sends confirmation in a 30-second cycle. Transit-aware scheduling: when India to NJ shifts from 34 to 52 days, all downstream timelines auto-recalculate. VMI pull-rate dashboard: 90-day vs 120-day actuals and pricing-formula validation. Lot traceability: container number to retailer in under 3 minutes.",
+    paragraphs: ["ubik runs five workflow primitives in production."],
     bullets: [
       "RFQ to quote: assembles inventory, COGS, past quotes, and margin targets, then drafts a quote with human approval, compressing 5-7 day cycles to 6 hours.",
       "PO ingestion: extracts line items from PDF emails, maps to internal SKUs, pushes to ERP, and sends confirmation in a 30-second cycle.",
@@ -328,24 +328,24 @@ export const faqs: Faq[] = [
   },
   {
     question: "Why perishable trade, why now?",
-    answer: "Perishable trade is one of the most valuable, least digitized operating environments. Raw material can be 55 to 62% of product value, so a 2% pricing error costs more than an annual Ubik subscription. Margins are 5 to 15% and operational inefficiency leaks all of it. Existing tools fail: ERPs are built for structured data while 90% of trade runs on email and WhatsApp; generic AI does not understand BOLs, lot codes, cold-chain constraints, or compliance; data scientists cost €40K per year for one person while Ubik automates the same patterns in seconds. Vertical context plus agentic workflows are reorganizing entire categories.",
+    answer: "Perishable trade is one of the most valuable, least digitized operating environments. Raw material can be 55 to 62% of product value, so a 2% pricing error costs more than an annual ubik subscription. Margins are 5 to 15% and operational inefficiency leaks all of it. Existing tools fail: ERPs are built for structured data while 90% of trade runs on email and WhatsApp; generic AI does not understand BOLs, lot codes, cold-chain constraints, or compliance; data scientists cost €40K per year for one person while ubik automates the same patterns in seconds. Vertical context plus agentic workflows are reorganizing entire categories.",
     paragraphs: [
       "Perishable trade is one of the most valuable, least digitized operating environments.",
-      "Raw material is 55 to 62% of product value, so a 2% pricing error costs more than an annual Ubik subscription. Margins are 5 to 15% and operational inefficiency leaks all of it.",
+      "Raw material is 55 to 62% of product value, so a 2% pricing error costs more than an annual ubik subscription. Margins are 5 to 15% and operational inefficiency leaks all of it.",
       "Existing tools fail.",
       "Vertical context plus agentic workflows are reorganizing entire categories."
     ],
     bullets: [
       "ERPs are built for structured data while 90% of perishable trade runs on email and WhatsApp.",
       "Generic AI does not understand BOLs, lot codes, cold-chain constraints, or compliance.",
-      "Data scientists cost €40K per year for one person while Ubik automates the same patterns in seconds."
+      "Data scientists cost €40K per year for one person while ubik automates the same patterns in seconds."
     ]
   },
   {
-    question: "Where is Ubik live today?",
-    answer: "Ubik is in production with five paying customers across four countries. Current customers include a large US importer, a top-5 French importer, a Canadian pilot, an Indian contract customer, and a US processor implementing PO automation. The active pipeline spans enterprise food and perishables operators. Active operator count is 30+ across 4 companies.",
+    question: "Where is ubik live today?",
+    answer: "ubik is in production with five paying customers across four countries. Current customers include a large US importer, a top-5 French importer, a Canadian pilot, an Indian contract customer, and a US processor implementing PO automation. The active pipeline spans enterprise food and perishables operators. Active operator count is 30+ across 4 companies.",
     paragraphs: [
-      "Ubik is in production with five paying customers across four countries.",
+      "ubik is in production with five paying customers across four countries.",
       "The active pipeline spans enterprise food and perishables operators. Active operator count is 30+ across 4 companies."
     ],
     bullets: [
@@ -360,48 +360,48 @@ export const faqs: Faq[] = [
 
 export const homepageFaqs: Faq[] = [
   {
-    question: "What is Ubik?",
+    question: "What is ubik?",
     answer:
-      "Ubik is an agentic operating system for perishable trade. It gives specialist agents shared trade memory, model orchestration, and access to approved browser, computer, email, ERP, CRM, document, and market-intelligence tools."
+      "ubik is an agentic operating system for perishable trade. It gives specialist agents shared trade memory, model orchestration, and access to approved browser, computer, email, ERP, CRM, document, and market-intelligence tools."
   },
   {
-    question: "Who is Ubik for?",
+    question: "Who is ubik for?",
     answer:
-      "Ubik is built for importers, exporters, processors, and distributors whose commercial and operations teams manage perishable trade across inboxes, messaging, spreadsheets, ERP, and CRM systems."
+      "ubik is built for importers, exporters, processors, and distributors whose commercial and operations teams manage perishable trade across inboxes, messaging, spreadsheets, ERP, and CRM systems."
   },
   {
-    question: "How is Ubik different from ChatGPT, Claude, Gemini, or Perplexity?",
+    question: "How is ubik different from ChatGPT, Claude, Gemini, or Perplexity?",
     answer:
-      "General AI tools produce standalone answers. Ubik keeps the source evidence, prepares the operational artifact, requires human review, and writes the approved action back to the system where work continues.",
+      "General AI tools produce standalone answers. ubik keeps the source evidence, prepares the operational artifact, requires human review, and writes the approved action back to the system where work continues.",
     seeMore: { label: "See the full comparison", href: "https://docs.theubik.com/getting-started/vs-other-llms" }
   },
   {
-    question: "Does Ubik replace my ERP or CRM?",
+    question: "Does ubik replace my ERP or CRM?",
     answer:
-      "No. Your ERP and CRM remain systems of record. Ubik works across them and the unstructured channels around them, then prepares reviewed actions and writes approved updates back."
+      "No. Your ERP and CRM remain systems of record. ubik works across them and the unstructured channels around them, then prepares reviewed actions and writes approved updates back."
   },
   {
-    question: "What workflows can Ubik run?",
+    question: "What workflows can ubik run?",
     answer:
-      "Ubik can support RFQ-to-quote, PO ingestion, transit exceptions, VMI, margin review, lot traceability, follow-ups, and other workflows that combine scattered context with a human approval step."
+      "ubik can support RFQ-to-quote, PO ingestion, transit exceptions, VMI, margin review, lot traceability, follow-ups, and other workflows that combine scattered context with a human approval step."
   },
   {
-    question: "Which systems can Ubik connect to?",
+    question: "Which systems can ubik connect to?",
     answer:
-      "Ubik connects to common email, messaging, CRM, ERP, accounting, BI, logistics, and document systems. The exact connection plan is scoped around the APIs, permissions, and structured exports available in your stack."
+      "ubik connects to common email, messaging, CRM, ERP, accounting, BI, logistics, and document systems. The exact connection plan is scoped around the APIs, permissions, and structured exports available in your stack."
   },
   {
     question: "How quickly can a team start?",
     answer:
-      "Ubik starts with one operating decision. The team maps its sources, guardrails, reviewer, and destination, then targets a reviewable pilot within four weeks before expanding to more workflows."
+      "ubik starts with one operating decision. The team maps its sources, guardrails, reviewer, and destination, then targets a reviewable pilot within four weeks before expanding to more workflows."
   },
   {
     question: "What data is shared with AI models?",
     answer:
-      "Ubik minimizes the context sent to external models and uses them for bounded reasoning and drafting steps. Data handling, model access, and residency requirements are agreed for each customer setup."
+      "ubik minimizes the context sent to external models and uses them for bounded reasoning and drafting steps. Data handling, model access, and residency requirements are agreed for each customer setup."
   },
   {
-    question: "How does Ubik govern autonomous agent actions?",
+    question: "How does ubik govern autonomous agent actions?",
     answer:
       "Teams define each agent's tools, decision boundaries, escalation rules, and audit requirements. Routine bounded work can move autonomously while higher-risk commercial, financial, and compliance decisions follow the controls chosen by the operator."
   }

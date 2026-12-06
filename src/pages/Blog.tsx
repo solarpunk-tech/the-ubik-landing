@@ -8,6 +8,7 @@ import {
   WarningDiamondIcon
 } from "@phosphor-icons/react";
 import { AiMonitorLayerArticle } from "@/components/blog/AiMonitorLayerVisuals";
+import { DocumentMismatchesArticle, DocumentMismatchesFigure, SupplierUpdatesArticle, SupplierUpdatesFigure } from "@/components/blog/ImportOperationsArticles";
 import { MarginLeakArticle } from "@/components/blog/MarginLeakVisuals";
 import { DecisionTreeTable, OriginFlowMap, OriginPortraitRail, TariffDifferentialMatrix } from "@/components/blog/OriginRouletteVisuals";
 import NotFound from "@/pages/NotFound";
@@ -22,12 +23,14 @@ import {
   aiMonitorPost,
   blogCategories,
   blogPosts,
+  documentMismatchesPost,
   getBlogCategory,
   getBlogPostBySlug,
   getBlogPostCategorySlugs,
   getBlogPostCategoryTrail,
   marginLeakPost,
   originRoulettePost,
+  supplierUpdatesPost,
   type BlogCategorySlug,
   type BlogPost
 } from "@/lib/blog";
@@ -460,6 +463,14 @@ function ArticleBody({ post }: { post: BlogPost }) {
     return <OriginRouletteArticle />;
   }
 
+  if (post.slug === documentMismatchesPost.slug) {
+    return <DocumentMismatchesArticle />;
+  }
+
+  if (post.slug === supplierUpdatesPost.slug) {
+    return <SupplierUpdatesArticle />;
+  }
+
   return <TemplatePlaceholder template={post.template} />;
 }
 
@@ -491,7 +502,9 @@ function CategoryLabel({ to, active, children }: { to: string; active: boolean; 
 const noteFigures: Record<string, (props: { className?: string }) => React.ReactNode> = {
   [aiMonitorPost.slug]: MonitorGateFigure,
   [marginLeakPost.slug]: MarginBleedFigure,
-  [originRoulettePost.slug]: OriginRouletteFigure
+  [originRoulettePost.slug]: OriginRouletteFigure,
+  [documentMismatchesPost.slug]: DocumentMismatchesFigure,
+  [supplierUpdatesPost.slug]: SupplierUpdatesFigure
 };
 
 export default function Blog() {

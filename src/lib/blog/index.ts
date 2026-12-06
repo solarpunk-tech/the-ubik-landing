@@ -2,10 +2,14 @@ export type { BlogCategory, BlogCategorySlug, BlogPost, BlogTemplate } from "@/l
 export { aiMonitorPost } from "@/lib/blog/ai-monitor-layer";
 export { marginLeakPost } from "@/lib/blog/margin-leak";
 export { originRoulettePost } from "@/lib/blog/origin-roulette";
+export { documentMismatchesPost } from "@/lib/blog/document-mismatches";
+export { supplierUpdatesPost } from "@/lib/blog/supplier-updates";
 
 import { aiMonitorPost } from "@/lib/blog/ai-monitor-layer";
 import { marginLeakPost } from "@/lib/blog/margin-leak";
 import { originRoulettePost } from "@/lib/blog/origin-roulette";
+import { documentMismatchesPost } from "@/lib/blog/document-mismatches";
+import { supplierUpdatesPost } from "@/lib/blog/supplier-updates";
 import type { BlogCategory, BlogCategorySlug, BlogPost } from "@/lib/blog/types";
 
 export const blogCategories: BlogCategory[] = [
@@ -45,7 +49,7 @@ export const blogCategories: BlogCategory[] = [
   }
 ];
 
-export const blogPosts = [aiMonitorPost, marginLeakPost, originRoulettePost];
+export const blogPosts = [documentMismatchesPost, supplierUpdatesPost, aiMonitorPost, marginLeakPost, originRoulettePost];
 export const featuredBlogPost = blogPosts.find((post) => post.featured) ?? blogPosts[0];
 
 const seafoodSignals = /\b(seafood|shrimp|shellfish|vannamei|hslo)\b/i;

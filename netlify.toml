@@ -21,13 +21,6 @@
 [build.processing]
   skip_processing = true
 
-# The homepage has one URL; dist/index.html would otherwise answer at both.
-[[redirects]]
-  from = "/index.html"
-  to = "/"
-  status = 301
-  force = true
-
 [[redirects]]
   from = "/terms"
   to = "/terms-of-service/"

@@ -1,6 +1,6 @@
 # ubik
 
-> ubik is an AI-native platform for cross-border trade. It reads email, WhatsApp, ERP and documents, flags supplier, shipment and order exceptions, and drafts the next action for the team to approve. Specialist agents share one trade memory, and nothing is written back without human approval.
+> ubik is a self-improving operating system for food trade. It reads email, WhatsApp, ERP and documents, flags supplier, shipment and order exceptions, and drafts the next action for the team to approve. Specialist agents share one trade memory that learns from every decision the team approves, and nothing is written back without human approval.
 
 Last updated: October 2026.
 

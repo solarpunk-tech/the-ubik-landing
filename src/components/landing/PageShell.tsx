@@ -1,3 +1,4 @@
+import { DiscoverCta } from "@/components/landing/DiscussButton";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { PlusIcon, XIcon } from "@phosphor-icons/react";
 import { useReducedMotion } from "motion/react";
@@ -128,13 +129,12 @@ export function PageShell({ children }: { children: React.ReactNode }) {
               ))}
             </select>
             )}
-            <Link
-              to="/demo/"
-              onClick={() => trackEvent("cta_clicked", { cta: "discuss_workflow", location: "nav" })}
-              className="nav-try-link inline-flex h-9 items-center whitespace-nowrap justify-center border border-primary bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              {t("nav.cta")}
-            </Link>
+            <DiscoverCta
+              size="sm"
+              label={t("nav.cta")}
+              className="nav-try-link"
+              onNavigate={() => trackEvent("cta_clicked", { cta: "discuss_workflow", location: "nav" })}
+            />
             <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
               <SheetTrigger asChild>
                 <button

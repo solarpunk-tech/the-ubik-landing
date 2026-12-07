@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowRightIcon, CheckIcon, DatabaseIcon, FileXlsIcon } from "@phosphor-icons/react";
+import { ArrowRightIcon, CheckIcon } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Seo } from "@/components/seo/Seo";
@@ -13,10 +13,10 @@ import { StatCard } from "@/components/landing/StatCard";
 import { HeroJourney } from "@/components/landing/iso-scenes/HeroJourney";
 import { WorkflowVisual } from "@/components/landing/WorkflowVisuals";
 import { OwnYourStack } from "@/components/landing/OwnYourStack";
+import { AppIcon } from "@/components/landing/WorkflowPanels";
 import { WorkflowStack, type DecisionFlowCopy, type WorkflowStackItem, type WorkflowStackLabels } from "@/components/landing/WorkflowStack";
 import { cn } from "@/lib/utils";
 import { featuredBlogPost } from "@/lib/landing-content";
-import { appLink } from "@/lib/links";
 import { workflowSlugs, workflowPath, type WorkflowCopy as WorkflowPageCopy } from "@/lib/workflows";
 import { trackEvent } from "@/lib/posthog";
 
@@ -95,111 +95,176 @@ function WorkflowLibrary() {
 
 type CardCopy = { label?: string; verb?: string; title: string; copy?: string };
 
-type PilotWidgetCopy = Record<"pick" | "reads" | "drafts" | "writes" | "afterApproval" | "reviewed" | "live" | "before" | "pilot" | "expand", string>;
+type PilotWidgetCopy = {
+  keys: { people: string; process: string; tech: string };
+  ourTeam: string;
+  mapped: string;
+  connected: string;
+  signsOff: string;
+  rules: string;
+  access: { app: string; label: string }[];
+  approved: string;
+  drafts: string;
+  people: { before: string; after: string };
+  time: { before: string; after: string; label: string };
+  next: string;
+};
 
-const pilotSources = [
-  <img key="gmail" src="/logos/gmail.svg" alt="Gmail" className="size-4" />,
-  <img key="outlook" src="/logos/outlook.svg" alt="Outlook" className="size-4" />,
-  <img key="whatsapp" src="/logos/whatsapp.svg" alt="WhatsApp" className="size-4" />,
-  <DatabaseIcon key="erp" aria-label="ERP" className="size-4 text-primary-text" />,
-  <FileXlsIcon key="sheet" aria-label="Spreadsheet" weight="fill" className="size-4 text-ok-text" />
-];
+type PilotStepCopy = { title: string; when: string };
 
-/** The small picture under each pilot step: what that step actually settles. */
+/* The people in the workflow cards above, so the pilot reads as the same team. */
+const pilotPeople = ["PN", "RK", "HC"];
+
+const fade = (on: boolean, delay: number) => ({
+  className: cn("transition-all duration-500", on ? "opacity-100" : "translate-y-1 opacity-0"),
+  style: { transitionDelay: `${delay}ms` }
+});
+
+/**
+ * The small picture under each pilot step: the same three rows on every card (people, process,
+ * tech), each drawn differently, so the four read as one system that moves. Agents live in the
+ * tech row; blue squares are only what agents prepared.
+ */
+function PilotRow({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="pilot-row">
+      <span className="pilot-key">{label}</span>
+      <span className="pilot-val">{children}</span>
+    </div>
+  );
+}
+
 function PilotWidget({ step, copy, on }: { step: number; copy: PilotWidgetCopy; on: boolean }) {
+  const k = copy.keys;
+  const late = (delay: number, extra?: string | false) => ({ className: cn("transition-opacity duration-500", on ? "opacity-100" : "opacity-0", extra), style: { transitionDelay: `${delay}ms` } });
   if (step === 0) {
     return (
-      <div className="grid gap-3">
-        <div className="flex gap-1.5">
-          {pilotSources.map((icon, index) => (
-            <span
-              key={index}
-              className={cn("inline-flex size-8 items-center justify-center rounded-lg border border-border bg-card transition-all duration-500", on ? "opacity-100" : "translate-y-1 opacity-0")}
-              style={{ transitionDelay: `${index * 90}ms` }}
-            >
-              {icon}
+      <div className="pilot-rows">
+        <PilotRow label={k.people}>
+          {pilotPeople.map((initials, index) => (
+            <span key={initials} {...fade(on, index * 90)}>
+              <span className="wf-avatar is-person pilot-avatar">{initials}</span>
             </span>
           ))}
-        </div>
-        <span className={cn("inline-flex w-fit items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-[12.5px] font-medium text-primary-text transition-opacity duration-500", on ? "opacity-100 delay-500" : "opacity-0")}>
-          <LiveSquare className="size-1.5" />
-          {copy.pick}
-        </span>
+          <span className="pilot-plus" aria-hidden>+</span>
+          <span {...fade(on, 360)}>
+            <span className="pilot-ours">
+              <img src="/logos/ubik-app-icon.png" alt="" />
+              {copy.ourTeam}
+            </span>
+          </span>
+        </PilotRow>
+        <PilotRow label={k.process}>
+          <span className="pilot-steps" aria-label={copy.mapped}>
+            {Array.from({ length: 5 }, (_, index) => (
+              <i key={index} className={on ? "is-on" : undefined} style={{ transitionDelay: `${500 + index * 140}ms` }} />
+            ))}
+          </span>
+        </PilotRow>
+        <PilotRow label={k.tech}>
+          {copy.access.map((row, index) => (
+            <span key={row.app} {...fade(on, 1200 + index * 120)}>
+              <AppIcon app={row.app} className="pilot-app" />
+            </span>
+          ))}
+          <span {...late(1600)}>{copy.connected}</span>
+        </PilotRow>
       </div>
     );
   }
   if (step === 1) {
-    const rows: [string, boolean][] = [[copy.reads, true], [copy.drafts, true], [copy.writes, false]];
     return (
-      <ul className="grid gap-2 text-[13px]">
-        {rows.map(([label, enabled], index) => (
-          <li key={label} className="flex items-center justify-between gap-3">
-            <span className="text-muted-foreground">{label}</span>
-            {enabled ? (
-              <span aria-label="On" className={cn("relative h-4 w-7 rounded-full transition-colors duration-300", on ? "bg-primary" : "bg-border")} style={{ transitionDelay: `${300 + index * 200}ms` }}>
-                <span className={cn("absolute top-0.5 size-3 rounded-full bg-white transition-[left] duration-300", on ? "left-3.5" : "left-0.5")} style={{ transitionDelay: `${300 + index * 200}ms` }} />
-              </span>
-            ) : (
-              <span className="rounded-full bg-support/25 px-2 py-0.5 text-[12px] font-medium text-support-text">{copy.afterApproval}</span>
-            )}
-          </li>
-        ))}
-      </ul>
+      <div className="pilot-rows">
+        <PilotRow label={k.people}>
+          <span className="wf-avatar is-person pilot-avatar">{pilotPeople[0]}</span>
+          <span>{copy.signsOff}</span>
+        </PilotRow>
+        <PilotRow label={k.process}>
+          <span className={cn("pilot-tick", on && "is-on")} style={{ transitionDelay: "300ms" }}>
+            <CheckIcon weight="bold" />
+          </span>
+          <span>{copy.rules}</span>
+        </PilotRow>
+        <PilotRow label={k.tech}>
+          {copy.access.map((row, index) => (
+            <span key={row.app} {...late(600 + index * 200, cn("pilot-perm", index === copy.access.length - 1 && "is-gated"))}>
+              <AppIcon app={row.app} className="pilot-app" />
+              {row.label}
+            </span>
+          ))}
+        </PilotRow>
+      </div>
     );
   }
   if (step === 2) {
     return (
-      <div className="grid gap-2.5">
-        <div className="grid grid-cols-8 gap-1">
-          {Array.from({ length: 8 }, (_, index) => (
-            <span key={index} className="relative h-5 overflow-hidden rounded-[3px] bg-border/70">
-              <span
-                className={cn("absolute inset-0 flex items-center justify-center bg-ok/80 text-white transition-opacity duration-300", on ? "opacity-100" : "opacity-0")}
-                style={{ transitionDelay: `${400 + index * 160}ms` }}
-              >
-                <CheckIcon weight="bold" className="size-3" />
-              </span>
-            </span>
-          ))}
-        </div>
-        <div className="flex items-center justify-between text-[12.5px] text-muted-foreground">
-          <span className="inline-flex items-center gap-1.5"><LiveSquare className="size-1.5" />{copy.live}</span>
-          <span className="font-medium text-ok-text">{copy.reviewed}</span>
-        </div>
+      <div className="pilot-rows">
+        <PilotRow label={k.people}>
+          <span className="pilot-cells">
+            {Array.from({ length: 6 }, (_, index) => (
+              <i key={index} className={cn("is-check", on && "is-on")} style={{ transitionDelay: `${800 + index * 120}ms` }}>
+                <CheckIcon weight="bold" />
+              </i>
+            ))}
+          </span>
+        </PilotRow>
+        <PilotRow label={k.process}>
+          <span {...late(1600, "pilot-ok")}>{copy.approved}</span>
+        </PilotRow>
+        <PilotRow label={k.tech}>
+          <span className="pilot-cells">
+            {Array.from({ length: 6 }, (_, index) => (
+              <i key={index} className={cn("is-agent", on && "is-on")} style={{ transitionDelay: `${200 + index * 120}ms` }} />
+            ))}
+          </span>
+          <span>{copy.drafts}</span>
+        </PilotRow>
       </div>
     );
   }
-  const bars: [string, string, string][] = [[copy.before, "92%", "bg-foreground/20"], [copy.pilot, "38%", "bg-primary"]];
   return (
-    <div className="grid gap-2.5">
-      {bars.map(([label, width, tone], index) => (
-        <div key={label} className="grid grid-cols-[3.25rem_1fr] items-center gap-2 text-[12.5px] text-muted-foreground">
-          <span>{label}</span>
-          <span className="h-2.5 rounded-full bg-border/50">
-            <span className={cn("block h-full rounded-full transition-[width] duration-700 ease-out", tone)} style={{ width: on ? width : "0%", transitionDelay: `${400 + index * 300}ms` }} />
-          </span>
-        </div>
-      ))}
-      <span className={cn("ml-[3.75rem] inline-flex w-fit items-center gap-1 rounded-full border border-border bg-card px-2.5 py-0.5 text-[12px] font-medium transition-opacity duration-500", on ? "opacity-100 delay-1000" : "opacity-0")}>
-        {copy.expand}
-        <ArrowRightIcon aria-hidden className="size-3 text-primary-text" />
-      </span>
+    <div className="pilot-rows">
+      <PilotRow label={k.people}>
+        <span className="pilot-crowd">
+          {Array.from({ length: 12 }, (_, index) => (
+            <i key={index} className={cn(index >= 2 && on && "is-freed")} style={{ transitionDelay: `${300 + (11 - index) * 60}ms` }} />
+          ))}
+        </span>
+        <span className="tabular-nums pilot-delta">
+          <s>{copy.people.before}</s> {copy.people.after}
+        </span>
+      </PilotRow>
+      <PilotRow label={k.process}>
+        <span className="tabular-nums pilot-delta">
+          <s>{copy.time.before}</s> {copy.time.after}
+        </span>
+        <span>{copy.time.label}</span>
+      </PilotRow>
+      <PilotRow label={k.tech}>
+        <span {...late(1200, "pilot-next")}>
+          {copy.next}
+          <ArrowRightIcon aria-hidden className="size-3 text-primary-text" />
+        </span>
+      </PilotRow>
     </div>
   );
 }
 
 /** One pilot step. Each card watches itself, so on a phone the widgets play as each card arrives. */
-function PilotStep({ step, index, widget }: { step: CardCopy; index: number; widget: PilotWidgetCopy }) {
+function PilotStep({ step, index, widget }: { step: PilotStepCopy; index: number; widget: PilotWidgetCopy }) {
   const { ref, inView } = useInView<HTMLLIElement>({ threshold: 0.45 });
   return (
     <li ref={ref} className="relative flex min-w-0 flex-col">
-      <span className={cn("relative z-10 inline-flex size-8 items-center justify-center rounded-lg border text-[12.5px] font-medium tabular-nums transition-colors duration-500", inView ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-primary-text")} style={{ transitionDelay: `${index * 250}ms` }}>
-        0{index + 1}
+      <span className="relative z-10 flex items-center gap-2.5">
+        <span className={cn("inline-flex size-8 items-center justify-center rounded-lg border text-[12.5px] font-medium tabular-nums transition-colors duration-500", inView ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-primary-text")} style={{ transitionDelay: `${index * 250}ms` }}>
+          0{index + 1}
+        </span>
+        <span className="bg-background pr-2 text-[13px] font-medium tabular-nums">{step.when}</span>
       </span>
       <BlueLattice edge="bottom" className="mt-4 flex flex-1 flex-col rounded-2xl border border-border bg-card p-5 shadow-sm">
         <h3 className="text-xl font-semibold">{step.title}</h3>
-                <div className="mt-auto pt-5">
-          <div className="rounded-xl border border-border bg-background p-3.5">
+        <div className="mt-auto pt-5">
+          <div className="rounded-xl border border-border bg-card px-3.5 py-1">
             <PilotWidget step={index} copy={widget} on={inView} />
           </div>
         </div>
@@ -210,7 +275,7 @@ function PilotStep({ step, index, widget }: { step: CardCopy; index: number; wid
 
 function PilotSteps() {
   const { t } = useTranslation();
-  const steps = t("home.pilot.steps", { returnObjects: true }) as CardCopy[];
+  const steps = t("home.pilot.steps", { returnObjects: true }) as PilotStepCopy[];
   const widget = t("home.pilot.widget", { returnObjects: true }) as PilotWidgetCopy;
   const { ref, inView } = useInView<HTMLOListElement>({ threshold: 0.3 });
   return (
@@ -314,13 +379,6 @@ export default function Index() {
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <DiscussButton location="hero" />
               </div>
-              <a
-                href={appLink("hero_open_app")}
-                onClick={() => trackEvent("cta_clicked", { cta: "open_app", location: "hero" })}
-                className="mt-4 inline-block text-sm text-muted-foreground underline-offset-4 hover:underline"
-              >
-                {t("cta.openApp")}
-              </a>
             </div>
           </div>
 

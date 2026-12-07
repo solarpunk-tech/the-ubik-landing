@@ -801,29 +801,59 @@
     "pilot": {
       "title": "Decades of trade secrets at your fingertips",
       "widget": {
-        "pick": "Supplier updates",
-        "reads": "Reads",
-        "drafts": "Drafts",
-        "writes": "Writes",
-        "afterApproval": "After approval",
-        "reviewed": "Reviewed",
-        "live": "Live on your threads",
-        "before": "Before",
-        "pilot": "Pilot",
-        "expand": "Expand"
+        "keys": {
+          "people": "People",
+          "process": "Process",
+          "tech": "Tech"
+        },
+        "ourTeam": "ubik",
+        "mapped": "5 steps mapped",
+        "connected": "Connected",
+        "signsOff": "Signs off every write",
+        "rules": "Approval rules agreed",
+        "access": [
+          {
+            "app": "outlook",
+            "label": "Read"
+          },
+          {
+            "app": "excel",
+            "label": "Draft"
+          },
+          {
+            "app": "sap",
+            "label": "Ask"
+          }
+        ],
+        "approved": "Every write approved",
+        "drafts": "Agent drafts",
+        "people": {
+          "before": "12",
+          "after": "2"
+        },
+        "time": {
+          "before": "7 days",
+          "after": "3 hours",
+          "label": "to PO"
+        },
+        "next": "Add the next workflow"
       },
       "steps": [
         {
-          "title": "Map the work"
+          "title": "Map one workflow",
+          "when": "Days 1–15"
         },
         {
-          "title": "Agree the scope"
+          "title": "Agree what it can touch",
+          "when": "Before go-live"
         },
         {
-          "title": "Run a controlled pilot"
+          "title": "Pilot on live orders",
+          "when": "Days 16–45"
         },
         {
-          "title": "Review the result"
+          "title": "Run the full cycle",
+          "when": "Days 46–60"
         }
       ]
     },

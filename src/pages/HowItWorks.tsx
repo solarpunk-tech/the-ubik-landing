@@ -4,8 +4,6 @@ import { MatrixField } from "@/components/landing/MatrixField";
 import { PageShell } from "@/components/landing/PageShell";
 import { LayerStack } from "@/components/landing/LayerStack";
 import { Seo } from "@/components/seo/Seo";
-import { appLink } from "@/lib/links";
-import { trackEvent } from "@/lib/posthog";
 
 export default function HowItWorks() {
   const { t } = useTranslation();
@@ -31,13 +29,6 @@ export default function HowItWorks() {
                 {t("learn.lede")}
               </p>
               <DiscussButton location="how_it_works" label={t("learn.cta")} className="mt-6" />
-              <a
-                href={appLink("how_it_works_open_app")}
-                onClick={() => trackEvent("cta_clicked", { cta: "open_app", location: "how_it_works" })}
-                className="mt-4 block text-sm text-primary-foreground underline-offset-4 hover:underline"
-              >
-                {t("cta.openApp")}
-              </a>
             </div>
           </div>
         </section>

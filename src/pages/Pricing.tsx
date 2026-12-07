@@ -58,7 +58,7 @@ const desktopApps = [
 ];
 
 const mobileApps: { label: string; icon: typeof AppStoreLogoIcon; href?: string }[] = [
-  { label: "iOS", icon: AppStoreLogoIcon },
+  { label: "iOS", icon: AppStoreLogoIcon, href: "https://apps.apple.com/us/app/ubik-app/id6808150067" },
   { label: "Android", icon: GooglePlayLogoIcon, href: "https://play.google.com/store/apps/details?id=technology.solarpunk.ubik.capture" }
 ];
 

@@ -1,5 +1,7 @@
 import { useState, type ReactNode } from "react";
-import { CheckIcon, FilePdfIcon, FileXlsIcon, PaperPlaneTiltIcon, SealCheckIcon, WarningIcon } from "@phosphor-icons/react";
+import { ArrowRightIcon, CheckIcon, SealCheckIcon, WarningIcon } from "@phosphor-icons/react";
+import { AppMark } from "@/components/landing/AppMark";
+import { appIcons } from "@/lib/apps";
 import { cn } from "@/lib/utils";
 
 /*
@@ -11,8 +13,8 @@ const show = (on: boolean) => cn("transition-all duration-500", on ? "translate-
 
 function Window({ title, badge, dark = false, children }: { title: string; badge: ReactNode; dark?: boolean; children: ReactNode }) {
   return (
-    <div className={cn("flex h-full min-h-[21rem] flex-col overflow-hidden rounded-xl border shadow-lg", dark ? "border-white/10 bg-[#1e1e1e] text-white" : "border-border bg-card text-card-foreground")}>
-      <div className={cn("flex items-center gap-2 border-b px-3 py-2 text-[12px]", dark ? "border-white/10 bg-[#2b2b2b]" : "border-border bg-background")}>
+    <div className={cn("flex h-full min-h-[21rem] flex-col overflow-hidden rounded-xl border shadow-sm", dark ? "border-white/10 bg-[#1e1e1e] text-white" : "border-border bg-card text-card-foreground")}>
+      <div className={cn("flex items-center gap-2 border-b px-3 py-2 text-[12px]", dark ? "border-white/10 bg-[#2b2b2b]" : "border-border")}>
         <span className="flex gap-1">
           <i className="size-2.5 rounded-full bg-[#ff5f57]" />
           <i className="size-2.5 rounded-full bg-[#febc2e]" />
@@ -26,7 +28,7 @@ function Window({ title, badge, dark = false, children }: { title: string; badge
   );
 }
 
-const PsBadge = () => <img src="/logos/photoshop.svg" alt="" className="size-4 rounded-[3px]" />;
+const PsBadge = () => <AppMark src="/logos/photoshop.svg" />;
 
 /** Sales: the buyer reply writes itself, the ETA chip changes, send waits for approval. */
 export function BuyerEmailArtifact({ step }: { step: number }) {
@@ -37,14 +39,15 @@ export function BuyerEmailArtifact({ step }: { step: number }) {
     "I have held your pallet slot at the cold store for the new date."
   ];
   return (
-    <Window title="Reply · Re: SO-29481 delivery" badge={<PaperPlaneTiltIcon className="size-4 text-primary-text" />}>
+    <Window title="Reply · Re: SO-29481 delivery" badge={<AppMark src={appIcons.Gmail} />}>
       <div className="grid gap-2 p-4 text-[13px]">
         <p className="flex gap-2 border-b border-border pb-2 text-muted-foreground">
           To <span className="text-foreground">Dana Ruiz · Harbour Foods</span>
         </p>
         <p className={cn("flex items-center gap-2", show(step >= 3))}>
-          <span className="rounded-full bg-muted px-2 py-0.5 text-[12px] text-muted-foreground line-through">ETA 14 Nov</span>
-          <span className="rounded-full bg-accent px-2 py-0.5 text-[12px] font-medium text-accent-foreground">ETA 17 Nov</span>
+          <span className="text-[12px] text-muted-foreground line-through">ETA 14 Nov</span>
+          <ArrowRightIcon className="size-3 text-primary-text" />
+          <span className="text-[12px] font-semibold">ETA 17 Nov</span>
           <span className="text-[12px] text-muted-foreground">from the carrier update</span>
         </p>
         <div className="mt-1 grid gap-1.5 leading-5">
@@ -56,7 +59,7 @@ export function BuyerEmailArtifact({ step }: { step: number }) {
           {step >= 4 && step < 5 ? <span className="inline-block h-4 w-px animate-pulse bg-foreground" /> : null}
         </div>
       </div>
-      <div className={cn("absolute inset-x-4 bottom-4 flex items-center justify-between rounded-lg border border-border bg-background px-3 py-2 text-[12.5px]", show(step >= 5))}>
+      <div className={cn("absolute inset-x-4 bottom-4 flex items-center justify-between rounded-lg border border-border px-3 py-2 text-[12.5px]", show(step >= 5))}>
         <span className="text-muted-foreground">2 more replies drafted</span>
         <span className="rounded-md bg-primary px-2.5 py-1 font-medium text-primary-foreground">Send after approval</span>
       </div>
@@ -88,9 +91,9 @@ type SheetRow = readonly [string, string, string, string];
 
 function Sheet({ title, rows, style, hit, live, onOpen, children }: { title: string; rows: readonly SheetRow[]; style: React.CSSProperties; hit: boolean; live: boolean; onOpen: () => void; children?: ReactNode }) {
   return (
-    <div className="absolute overflow-hidden rounded-lg border border-border bg-card text-card-foreground shadow-lg transition-all duration-700 ease-out" style={style}>
-      <div className="flex items-center gap-2 border-b border-border bg-background px-2.5 py-1.5 text-[11.5px]">
-        <FileXlsIcon className="size-3.5 shrink-0 text-ok-text" />
+    <div className="absolute overflow-hidden rounded-lg border border-border bg-card text-card-foreground shadow-sm transition-all duration-700 ease-out" style={style}>
+      <div className="flex items-center gap-2 border-b border-border px-2.5 py-1.5 text-[11.5px]">
+        <AppMark src={appIcons.Excel} className="size-3.5" />
         <span className="truncate text-muted-foreground">{title}</span>
         <ArtworkThumb live={live} onOpen={onOpen} label={`Open the artwork for ${title} in Photoshop`} />
       </div>
@@ -99,7 +102,7 @@ function Sheet({ title, rows, style, hit, live, onOpen, children }: { title: str
           <span>Lot</span><span>Warehouse</span><span>MT</span><span>Expiry</span>
         </div>
         {rows.map((row) => (
-          <div key={row[0]} className={cn("grid grid-cols-[1fr_1.3fr_0.6fr_0.9fr] gap-2 rounded-sm border-t border-border py-1 transition-colors duration-500", hit && "bg-primary/10")}>
+          <div key={row[0]} className={cn("grid grid-cols-[1fr_1.3fr_0.6fr_0.9fr] gap-2 py-1 transition-colors duration-500", hit && "text-primary-text")}>
             <span className="font-medium">{row[0]}</span><span>{row[1]}</span><span>{row[2]}</span><span className="text-muted-foreground">{row[3]}</span>
           </div>
         ))}
@@ -141,7 +144,7 @@ export function AllocationArtifact({ step }: { step: number }) {
   }
   const hidden: React.CSSProperties = { left: "8%", top: "0.5rem", width: "84%", opacity: 0 };
   return (
-    <div className="relative h-full min-h-[21rem] overflow-hidden rounded-xl border border-border bg-muted/40">
+    <div className="relative h-full min-h-[21rem] overflow-hidden rounded-xl border border-border">
       <Sheet title="Cold store A · stock.xlsx" rows={stockA} hit={hit} live={live} onOpen={() => setPsd(true)} style={fan ? { left: "2%", top: "0.75rem", width: "70%", opacity: 1, zIndex: 1 } : hidden} />
       <Sheet title="Cold store B · stock.xlsx" rows={stockB} hit={hit} live={live} onOpen={() => setPsd(true)} style={fan ? { left: "14%", top: "4.75rem", width: "70%", opacity: 1, zIndex: 2 } : hidden} />
       <Sheet
@@ -157,7 +160,7 @@ export function AllocationArtifact({ step }: { step: number }) {
             <span className="text-muted-foreground">Allocated</span>
             <span className="font-semibold">{allocated.toFixed(1)} / 12.4 MT</span>
           </div>
-          <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-muted">
+          <div className="mt-1 h-1.5 overflow-hidden rounded-full ring-1 ring-inset ring-border-strong">
             <div className="h-full rounded-full bg-chart-1 transition-[width] duration-700" style={{ width: `${(allocated / 12.4) * 100}%` }} />
           </div>
         </div>
@@ -227,7 +230,7 @@ export function SupplierCompareArtifact({ step }: { step: number }) {
     ["Sealed Air", "$0.47", "10k", "12 d", false]
   ] as const;
   return (
-    <Window title="Supplier comparison · Carton liner" badge={<FileXlsIcon className="size-4 text-ok-text" />}>
+    <Window title="Supplier comparison · Carton liner" badge={<AppMark src={appIcons.Excel} />}>
       <div className="p-4 text-[13px]">
         <div className="grid grid-cols-[1.4fr_0.8fr_0.7fr_0.7fr] gap-2 border-b border-border pb-2 text-[12px] text-muted-foreground">
           <span>Supplier</span><span>Unit</span><span>MOQ</span><span>Lead</span>
@@ -238,14 +241,14 @@ export function SupplierCompareArtifact({ step }: { step: number }) {
             className={cn(
               "grid grid-cols-[1.4fr_0.8fr_0.7fr_0.7fr] gap-2 rounded-md px-1 py-2 tabular-nums transition-colors duration-500",
               show(step >= 1 && index < step + 1),
-              pick && step >= 4 && "bg-accent font-medium"
+              pick && step >= 4 && "font-semibold"
             )}
           >
             <span className="flex items-center gap-1.5">{name}{pick && step >= 4 ? <CheckIcon weight="bold" className="size-3.5 text-primary-text" /> : null}</span>
             <span>{price}</span><span>{moq}</span><span>{lead}</span>
           </div>
         ))}
-        <p className={cn("mt-3 rounded-lg border border-border bg-background p-2.5 text-[12.5px]", show(step >= 5))}>
+        <p className={cn("mt-3 rounded-lg border border-border p-2.5 text-[12.5px]", show(step >= 5))}>
           Recommend <b>Berry Global</b>: lowest MOQ under 20 days, BRC certificate valid to 2027.
         </p>
       </div>
@@ -253,7 +256,6 @@ export function SupplierCompareArtifact({ step }: { step: number }) {
   );
 }
 
-const favicon = (domain: string) => `https://www.google.com/s2/favicons?domain=${domain}&sz=64`;
 
 type BrowserTab = { icon: ReactNode; title: string; url: string };
 
@@ -261,7 +263,7 @@ type BrowserTab = { icon: ReactNode; title: string; url: string };
 function Browser({ tabs, active, done, children }: { tabs: BrowserTab[]; active: number; done: (index: number) => boolean; children: ReactNode }) {
   return (
     <div className="flex h-full min-h-[21rem] flex-col overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-lg">
-      <div className="flex items-end gap-1 border-b border-border bg-muted/70 px-2 pt-2">
+      <div className="flex items-end gap-1 border-b border-border px-2 pt-2">
         <span className="mb-2.5 mr-1 flex shrink-0 gap-1">
           <i className="size-2.5 rounded-full bg-[#ff5f57]" />
           <i className="size-2.5 rounded-full bg-[#febc2e]" />
@@ -284,7 +286,7 @@ function Browser({ tabs, active, done, children }: { tabs: BrowserTab[]; active:
         ))}
       </div>
       <div className="flex items-center gap-2 border-b border-border px-3 py-1.5 text-[11.5px] text-muted-foreground">
-        <span className="truncate rounded-md bg-muted px-2 py-0.5">{tabs[active].url}</span>
+        <span className="truncate">{tabs[active].url}</span>
       </div>
       <div className="relative flex-1">{children}</div>
     </div>
@@ -293,7 +295,7 @@ function Browser({ tabs, active, done, children }: { tabs: BrowserTab[]; active:
 
 function CheckRow({ label, detail, state }: { label: string; detail: string; state: "idle" | "scan" | "clear" }) {
   return (
-    <div className={cn("flex items-center justify-between gap-3 rounded-md border px-2.5 py-1.5 transition-colors duration-300", state === "clear" ? "border-ok/40 bg-ok/5" : state === "scan" ? "border-primary/50 bg-primary/5" : "border-border")}>
+    <div className={cn("flex items-center justify-between gap-3 rounded-md border px-2.5 py-1.5 transition-colors duration-300", state === "clear" ? "border-ok/40" : state === "scan" ? "border-primary/50" : "border-border")}>
       <span className="min-w-0">
         <span className="block truncate font-medium">{label}</span>
         <span className="block truncate text-[11.5px] text-muted-foreground">{detail}</span>
@@ -309,10 +311,10 @@ function CheckRow({ label, detail, state }: { label: string; detail: string; sta
  */
 export function ComplianceBrowserArtifact({ step }: { step: number }) {
   const tabs: BrowserTab[] = [
-    { icon: <img src={favicon("fda.gov")} alt="" className="size-3.5" />, title: "FDA import alerts", url: "accessdata.fda.gov/cms_ia/importalert" },
-    { icon: <img src={favicon("food.ec.europa.eu")} alt="" className="size-3.5" />, title: "RASFF Window", url: "webgate.ec.europa.eu/rasff-window" },
-    { icon: <img src={favicon("brcgs.com")} alt="" className="size-3.5" />, title: "BRCGS directory", url: "brcgs.com/directory" },
-    { icon: <FilePdfIcon className="size-3.5 text-destructive" />, title: "Lot 87.pdf", url: "ubik / evidence / Lot 87 / health-certificate.pdf" }
+    { icon: <AppMark src="/logos/fda.png" className="size-3.5" />, title: "FDA import alerts", url: "accessdata.fda.gov/cms_ia/importalert" },
+    { icon: <AppMark src="/logos/rasff.png" className="size-3.5" />, title: "RASFF Window", url: "webgate.ec.europa.eu/rasff-window" },
+    { icon: <AppMark src="/logos/brcgs.png" className="size-3.5" />, title: "BRCGS directory", url: "brcgs.com/directory" },
+    { icon: <AppMark src="/logos/pdf.svg" className="size-3.5" />, title: "Lot 87.pdf", url: "ubik / evidence / Lot 87 / health-certificate.pdf" }
   ];
   const active = Math.min(step, 3);
   const fields = [
@@ -344,7 +346,7 @@ export function ComplianceBrowserArtifact({ step }: { step: number }) {
           <div className="rounded-lg border border-border p-3">
             <div className="flex items-center justify-between">
               <span className="font-semibold">Facility EST-4471</span>
-              <span className="rounded-full bg-ok/15 px-2 py-0.5 text-[11.5px] font-medium text-ok-text">Certified</span>
+              <span className="inline-flex items-center gap-1 text-[11.5px] font-medium"><CheckIcon weight="bold" className="size-3 text-ok-text" />Certified</span>
             </div>
             <div className="mt-3 grid grid-cols-2 gap-2 text-[12px]">
               <span className="text-muted-foreground">Programme</span><span>BRCGS Food Safety</span>
@@ -358,7 +360,7 @@ export function ComplianceBrowserArtifact({ step }: { step: number }) {
             {fields.map(([label, value, ok], index) => {
               const checked = step >= 4 || index < 3;
               return (
-                <div key={label} className={cn("flex items-center justify-between gap-2 rounded-md border px-2.5 py-1.5 transition-colors duration-300", checked ? (ok ? "border-ok/40 bg-ok/5" : "border-support/60 bg-support/10") : "border-border")}>
+                <div key={label} className={cn("flex items-center justify-between gap-2 rounded-md border px-2.5 py-1.5 transition-colors duration-300", checked ? (ok ? "border-ok/40" : "border-support/60") : "border-border")}>
                   <span className="text-muted-foreground">{label}</span>
                   <span className="flex items-center gap-1.5 font-medium tabular-nums">
                     {value}
@@ -404,11 +406,11 @@ export function ContainerLoadArtifact({ step }: { step: number }) {
   const { L, W, H } = BOX;
   const loaded = step >= 2;
   return (
-    <Window title="Load plan · SH-29481 · 40' reefer" badge={<img src={favicon("maersk.com")} alt="" className="size-4" />}>
+    <Window title="Load plan · SH-29481 · 40' reefer" badge={<AppMark src={appIcons.Maersk} />}>
       <div className="grid gap-2 p-3 text-[12.5px]">
         <svg viewBox="0 0 330 205" className="mx-auto h-48 w-full" role="img" aria-label="Isometric 40-foot reefer container loading 20 pallets">
           {/* Far walls and floor, faint, so the pallets read as inside the box. */}
-          <polygon points={face([[0, 0, 0], [L, 0, 0], [L, W, 0], [0, W, 0]])} fill="hsl(var(--muted))" stroke="hsl(var(--border-strong))" strokeWidth="0.8" />
+          <polygon points={face([[0, 0, 0], [L, 0, 0], [L, W, 0], [0, W, 0]])} fill="none" stroke="hsl(var(--border-strong))" strokeWidth="0.8" />
           <polygon points={face([[0, 0, 0], [L, 0, 0], [L, 0, H], [0, 0, H]])} fill="hsl(var(--primary) / 0.05)" stroke="hsl(var(--border-strong))" strokeWidth="0.8" />
           <polygon points={face([[0, 0, 0], [0, W, 0], [0, W, H], [0, 0, H]])} fill="hsl(var(--primary) / 0.1)" stroke="hsl(var(--border-strong))" strokeWidth="0.8" />
           {pallets.map((pallet) => (
@@ -426,12 +428,12 @@ export function ContainerLoadArtifact({ step }: { step: number }) {
           <span className="rounded-md border border-border px-2 py-1.5"><span className="block text-[11px] text-muted-foreground">USD/INR</span>83.2</span>
           <span className="rounded-md border border-border px-2 py-1.5"><span className="block text-[11px] text-muted-foreground">Landed / ctn</span>$40.29</span>
         </div>
-        <div className={cn("rounded-lg border border-border bg-background p-2.5", show(step >= 3))}>
+        <div className={cn("rounded-lg border border-border p-2.5", show(step >= 3))}>
           <div className="flex items-center justify-between gap-2">
             <span className="text-muted-foreground">Landed margin <span className="font-semibold text-ok-text tabular-nums">18.4%</span></span>
-            <span className={cn("inline-flex items-center gap-1.5", show(step >= 4))}><FilePdfIcon className="size-4 text-destructive" />INV-2481.pdf</span>
+            <span className={cn("inline-flex items-center gap-1.5", show(step >= 4))}><AppMark src="/logos/pdf.svg" />INV-2481.pdf</span>
           </div>
-          <div className="relative mt-2 h-2 rounded-full bg-muted">
+          <div className="relative mt-2 h-2 rounded-full ring-1 ring-inset ring-border-strong">
             <span className="absolute inset-y-0 left-0 rounded-full bg-ok transition-[width] duration-700" style={{ width: step >= 3 ? "73%" : "0%" }} />
             <span className="absolute -top-1 h-4 w-px bg-foreground" style={{ left: "70%" }} title="17.5% floor" />
           </div>

@@ -6,8 +6,8 @@
 // and /pricing or /security declared themselves duplicates of the homepage.
 //
 // Each route gets dist/<route>/index.html with its own head and the rendered
-// page inside #prerender. dist/spa.html keeps the untouched shell for every
-// other path (see the catch-all in netlify.toml).
+// page inside #prerender. Unknown paths get dist/404.html (rendered from the
+// NotFound page, noindex), which Netlify serves with a 404 status.
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -32,7 +32,8 @@ function applyHead(template, head) {
   html = setMeta(html, tag("name", "description"), head.description);
   html = setMeta(html, tag("property", "og:title"), head.title);
   html = setMeta(html, tag("property", "og:description"), head.description);
-  html = setMeta(html, tag("property", "og:url"), head.canonical);
+  if (head.canonical) html = setMeta(html, tag("property", "og:url"), head.canonical);
+  else html = html.replace(/\s*<meta property="og:url"[^>]*>/, "");
   html = setMeta(html, tag("property", "og:type"), head.type);
   html = setMeta(html, tag("name", "twitter:title"), head.title);
   html = setMeta(html, tag("name", "twitter:description"), head.description);
@@ -49,6 +50,8 @@ function applyHead(template, head) {
     html = setMeta(html, tag("property", "og:image:alt"), head.imageAlt);
     html = setMeta(html, tag("name", "twitter:image:alt"), head.imageAlt);
   }
+  if (head.noindex) html = html.replace("</head>", '  <meta name="robots" content="noindex" />\n  </head>');
+  if (!head.canonical) return html.replace(/\s*<link\s+rel="canonical"[^>]*>/, "");
   return setMeta(html, /(<link\s+rel="canonical"\s+href=")([^"]*)(")/, head.canonical);
 }
 
@@ -61,16 +64,27 @@ const routes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => ne
 
 const template = await readFile(path.join(dist, "index.html"), "utf8");
 if (!template.includes('<div id="root"></div>')) throw new Error("prerender: #root not found in dist/index.html");
-await writeFile(path.join(dist, "spa.html"), template);
 
 const { render } = await import(pathToFileURL(path.join(ssrDir, "entry-server.js")).href);
 
 let failed = 0;
+// 404.html: the catch-all route renders the NotFound page (noindex, no canonical).
+{
+  const { html, head } = await render("/404");
+  if (!head?.noindex || head.canonical) throw new Error("prerender: the 404 page must be noindex without a canonical");
+  const page = applyHead(template, head).replace(
+    '<div id="root"></div>',
+    `<div id="prerender">${html}</div><div id="root"></div>`
+  );
+  await writeFile(path.join(dist, "404.html"), page);
+  console.log("prerendered 404.html");
+}
+
 for (const route of routes) {
   try {
     const { html, head } = await render(route);
     if (!head) throw new Error("page rendered no <Seo>");
-    if (head.canonical !== `${ORIGIN}${route}` && !(route === "/" && head.canonical === `${ORIGIN}/`)) {
+    if (head.canonical !== `${ORIGIN}${route}` || (route !== "/" && !route.endsWith("/"))) {
       throw new Error(`canonical ${head.canonical} does not match the sitemap URL`);
     }
     const page = applyHead(template, head).replace(

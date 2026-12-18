@@ -95,7 +95,7 @@ export function HowWorkflowCarousel({ compact = false }: HowWorkflowCarouselProp
             </ol>
             {!compact ? (
               <Button asChild variant="outline" className="mt-6 border-primary-foreground/70 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">
-                <Link to="/demo">
+                <Link to="/demo/">
                   Request demo <ArrowRightIcon data-icon="inline-end" />
                 </Link>
               </Button>

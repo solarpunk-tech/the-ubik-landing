@@ -14,7 +14,7 @@ type Subprocessor = {
 const subprocessors: Subprocessor[] = [
   {
     name: "Recall.ai",
-    purpose: "Meeting recording & transcription",
+    purpose: "Meeting recording and transcription for older versions of the desktop app (being retired)",
     data: "Meeting audio/video and transcripts (customer content)",
     location: "United States"
   },
@@ -26,9 +26,15 @@ const subprocessors: Subprocessor[] = [
   },
   {
     name: "Amazon Web Services",
-    purpose: "AI model processing (Amazon Bedrock), document text extraction and file storage",
-    data: "Prompts and outputs from customer content; customer-uploaded files and document images",
-    location: "India"
+    purpose: "Application hosting (Amazon EC2) for parts of the ubik service, including mail and calendar connections; AI model processing (Amazon Bedrock); document text extraction and file storage",
+    data: "Account data and customer content handled by those services; prompts and outputs; customer-uploaded files and document images",
+    location: "India; image generation in the United States"
+  },
+  {
+    name: "Aurinko",
+    purpose: "Email and calendar API provider (Gmail, Google Calendar, Contacts, Outlook)",
+    data: "Mailbox, calendar and contact content (customer content)",
+    location: "United States"
   },
   {
     name: "Google Workspace",
@@ -38,14 +44,8 @@ const subprocessors: Subprocessor[] = [
   },
   {
     name: "Google (Gemini API)",
-    purpose: "AI model processing for market and news signals",
-    data: "Prompts that may include customer context",
-    location: "United States"
-  },
-  {
-    name: "Aurinko",
-    purpose: "Email and calendar sync",
-    data: "Mailbox and calendar content",
+    purpose: "AI model processing for market and news signals, and live transcription of meetings recorded by the desktop app",
+    data: "Prompts that may include customer context; meeting audio and transcripts",
     location: "United States"
   },
   {
@@ -156,16 +156,16 @@ export default function Subprocessors() {
   return (
     <PageShell>
       <Seo
-        title="Subprocessors | Ubik"
-        description="Third-party subprocessors used to deliver Ubik services."
-        canonical="https://theubik.com/legal/subprocessors"
+        title="Subprocessors | ubik"
+        description="Third-party subprocessors used to deliver ubik services."
+        canonical="https://theubik.com/legal/subprocessors/"
       />
       <main className="container-page section-y">
         <article className="mx-auto max-w-5xl">
-          <p className="text-sm font-medium text-muted-foreground">Version 1.2 — last updated 24 November 2026</p>
+          <p className="text-sm font-medium text-muted-foreground">Version 1.2, effective 18 December 2026</p>
           <h1 className="mt-3 text-5xl font-semibold">Subprocessors</h1>
           <p className="mt-6 max-w-3xl text-lg leading-8 text-muted-foreground">
-            This page lists the third-party subprocessors that Ubik (Solarpunk Technology) engages to process customer personal data or content in delivering the Ubik service.
+            This page lists the third-party subprocessors that ubik (Solarpunk Technology) engages to process customer personal data or content in delivering the ubik service.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Button asChild>
@@ -190,7 +190,7 @@ export default function Subprocessors() {
           <section className="mt-10 grid gap-3 leading-7 text-muted-foreground">
             <h2 className="text-2xl font-semibold text-foreground">Changes in version 1.2</h2>
             <p>
-              This version corrects the list so that it matches the services we use today. Added: Amazon Web Services, Aurinko, Exa, Google (Gemini API), Langfuse, Loops, Okta (Auth0 FGA), Perplexity and Vonage. Removed, because they no longer process customer data: Mem0, Razorpay and Tavily.
+              This version corrects the list so that it matches the services we use today. Added: Amazon Web Services, Exa, Google (Gemini API), Langfuse, Loops, Okta (Auth0 FGA), Perplexity and Vonage. Removed, because they no longer process customer data: Mem0, Razorpay and Tavily. Recall.ai is now used only by older versions of the desktop app; current versions record meetings themselves and transcribe them through Google (Gemini API).
             </p>
             <p>
               The record of AI prompts and responses described in our Privacy Notice is stored on Google Cloud Platform. It is not sent to any additional subprocessor.
@@ -231,7 +231,7 @@ export default function Subprocessors() {
           <section className="mt-10 grid gap-3 leading-7 text-muted-foreground">
             <h2 className="text-2xl font-semibold text-foreground">Transfers</h2>
             <p>
-              For transfers to US-based subprocessors, Ubik relies on the EU Standard Contractual Clauses (SCCs, Modules 2 and 3) together with a Data Processing Agreement per subprocessor. See our Privacy Notice and Data Processing Agreement for detail.
+              For transfers to US-based subprocessors, ubik relies on the EU Standard Contractual Clauses (SCCs, Modules 2 and 3) together with a Data Processing Agreement per subprocessor. See our Privacy Notice and Data Processing Agreement for detail.
             </p>
           </section>
         </article>

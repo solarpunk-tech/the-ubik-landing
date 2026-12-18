@@ -1,5 +1,7 @@
+import { DiscoverCta } from "@/components/landing/DiscussButton";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { AppleLogoIcon, PlusIcon, WindowsLogoIcon, XIcon } from "@phosphor-icons/react";
+import { PlusIcon, XIcon } from "@phosphor-icons/react";
+import { useReducedMotion } from "motion/react";
 import { useDetectedOS } from "@/lib/use-detected-os";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -18,26 +20,54 @@ import { externalLinks } from "@/lib/links";
 import { trackEvent } from "@/lib/posthog";
 import { cn } from "@/lib/utils";
 
+/** Mac, Windows, iPhone and Android marks taking turns beside "ubik app". Reduced motion holds on the first. */
+const platformMarks = [
+  { src: "/logos/apple.svg", mono: true },
+  { src: "/logos/windows.svg" },
+  { src: "/logos/appstore.svg" },
+  { src: "/logos/googleplay.svg" }
+];
+
+function PlatformMark() {
+  const reducedMotion = Boolean(useReducedMotion());
+  const [index, setIndex] = useState(0);
+  useEffect(() => {
+    if (reducedMotion) return;
+    const timer = window.setInterval(() => setIndex((value) => (value + 1) % platformMarks.length), 1800);
+    return () => window.clearInterval(timer);
+  }, [reducedMotion]);
+  return (
+    <span className="platform-mark" aria-hidden>
+      {platformMarks.map((mark, i) => (
+        <span
+          key={mark.src}
+          className={cn("platform-mark-item", i === index && "is-on", mark.mono && "is-mono")}
+          style={mark.mono ? { WebkitMaskImage: `url(${mark.src})`, maskImage: `url(${mark.src})` } : { backgroundImage: `url(${mark.src})` }}
+        />
+      ))}
+    </span>
+  );
+}
+
 export function PageShell({ children }: { children: React.ReactNode }) {
   const { i18n, t } = useTranslation();
   const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [hasScrolled, setHasScrolled] = useState(false);
   const detectedOS = useDetectedOS();
-  const downloadHref = `/download?os=${detectedOS}`;
-  const DownloadOSIcon = detectedOS === "windows" ? WindowsLogoIcon : AppleLogoIcon;
-  const downloadAriaLabel = `Download ubik Meetings for ${detectedOS === "windows" ? "Windows" : "Mac"}`;
+  const downloadHref = `/download/?os=${detectedOS}`;
+  const downloadAriaLabel = "Download the ubik app for Mac, Windows, iPhone or Android";
   const resolvedLanguage = (i18n.resolvedLanguage ?? i18n.language ?? "en").split("-")[0];
   const selectedLanguage = supportedLanguages.includes(resolvedLanguage)
     ? resolvedLanguage
     : "en";
   const navItems = [
-    { to: "/workflows", label: t("nav.workflows") },
-    { to: "/platform", label: t("nav.platform") },
-    { to: "/pricing", label: t("nav.pricing", { defaultValue: "Pricing" }) },
-    { to: "/security", label: t("nav.trust", { defaultValue: "Security" }) },
-    { to: "/blog", label: t("nav.journal", { defaultValue: "Trade Notes" }) },
-    { to: downloadHref, label: "Ubik App", download: true }
+    { to: "/workflows/", label: t("nav.workflows") },
+    { to: "/platform/", label: t("nav.platform") },
+    { to: "/pricing/", label: t("nav.pricing", { defaultValue: "Pricing" }) },
+    { to: "/security/", label: t("nav.trust", { defaultValue: "Security" }) },
+    { to: "/blog/", label: t("nav.journal", { defaultValue: "Trade Notes" }) },
+    { to: downloadHref, label: "ubik app", download: true }
   ];
 
   function handleLanguageChange(language: string) {
@@ -70,16 +100,11 @@ export function PageShell({ children }: { children: React.ReactNode }) {
           <nav className="hidden items-center gap-4 text-sm lg:flex">
             {navItems.map((item) =>
               item.download ? (
-                <NavLink key={item.to} to={item.to} aria-label={downloadAriaLabel} className="nav-meetings-link">
-                  <span className="nav-local-copy nav-local-rest" aria-hidden>
-                    {item.label}
-                  </span>
-                  <span className="nav-local-copy nav-local-action" aria-hidden>
-                    <DownloadOSIcon weight="fill" />
-                    Download
-                  </span>
+                <NavLink key={item.to} to={item.to} aria-label={downloadAriaLabel} className="nav-meetings-link nav-app-link">
+                  <PlatformMark />
+                  <span aria-hidden>{item.label}</span>
                 </NavLink>
-              ) : item.to === "/workflows" ? (
+              ) : item.to === "/workflows/" ? (
                 <WorkflowsMenu key={item.to} label={item.label} />
               ) : (
                 <NavLink key={item.to} to={item.to} className="nav-link">
@@ -104,13 +129,12 @@ export function PageShell({ children }: { children: React.ReactNode }) {
               ))}
             </select>
             )}
-            <Link
-              to="/demo"
-              onClick={() => trackEvent("cta_clicked", { cta: "discuss_workflow", location: "nav" })}
-              className="nav-try-link inline-flex h-9 items-center whitespace-nowrap justify-center border border-primary bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              {t("nav.cta")}
-            </Link>
+            <DiscoverCta
+              size="sm"
+              label={t("nav.cta")}
+              className="nav-try-link"
+              onNavigate={() => trackEvent("cta_clicked", { cta: "discuss_workflow", location: "nav" })}
+            />
             <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
               <SheetTrigger asChild>
                 <button
@@ -136,7 +160,7 @@ export function PageShell({ children }: { children: React.ReactNode }) {
                     </Link>
                   ))}
                   <Button asChild className="mt-4" onClick={() => setMenuOpen(false)}>
-                    <Link to="/demo" onClick={() => trackEvent("cta_clicked", { cta: "discuss_workflow", location: "mobile_nav" })}>
+                    <Link to="/demo/" onClick={() => trackEvent("cta_clicked", { cta: "discuss_workflow", location: "mobile_nav" })}>
                       {t("nav.cta")}
                     </Link>
                   </Button>
@@ -154,7 +178,7 @@ export function PageShell({ children }: { children: React.ReactNode }) {
             <div className="flex flex-wrap items-center justify-between gap-6">
               <BrandLogo />
               <Link
-                to="/security"
+                to="/security/"
                 className="flex items-center gap-3 rounded-xl border border-border bg-card/70 py-2 pl-4 pr-2 transition-colors hover:border-border-strong"
                 aria-label={t("footer.socLink")}
               >
@@ -175,7 +199,7 @@ export function PageShell({ children }: { children: React.ReactNode }) {
               </span>
               <span aria-hidden className="h-4 w-px bg-border" />
               <Link
-                to="/demo"
+                to="/demo/"
                 onClick={() => trackEvent("cta_clicked", { cta: "discuss_workflow", location: "footer" })}
                 className="font-medium text-primary-text hover:underline"
               >
@@ -186,23 +210,23 @@ export function PageShell({ children }: { children: React.ReactNode }) {
           <div className="grid grid-cols-2 gap-8 py-10 sm:grid-cols-3">
             <nav aria-label={t("footer.product")} className="grid content-start gap-2.5 text-sm">
               <p className="text-[12.5px] font-medium text-muted-foreground">{t("footer.product")}</p>
-              <Link to="/workflows" className="hover:text-primary-text">{t("footer.workflows")}</Link>
-              <Link to="/platform" className="hover:text-primary-text">{t("footer.platform")}</Link>
-              <Link to="/pricing" className="hover:text-primary-text">{t("footer.pricing")}</Link>
-              <Link to={downloadHref} className="hover:text-primary-text">Ubik App</Link>
+              <Link to="/workflows/" className="hover:text-primary-text">{t("footer.workflows")}</Link>
+              <Link to="/platform/" className="hover:text-primary-text">{t("footer.platform")}</Link>
+              <Link to="/pricing/" className="hover:text-primary-text">{t("footer.pricing")}</Link>
+              <Link to={downloadHref} className="hover:text-primary-text">ubik app</Link>
             </nav>
             <nav aria-label={t("footer.resources")} className="grid content-start gap-2.5 text-sm">
               <p className="text-[12.5px] font-medium text-muted-foreground">{t("footer.resources")}</p>
-              <Link to="/blog" className="hover:text-primary-text">{t("footer.notes")}</Link>
+              <Link to="/blog/" className="hover:text-primary-text">{t("footer.notes")}</Link>
               <a href={externalLinks.docs} className="hover:text-primary-text">{t("nav.guide", { defaultValue: "Guide" })}</a>
-              <Link to="/security" className="hover:text-primary-text">{t("nav.trust", { defaultValue: "Security" })}</Link>
+              <Link to="/security/" className="hover:text-primary-text">{t("nav.trust", { defaultValue: "Security" })}</Link>
             </nav>
             <nav aria-label={t("footer.legal")} className="grid content-start gap-2.5 text-sm">
               <p className="text-[12.5px] font-medium text-muted-foreground">{t("footer.legal")}</p>
-              <Link to="/legal/privacy" className="hover:text-primary-text">{t("nav.privacy", { defaultValue: "Privacy" })}</Link>
-              <Link to="/legal/subprocessors" className="hover:text-primary-text">Subprocessors</Link>
-              <Link to="/legal/cookies" className="hover:text-primary-text">Cookies</Link>
-              <Link to="/terms-of-service" className="hover:text-primary-text">{t("nav.terms", { defaultValue: "Terms" })}</Link>
+              <Link to="/legal/privacy/" className="hover:text-primary-text">{t("nav.privacy", { defaultValue: "Privacy" })}</Link>
+              <Link to="/legal/subprocessors/" className="hover:text-primary-text">Subprocessors</Link>
+              <Link to="/legal/cookies/" className="hover:text-primary-text">Cookies</Link>
+              <Link to="/terms-of-service/" className="hover:text-primary-text">{t("nav.terms", { defaultValue: "Terms" })}</Link>
             </nav>
           </div>
         </div>
@@ -213,7 +237,7 @@ export function PageShell({ children }: { children: React.ReactNode }) {
             <div className="relative order-first mx-auto w-full max-w-[34rem] lg:order-none">
               <DotWordmark className="h-32 sm:h-40" />
               <Link
-                to="/demo"
+                to="/demo/"
                 onClick={() => trackEvent("cta_clicked", { cta: "discuss_workflow", location: "footer_wordmark" })}
                 className="absolute left-1/2 top-1/2 inline-flex h-9 whitespace-nowrap -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-full border border-border bg-background/90 px-4 text-[13px] font-medium text-foreground shadow-sm backdrop-blur hover:border-border-strong"
               >
@@ -250,7 +274,7 @@ function WorkflowsMenu({ label }: { label: string }) {
               ))}
             </ul>
             <NavigationMenuLink asChild>
-              <Link to="/workflows" className="mt-1 !flex items-center justify-between rounded-lg border-t border-border !px-3 !py-2.5 text-[13px] font-medium text-primary-text hover:bg-muted">
+              <Link to="/workflows/" className="mt-1 !flex items-center justify-between rounded-lg border-t border-border !px-3 !py-2.5 text-[13px] font-medium text-primary-text hover:bg-muted">
                 {t("workflows.labels.all")} <span aria-hidden>→</span>
               </Link>
             </NavigationMenuLink>

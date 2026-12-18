@@ -53,12 +53,12 @@ const ConnectorsFeature = ({ label, more }: { label: string; more: string }) => 
 );
 
 const desktopApps = [
-  { label: "Mac", href: "/download?os=mac", icon: AppleLogoIcon },
-  { label: "Windows", href: "/download?os=windows", icon: WindowsLogoIcon }
+  { label: "Mac", href: "/download/?os=mac", icon: AppleLogoIcon },
+  { label: "Windows", href: "/download/?os=windows", icon: WindowsLogoIcon }
 ];
 
 const mobileApps: { label: string; icon: typeof AppStoreLogoIcon; href?: string }[] = [
-  { label: "iOS", icon: AppStoreLogoIcon },
+  { label: "iOS", icon: AppStoreLogoIcon, href: "https://apps.apple.com/us/app/ubik-app/id6808150067" },
   { label: "Android", icon: GooglePlayLogoIcon, href: "https://play.google.com/store/apps/details?id=technology.solarpunk.ubik.capture" }
 ];
 
@@ -109,18 +109,7 @@ export default function Pricing() {
       <Seo
         title={t("pricing.seo.title")}
         description={t("pricing.seo.description")}
-        canonical="https://theubik.com/pricing"
-      />
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Product",
-          name: "Ubik",
-          description: "AI operating workspace for perishable trade operators, priced per workflow with no user or token limit.",
-          offers: [
-            { "@type": "Offer", name: "First workflow", price: "0", priceCurrency: "USD", description: "One workflow run end to end for a month, free; then priced per workflow with no user or token limit." }
-          ]
-        }}
+        canonical="https://theubik.com/pricing/"
       />
 
       <JsonLd
@@ -162,7 +151,7 @@ export default function Pricing() {
                 <FeatureList features={enterpriseFeatures} />
                 <div className="grid gap-3">
                   <Button asChild size="lg">
-                    <Link to="/demo" onClick={() => trackEvent("cta_clicked", { cta: "request_demo", location: "pricing_start" })}>
+                    <Link to="/demo/" onClick={() => trackEvent("cta_clicked", { cta: "request_demo", location: "pricing_start" })}>
                       {t("pricing.start.cta")} <ArrowRightIcon data-icon="inline-end" />
                     </Link>
                   </Button>

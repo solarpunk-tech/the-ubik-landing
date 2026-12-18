@@ -22,7 +22,7 @@ export default function Demo() {
 
   return (
     <PageShell>
-      <Seo title={t("demo.seo.title")} description={t("demo.seo.description")} canonical="https://theubik.com/demo" />
+      <Seo title={t("demo.seo.title")} description={t("demo.seo.description")} canonical="https://theubik.com/demo/" />
       <main className="relative overflow-clip">
         <section className="container-page relative z-10 grid gap-10 pt-14 pb-16 sm:pt-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:pb-24">
           <div>
@@ -67,7 +67,7 @@ export default function Demo() {
               onLoad={() => trackEvent("booking_calendar_loaded", { location: "demo" })}
             />
             <p className="border-t border-border px-5 py-3 text-xs leading-5 text-muted-foreground">
-              {t("demo.privacy")} <Link to="/legal/privacy" className="underline underline-offset-2">{t("demo.privacyLink")}</Link>
+              {t("demo.privacy")} <Link to="/legal/privacy/" className="underline underline-offset-2">{t("demo.privacyLink")}</Link>
             </p>
           </div>
         </section>

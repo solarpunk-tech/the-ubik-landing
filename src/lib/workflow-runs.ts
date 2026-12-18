@@ -95,10 +95,10 @@ export const workflowRuns: Record<WorkflowSlug, WorkflowRunData> = {
         title: "Changes received",
         columns: ["PO", "Field", "Before", "After"],
         rows: [
-          { cells: ["ZFPO-06106", "Production status", "50%", "70%"], verdict: ok("Changed"), flag: 3 },
-          { cells: ["ZFPO-06106", "ETD", "12 Nov", "18 Nov"], verdict: bad("Moved"), flag: 3 },
-          { cells: ["ZFPO-06111", "Container", "—", "MSKU 482 117 3"], verdict: ok("New"), flag: 3 },
-          { cells: ["ZFPO-06120", "B/L", "—", "—"], verdict: muted("No change") }
+          { cells: ["PO-20418", "Production status", "50%", "70%"], verdict: ok("Changed"), flag: 3 },
+          { cells: ["PO-20418", "ETD", "12 Nov", "18 Nov"], verdict: bad("Moved"), flag: 3 },
+          { cells: ["PO-20423", "Container", "—", "MSKU 482 117 3"], verdict: ok("New"), flag: 3 },
+          { cells: ["PO-20431", "B/L", "—", "—"], verdict: muted("No change") }
         ],
         finding: { tone: "warn", severity: "Warning", text: "ETD moved six days. It goes in this week's change report.", owner: "Internal" }
       },
@@ -108,7 +108,7 @@ export const workflowRuns: Record<WorkflowSlug, WorkflowRunData> = {
         subject: "Re: Weekly Schedule · two POs to confirm",
         body: [
           "Hello,",
-          "Thanks for the update. For ZFPO-06106 the ETD moved from 12 to 18 Nov. Can you confirm the vessel, and whether ZFPO-06120 has a B/L number yet?",
+          "Thanks for the update. For PO-20418 the ETD moved from 12 to 18 Nov. Can you confirm the vessel, and whether PO-20431 has a B/L number yet?",
           "The two rows are attached."
         ],
         attached: "Selected POs.xlsx",
@@ -121,14 +121,14 @@ export const workflowRuns: Record<WorkflowSlug, WorkflowRunData> = {
 
   "shipment-documents": {
     app: "Document verification",
-    ref: "ZFPO-06106",
+    ref: "PO-20418",
     badges: ["Sailed", "Receiving"],
     screens: [
       {
         kind: "list",
         title: "Emails to file",
         rows: [
-          { icon: Gmail, title: "Docs for ZFPO-06106", files: ["INV-7781.pdf", "PL-7781.xlsx", "BL draft.pdf"], pill: ok("Filed"), reason: "PO number printed on the invoice" },
+          { icon: Gmail, title: "Docs for PO-20418", files: ["INV-7781.pdf", "PL-7781.xlsx", "BL draft.pdf"], pill: ok("Filed"), reason: "PO number printed on the invoice" },
           { icon: Gmail, title: "Health cert, lot 2207", files: ["HC_2207.pdf"], pill: warn("Needs confirmation"), reason: "Only a lot code matched." },
           { icon: Gmail, title: "Fwd: ISF worksheet", files: ["ISF 10+2.xlsx"], pill: ok("Filed"), reason: "PO number in the file name" }
         ],
@@ -158,10 +158,10 @@ export const workflowRuns: Record<WorkflowSlug, WorkflowRunData> = {
       {
         kind: "draft",
         to: "Supplier 214 · exports team",
-        subject: "ZFPO-06106: net weight on the packing list",
+        subject: "PO-20418: net weight on the packing list",
         body: [
           "Hello,",
-          "The packing list for ZFPO-06106 shows 21,450 kg net. The invoice and the PO show 21,600 kg. Please send a corrected packing list, or confirm which figure is right."
+          "The packing list for PO-20418 shows 21,450 kg net. The invoice and the PO show 21,600 kg. Please send a corrected packing list, or confirm which figure is right."
         ],
         attached: "PL-7781.xlsx, INV-7781.pdf",
         note: "Drafted from this PO. Change anything before you send.",

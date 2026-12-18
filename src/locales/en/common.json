@@ -18,7 +18,7 @@
     "platform": "Platform",
     "pricing": "Pricing",
     "notes": "Trade Notes",
-    "tagline": "AI-native platform for cross-border trade.",
+    "tagline": "Self-improving operating system for food trade.",
     "product": "Product",
     "resources": "Resources",
     "legal": "Legal",
@@ -38,21 +38,21 @@
   },
   "home": {
     "seo": {
-      "title": "ubik | AI-native platform for cross-border trade",
-      "description": "ubik is an AI-native platform for cross-border trade. Its agents read email, WhatsApp, the ERP and documents, work order changes and exceptions through under your rules, and show every decision."
+      "title": "ubik | Self-improving operating system for food trade",
+      "description": "ubik is a self-improving operating system for food trade. It runs orders, papers and payments in one system, reading email, WhatsApp, the ERP and documents, and learns from every decision your team approves."
     },
     "hero": {
-      "eyebrow": "AI-native platform for cross-border trade",
-      "titleLead": "AI teammate for",
-      "titleEmphasis": "cross‑border trade",
-      "lede": "ERP runs the floor. ubik runs the trade: one owner, one record, across every department and stakeholder.",
-      "definition": "ubik is an AI-native platform for cross-border trade. It reads your email, WhatsApp, ERP and documents, works order changes and supplier, shipment and document exceptions through under your rules, and drafts the next action for your team to approve.",
+      "eyebrow": "Self-improving operating system for food trade",
+      "titleLead": "The self-improving operating system for",
+      "titleEmphasis": "food trade",
+      "lede": "Orders, papers and payments in one system. It learns from every decision your team approves.",
+      "definition": "ubik is a self-improving operating system for food trade. It reads your email, WhatsApp, ERP and documents, works order changes and supplier, shipment and document exceptions through under your rules, drafts the next action for your team to approve, and learns from every decision.",
       "example": "See the workflows",
       "scaleLabel": "Built for teams moving",
       "scale": [
         {
           "label": "Volume handled",
-          "value": "50,000+",
+          "value": "5,000+",
           "note": "containers a year"
         },
         {
@@ -237,7 +237,7 @@
       "live": "This week"
     },
     "workflows": {
-      "title": "Equip ubik with workflows, not skills",
+      "title": "What importers and exporters already run on ubik",
       "lede": "Four workflows running for teams today, each starting from the email, sheet or ERP record you already get",
       "spineLabel": "How ubik works across your teams",
       "rail": "ubik is working",
@@ -801,29 +801,59 @@
     "pilot": {
       "title": "Decades of trade secrets at your fingertips",
       "widget": {
-        "pick": "Supplier updates",
-        "reads": "Reads",
-        "drafts": "Drafts",
-        "writes": "Writes",
-        "afterApproval": "After approval",
-        "reviewed": "Reviewed",
-        "live": "Live on your threads",
-        "before": "Before",
-        "pilot": "Pilot",
-        "expand": "Expand"
+        "keys": {
+          "people": "People",
+          "process": "Process",
+          "tech": "Tech"
+        },
+        "ourTeam": "ubik",
+        "mapped": "5 steps mapped",
+        "connected": "Connected",
+        "signsOff": "Signs off every write",
+        "rules": "Approval rules agreed",
+        "access": [
+          {
+            "app": "outlook",
+            "label": "Read"
+          },
+          {
+            "app": "excel",
+            "label": "Draft"
+          },
+          {
+            "app": "sap",
+            "label": "Ask"
+          }
+        ],
+        "approved": "Every write approved",
+        "drafts": "Agent drafts",
+        "people": {
+          "before": "12",
+          "after": "2"
+        },
+        "time": {
+          "before": "7 days",
+          "after": "3 hours",
+          "label": "to PO"
+        },
+        "next": "Add the next workflow"
       },
       "steps": [
         {
-          "title": "Map the work"
+          "title": "Map one workflow",
+          "when": "Days 1–15"
         },
         {
-          "title": "Agree the scope"
+          "title": "Agree what it can touch",
+          "when": "Before go-live"
         },
         {
-          "title": "Run a controlled pilot"
+          "title": "Pilot on live orders",
+          "when": "Days 16–45"
         },
         {
-          "title": "Review the result"
+          "title": "Run the full cycle",
+          "when": "Days 46–60"
         }
       ]
     },
@@ -849,7 +879,7 @@
       "items": [
         {
           "q": "What is ubik?",
-          "a": "ubik is an AI teammate for cross-border trade that works orders, shipments, documents and supplier updates across email, WhatsApp and your ERP, with one record per shipment."
+          "a": "ubik is a self-improving operating system for food trade that works orders, shipments, documents and supplier updates across email, WhatsApp and your ERP, with one record per shipment."
         },
         {
           "q": "Who is ubik for?",
@@ -896,11 +926,1193 @@
       "title": "Find the bottleneck worth automating first",
       "copy": "Walk through one live process with our team. Leave with an outline of the first workflow and the information it needs.",
       "pricing": "Priced per workflow, with no user or token limit."
+    },
+    "stack": {
+      "viewAll": "View all workflows",
+      "approved": "Approved",
+      "learned": "Learned",
+      "approve": "Approve",
+      "items": {
+        "quotes": {
+          "title": "Inquiries and quotes",
+          "href": "/demo/",
+          "stage": "sales",
+          "headline": "Every inquiry quoted from free stock and chased",
+          "viz": {
+            "kind": "bars",
+            "max": 10,
+            "unit": "{v}%",
+            "rows": [
+              {
+                "label": "Margin",
+                "before": 6.8,
+                "after": 9.2
+              },
+              {
+                "label": "Floor",
+                "before": 8,
+                "after": 8
+              }
+            ]
+          },
+          "outcome": {
+            "label": "Margin on this quote",
+            "before": "6.8%",
+            "after": "9.2%",
+            "worse": "6.8%"
+          },
+          "steps": [
+            {
+              "name": "Inquiry in",
+              "by": {
+                "name": "Inbox agent",
+                "agent": true
+              },
+              "app": "outlook"
+            },
+            {
+              "name": "Cost checked",
+              "by": {
+                "name": "Pricing agent",
+                "agent": true
+              },
+              "app": "sap"
+            },
+            {
+              "name": "Counter drafted",
+              "by": {
+                "name": "Pricing agent",
+                "agent": true
+              },
+              "app": "excel"
+            },
+            {
+              "name": "Sent",
+              "by": {
+                "name": "Hannah Cole",
+                "role": "Commercial lead"
+              },
+              "app": "outlook"
+            },
+            {
+              "name": "Kept",
+              "by": {
+                "name": "Memory agent",
+                "agent": true
+              },
+              "app": "sap"
+            }
+          ],
+          "app": "outlook",
+          "from": {
+            "name": "Karen Liu",
+            "role": "Purchasing manager, Coastal Kitchen"
+          },
+          "signal": "PUD 31/40 at $3.85/lb to match a competitor",
+          "question": "Match $3.85, or counter?",
+          "options": [
+            {
+              "label": "Match $3.85",
+              "note": "Under the 8% floor",
+              "good": false
+            },
+            {
+              "label": "Counter at $3.95",
+              "note": "9.2%, above the floor",
+              "good": true
+            }
+          ],
+          "decider": {
+            "name": "Hannah Cole",
+            "role": "Commercial lead"
+          },
+          "learned": "Coastal Kitchen takes a counter within 3%. Counter before matching.",
+          "action": "Send",
+          "done": "Sent",
+          "panel": {
+            "kind": "mail",
+            "subject": "PUD 31/40, 1,200 cartons",
+            "body": "We have $3.85/lb from another packer. Can you match it by Friday?",
+            "to": "Reply to Karen Liu",
+            "reply": "Hi Karen, we can do {price} on the 1,200 cartons in stock, loading this week.",
+            "prices": [
+              "$3.85/lb",
+              "$3.95/lb"
+            ],
+            "ruler": {
+              "min": 3.5,
+              "max": 4.1,
+              "cost": 3.59,
+              "floor": 3.9,
+              "ask": 3.85,
+              "last": 4.05,
+              "prices": [
+                3.85,
+                3.95
+              ],
+              "labels": {
+                "cost": "Cost",
+                "floor": "8% floor",
+                "ask": "Their ask",
+                "last": "Last quote",
+                "ours": "Ours"
+              }
+            }
+          }
+        },
+        "credit-collections": {
+          "title": "Credit and collections",
+          "href": "/demo/",
+          "stage": "sales",
+          "headline": "No order released over the limit",
+          "viz": {
+            "kind": "bars",
+            "max": 160000,
+            "unit": "${v}",
+            "rows": [
+              {
+                "label": "Over the limit",
+                "before": 151300,
+                "after": 0
+              },
+              {
+                "label": "Paid before release",
+                "before": 0,
+                "after": 151300
+              }
+            ]
+          },
+          "outcome": {
+            "label": "Exposure on Pacific Rim",
+            "before": "$371K",
+            "after": "$220K",
+            "worse": "$371K"
+          },
+          "steps": [
+            {
+              "name": "Release asked",
+              "by": {
+                "name": "Inbox agent",
+                "agent": true
+              },
+              "app": "slack"
+            },
+            {
+              "name": "Ledger read",
+              "by": {
+                "name": "Credit agent",
+                "agent": true
+              },
+              "app": "bc"
+            },
+            {
+              "name": "Options priced",
+              "by": {
+                "name": "Credit agent",
+                "agent": true
+              },
+              "app": "excel"
+            },
+            {
+              "name": "Decided",
+              "by": {
+                "name": "Ruth Kaplan",
+                "role": "Finance lead"
+              },
+              "app": "outlook"
+            },
+            {
+              "name": "Kept",
+              "by": {
+                "name": "Memory agent",
+                "agent": true
+              },
+              "app": "powerbi"
+            }
+          ],
+          "app": "slack",
+          "from": {
+            "name": "Tom Becker",
+            "role": "Sales coordinator"
+          },
+          "signal": "SO-5231 would take Pacific Rim over its limit",
+          "question": "Release the order, or ask for payment first?",
+          "options": [
+            {
+              "label": "Release in full",
+              "note": "$151K over the limit",
+              "good": false
+            },
+            {
+              "label": "Ask for $151,300 first",
+              "note": "Back inside the limit",
+              "good": true
+            }
+          ],
+          "decider": {
+            "name": "Ruth Kaplan",
+            "role": "Finance lead"
+          },
+          "learned": "Pacific Rim pays later every month. Ask for payment first above the limit.",
+          "action": "Approve",
+          "done": "Approved",
+          "panel": {
+            "kind": "ledger",
+            "account": "Pacific Rim Foods",
+            "limitLabel": "Limit $220K",
+            "scale": 400000,
+            "limit": 220000,
+            "open": 219700,
+            "order": 151300,
+            "orderLabel": "SO-5231",
+            "paidLabel": "Inside the limit once paid",
+            "aging": [
+              {
+                "label": "Current",
+                "amount": 96400
+              },
+              {
+                "label": "1–30 days",
+                "amount": 71800
+              },
+              {
+                "label": "31–60 days",
+                "amount": 51500,
+                "late": true
+              }
+            ],
+            "lateLabel": "INV-8810, promised 13 Nov"
+          }
+        },
+        "supplier-orders": {
+          "title": "Supplier orders",
+          "href": "/workflows/supplier-followups/",
+          "stage": "raw",
+          "headline": "Slips settled before a customer date is missed",
+          "viz": {
+            "kind": "people",
+            "total": 8,
+            "after": 2,
+            "before": "8 people chase this round by email",
+            "afterLabel": "One person sends, one decides"
+          },
+          "outcome": {
+            "label": "Days from slip to decision",
+            "before": "7",
+            "after": "1",
+            "worse": "7"
+          },
+          "steps": [
+            {
+              "name": "Slip read",
+              "by": {
+                "name": "Supplier agent",
+                "agent": true
+              },
+              "app": "whatsapp"
+            },
+            {
+              "name": "Customer date found",
+              "by": {
+                "name": "Memory agent",
+                "agent": true
+              },
+              "app": "odoo"
+            },
+            {
+              "name": "Push or re-source",
+              "by": {
+                "name": "Supplier agent",
+                "agent": true
+              },
+              "app": "sheets"
+            },
+            {
+              "name": "Decided",
+              "by": {
+                "name": "Tomás Reyes",
+                "role": "Supplier control lead"
+              },
+              "app": "whatsapp"
+            },
+            {
+              "name": "Kept",
+              "by": {
+                "name": "Memory agent",
+                "agent": true
+              },
+              "app": "odoo"
+            }
+          ],
+          "app": "whatsapp",
+          "from": {
+            "name": "Tran Van Hieu",
+            "role": "Export manager, Mekong Delta Seafood"
+          },
+          "signal": "Ship date moves 28 Nov to 9 Dec",
+          "question": "How do we answer the slip?",
+          "options": [
+            {
+              "label": "Re-source to Guayas Pacific",
+              "note": "$8,400, margin 7.4%",
+              "good": false
+            },
+            {
+              "label": "Push the plant",
+              "note": "$2,160, ships 4 Dec",
+              "good": true
+            }
+          ],
+          "decider": {
+            "name": "Tomás Reyes",
+            "role": "Supplier control lead"
+          },
+          "learned": "Mekong kept a pushed date on 3 of its last 4 orders.",
+          "action": "Approve",
+          "done": "Approved",
+          "panel": {
+            "kind": "sheet",
+            "file": "Mekong open POs, week 47.xlsx",
+            "columns": [
+              "PO",
+              "Item",
+              "Cartons",
+              "Ships"
+            ],
+            "customerColumn": "Customer date",
+            "was": "28 Nov",
+            "dates": [
+              "2 Dec",
+              "4 Dec"
+            ],
+            "rows": [
+              {
+                "cells": [
+                  "PO-24128",
+                  "PUD 31/40",
+                  "1,800"
+                ],
+                "date": "21 Nov",
+                "customer": "18 Dec"
+              },
+              {
+                "cells": [
+                  "PO-24131",
+                  "PUD 26/30",
+                  "2,400"
+                ],
+                "date": "9 Dec",
+                "customer": "Harborline, 30 Dec",
+                "changed": true
+              },
+              {
+                "cells": [
+                  "PO-24135",
+                  "HOSO 16/20",
+                  "900"
+                ],
+                "date": "12 Dec",
+                "customer": "9 Jan"
+              }
+            ]
+          }
+        },
+        "container-tracking": {
+          "title": "Container tracking",
+          "href": "/demo/",
+          "stage": "logistics",
+          "headline": "Every container tracked to arrival",
+          "outcome": {
+            "label": "Days before sales hears of a slip",
+            "before": "4",
+            "after": "0",
+            "worse": "4"
+          },
+          "steps": [
+            {
+              "name": "Carrier read",
+              "by": {
+                "name": "Tracking agent",
+                "agent": true
+              },
+              "app": "cma"
+            },
+            {
+              "name": "Order found",
+              "by": {
+                "name": "Memory agent",
+                "agent": true
+              },
+              "app": "sap"
+            },
+            {
+              "name": "Alert drafted",
+              "by": {
+                "name": "Tracking agent",
+                "agent": true
+              },
+              "app": "outlook"
+            },
+            {
+              "name": "Sent",
+              "by": {
+                "name": "Priya Nair",
+                "role": "Logistics lead"
+              },
+              "app": "outlook"
+            },
+            {
+              "name": "Kept",
+              "by": {
+                "name": "Memory agent",
+                "agent": true
+              },
+              "app": "powerbi"
+            }
+          ],
+          "app": "cma",
+          "from": {
+            "name": "CMA CGM",
+            "role": "Carrier"
+          },
+          "signal": "ETA 6 days later: planned 9 Dec, now 15 Dec",
+          "question": "Tell Harborline now, or wait for the carrier?",
+          "options": [
+            {
+              "label": "Wait for the carrier",
+              "note": "Sales hears in 4 days",
+              "good": false
+            },
+            {
+              "label": "Send Karen Liu the new date",
+              "note": "Sales hears today",
+              "good": true
+            }
+          ],
+          "decider": {
+            "name": "Priya Nair",
+            "role": "Logistics lead"
+          },
+          "learned": "Colombo connections on this lane slip in November. Warn at loading.",
+          "viz": {
+            "kind": "journey",
+            "carrier": "CMA CGM",
+            "logo": "/logos/cma-cgm.png",
+            "ref": "AMCU9339472",
+            "day": 19,
+            "days": 52,
+            "here": 1,
+            "stops": [
+              {
+                "port": "Visakhapatnam",
+                "code": "INVTZ",
+                "time": "Sailed 3 Nov",
+                "vessel": "SM MANALI"
+              },
+              {
+                "port": "Colombo",
+                "code": "LKCMB",
+                "time": "Arrived 7 Nov",
+                "vessel": "CMA CGM MAUPASSANT"
+              },
+              {
+                "port": "New York",
+                "code": "USNYC",
+                "time": "Arrives 15 Dec"
+              }
+            ],
+            "slip": "ETA 6 days later: planned 9 Dec, now 15 Dec",
+            "fixed": "Karen Liu has the 15 Dec date"
+          },
+          "action": "Approve",
+          "done": "Approved",
+          "panel": {
+            "kind": "feed",
+            "ref": "AMCU9339472",
+            "carrier": "CMA CGM",
+            "ports": [
+              {
+                "name": "Visakhapatnam",
+                "note": "Loaded 3 Nov",
+                "at": [
+                  83.3,
+                  17.7
+                ],
+                "state": "done"
+              },
+              {
+                "name": "Colombo",
+                "note": "Since 7 Nov",
+                "at": [
+                  79.86,
+                  6.93
+                ],
+                "state": "here"
+              },
+              {
+                "name": "New York",
+                "note": "ETA 15 Dec",
+                "at": [
+                  -74.0,
+                  40.7
+                ],
+                "state": "ahead"
+              }
+            ],
+            "path": [
+              [
+                83.3,
+                17.7
+              ],
+              [
+                82.2,
+                12.5
+              ],
+              [
+                79.86,
+                6.93
+              ],
+              [
+                72,
+                8
+              ],
+              [
+                58,
+                12.8
+              ],
+              [
+                45,
+                12.2
+              ],
+              [
+                43.4,
+                12.6
+              ],
+              [
+                38.5,
+                19.5
+              ],
+              [
+                34,
+                27
+              ],
+              [
+                32.55,
+                29.95
+              ],
+              [
+                32.3,
+                31.3
+              ],
+              [
+                25,
+                34
+              ],
+              [
+                15,
+                36.5
+              ],
+              [
+                5,
+                37.5
+              ],
+              [
+                -5.6,
+                35.95
+              ],
+              [
+                -20,
+                37
+              ],
+              [
+                -45,
+                40
+              ],
+              [
+                -74.0,
+                40.7
+              ]
+            ],
+            "sailed": 2,
+            "alert": {
+              "date": "Today",
+              "text": "CMA CGM MAUPASSANT sails 13 Nov. ETA New York 15 Dec, was 9 Dec"
+            },
+            "order": {
+              "id": "SO-5240",
+              "note": "Harborline, due 12 Dec",
+              "late": "3 days late",
+              "told": "Karen has 15 Dec"
+            },
+            "to": "To Karen Liu, Harborline",
+            "draft": "Karen, AMCU9339472 now reaches New York on 15 Dec, not 9 Dec. It is waiting in Colombo for its connection. We will confirm when it sails.",
+            "quiet": "No message. The carrier's next update is in 4 days."
+          }
+        },
+        "document-packs": {
+          "title": "Document packs",
+          "href": "/workflows/shipment-documents/",
+          "stage": "exports",
+          "headline": "Every container's papers right before the broker",
+          "viz": {
+            "kind": "checks",
+            "items": [
+              {
+                "label": "Invoice",
+                "state": "diff",
+                "fixed": true
+              },
+              {
+                "label": "Packing list",
+                "state": "diff",
+                "fixed": true
+              },
+              {
+                "label": "Bill of lading",
+                "state": "ok"
+              },
+              {
+                "label": "Health certificate",
+                "state": "diff",
+                "fixed": true
+              },
+              {
+                "label": "Origin certificate",
+                "state": "ok"
+              },
+              {
+                "label": "ISF worksheet",
+                "state": "miss",
+                "fixed": true
+              },
+              {
+                "label": "Insurance",
+                "state": "ok"
+              },
+              {
+                "label": "Arrival notice",
+                "state": "miss"
+              }
+            ]
+          },
+          "outcome": {
+            "label": "Containers held for papers this month",
+            "before": "1",
+            "after": "0",
+            "worse": "1"
+          },
+          "steps": [
+            {
+              "name": "Pack in",
+              "by": {
+                "name": "Inbox agent",
+                "agent": true
+              },
+              "app": "outlook"
+            },
+            {
+              "name": "Checked against PO",
+              "by": {
+                "name": "Docs agent",
+                "agent": true
+              },
+              "app": "pdf"
+            },
+            {
+              "name": "Fix drafted",
+              "by": {
+                "name": "Docs agent",
+                "agent": true
+              },
+              "app": "outlook"
+            },
+            {
+              "name": "Signed off",
+              "by": {
+                "name": "Daniel Ortiz",
+                "role": "Documentation lead"
+              },
+              "app": "pdf"
+            },
+            {
+              "name": "Kept",
+              "by": {
+                "name": "Memory agent",
+                "agent": true
+              },
+              "app": "sap"
+            }
+          ],
+          "app": "outlook",
+          "from": {
+            "name": "Nguyen Thi Lan",
+            "role": "Export documents, Mekong Delta Seafood"
+          },
+          "signal": "Invoice $7.95/kg, the order says $7.85/kg",
+          "question": "Accept the invoice, or hold to the order's price?",
+          "options": [
+            {
+              "label": "Accept as is",
+              "note": "$1,920 above the order",
+              "good": false
+            },
+            {
+              "label": "Use the order's price",
+              "note": "Supplier reissues today",
+              "good": true
+            }
+          ],
+          "decider": {
+            "name": "Daniel Ortiz",
+            "role": "Documentation lead"
+          },
+          "learned": "Mekong's packing lists run short on cartons. Count them before sign-off.",
+          "action": "Sign off",
+          "done": "Signed off",
+          "panel": {
+            "kind": "compare",
+            "docs": [
+              "Invoice INV-7731",
+              "PO-24117"
+            ],
+            "icons": [
+              "pdf",
+              "sap"
+            ],
+            "rows": [
+              {
+                "field": "Product",
+                "a": "PUD 26/30",
+                "b": "PUD 26/30"
+              },
+              {
+                "field": "Net weight",
+                "a": "19,200 kg",
+                "b": "19,200 kg"
+              },
+              {
+                "field": "Cartons",
+                "a": "1,920",
+                "b": "1,920"
+              },
+              {
+                "field": "Unit price",
+                "a": "$7.95/kg",
+                "b": "$7.85/kg",
+                "fixed": "$7.85/kg"
+              },
+              {
+                "field": "Total",
+                "a": "$152,640",
+                "b": "$150,720",
+                "fixed": "$150,720"
+              }
+            ]
+          }
+        },
+        "customs-release": {
+          "title": "Customs release",
+          "href": "/demo/",
+          "stage": "destination",
+          "headline": "Every container cleared, duty checked",
+          "viz": {
+            "kind": "stages",
+            "stages": [
+              "Arrived",
+              "Broker file",
+              "Duty checked",
+              "Released"
+            ],
+            "before": 2,
+            "after": 3,
+            "late": 2
+          },
+          "outcome": {
+            "label": "Duty deposit on this entry",
+            "before": "$41,200",
+            "after": "$7,330",
+            "worse": "$41,200"
+          },
+          "steps": [
+            {
+              "name": "Entry filed",
+              "by": {
+                "name": "Inbox agent",
+                "agent": true
+              },
+              "app": "outlook"
+            },
+            {
+              "name": "Duty table checked",
+              "by": {
+                "name": "Duty agent",
+                "agent": true
+              },
+              "app": "pdf"
+            },
+            {
+              "name": "Query drafted",
+              "by": {
+                "name": "Duty agent",
+                "agent": true
+              },
+              "app": "excel"
+            },
+            {
+              "name": "Approved",
+              "by": {
+                "name": "Ruth Kaplan",
+                "role": "Finance lead"
+              },
+              "app": "outlook"
+            },
+            {
+              "name": "Kept",
+              "by": {
+                "name": "Memory agent",
+                "agent": true
+              },
+              "app": "bc"
+            }
+          ],
+          "app": "outlook",
+          "from": {
+            "name": "Greg Sato",
+            "role": "Entry writer, Pacific Crest Customs Brokers"
+          },
+          "signal": "Antidumping deposit filed at 25.76%",
+          "question": "Accept the deposit, or query the broker?",
+          "options": [
+            {
+              "label": "Accept 25.76%",
+              "note": "$33,870 over what was priced",
+              "good": false
+            },
+            {
+              "label": "Query the broker",
+              "note": "Mekong's rate is 4.58%",
+              "good": true
+            }
+          ],
+          "decider": {
+            "name": "Ruth Kaplan",
+            "role": "Finance lead"
+          },
+          "learned": "Mekong has its own rate. Check every Mekong entry against 4.58%.",
+          "action": "Send query",
+          "done": "Query sent",
+          "panel": {
+            "kind": "entry",
+            "title": "Entry summary, CBP 7501",
+            "fields": [
+              {
+                "label": "Container",
+                "value": "MSKU7745301"
+              },
+              {
+                "label": "Port",
+                "value": "Long Beach"
+              },
+              {
+                "label": "HTS",
+                "value": "0306.17.0041"
+              },
+              {
+                "label": "Entered value",
+                "value": "$160,000"
+              }
+            ],
+            "rateLabel": "Antidumping rate",
+            "rates": [
+              "25.76%",
+              "4.58%"
+            ],
+            "depositLabel": "Deposit",
+            "deposits": [
+              "$41,200",
+              "$7,330"
+            ],
+            "reference": "Mekong Delta Seafood has its own rate, 4.58%.",
+            "referenceNote": "The broker filed the all-others rate."
+          }
+        },
+        "free-days": {
+          "title": "Free days",
+          "href": "/demo/",
+          "stage": "destination",
+          "headline": "Containers out inside their free days",
+          "viz": {
+            "kind": "bars",
+            "max": 1000,
+            "unit": "${v}",
+            "rows": [
+              {
+                "label": "Demurrage",
+                "before": 1000,
+                "after": 0
+              },
+              {
+                "label": "Priority truck",
+                "before": 0,
+                "after": 350
+              }
+            ]
+          },
+          "outcome": {
+            "label": "Demurrage on this box",
+            "before": "$1,000",
+            "after": "$0",
+            "worse": "$1,000"
+          },
+          "steps": [
+            {
+              "name": "Released",
+              "by": {
+                "name": "Inbox agent",
+                "agent": true
+              },
+              "app": "outlook"
+            },
+            {
+              "name": "Free days counted",
+              "by": {
+                "name": "Yard agent",
+                "agent": true
+              },
+              "app": "excel"
+            },
+            {
+              "name": "Truck options",
+              "by": {
+                "name": "Yard agent",
+                "agent": true
+              },
+              "app": "whatsapp"
+            },
+            {
+              "name": "Booked",
+              "by": {
+                "name": "Priya Nair",
+                "role": "Logistics lead"
+              },
+              "app": "whatsapp"
+            },
+            {
+              "name": "Kept",
+              "by": {
+                "name": "Memory agent",
+                "agent": true
+              },
+              "app": "powerbi"
+            }
+          ],
+          "app": "outlook",
+          "from": {
+            "name": "Pier 400",
+            "role": "Terminal"
+          },
+          "signal": "Last free day is today",
+          "question": "Keep the usual slot, or pay for priority?",
+          "options": [
+            {
+              "label": "Usual slot, 19 Nov",
+              "note": "2 days late, $1,000",
+              "good": false
+            },
+            {
+              "label": "Priority today 15:00",
+              "note": "$350 extra",
+              "good": true
+            }
+          ],
+          "decider": {
+            "name": "Priya Nair",
+            "role": "Logistics lead"
+          },
+          "learned": "Terminal and contract counts differ. Run on the earlier date.",
+          "action": "Book",
+          "done": "Booked",
+          "panel": {
+            "kind": "slots",
+            "box": "TCLU9920155",
+            "terminal": "Pier 400, Los Angeles",
+            "status": "Released 12:40",
+            "clock": "6h 20m",
+            "clockLabel": "of free time left",
+            "slots": [
+              {
+                "carrier": "Priority Drayage",
+                "time": "Today 15:00",
+                "day": 5,
+                "option": 1
+              },
+              {
+                "carrier": "Harbor Reefer",
+                "time": "19 Nov 08:00",
+                "day": 6,
+                "option": 0
+              }
+            ],
+            "days": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20"
+            ],
+            "month": "Nov",
+            "free": 5,
+            "today": 5,
+            "freeLabel": "Free",
+            "chargeLabel": "$500 a day"
+          }
+        },
+        "payments": {
+          "title": "Payments and deductions",
+          "href": "/demo/",
+          "stage": "finance",
+          "headline": "Every payment matched, every short-pay settled",
+          "viz": {
+            "kind": "bars",
+            "max": 1840,
+            "unit": "${v}",
+            "rows": [
+              {
+                "label": "Short cartons",
+                "before": 1060,
+                "after": 0
+              },
+              {
+                "label": "Temperature fee",
+                "before": 780,
+                "after": 780
+              }
+            ]
+          },
+          "outcome": {
+            "label": "Back from this short-pay",
+            "before": "$0",
+            "after": "$1,060",
+            "worse": "$0"
+          },
+          "steps": [
+            {
+              "name": "Payment landed",
+              "by": {
+                "name": "Cash agent",
+                "agent": true
+              },
+              "app": "bc"
+            },
+            {
+              "name": "Proof found",
+              "by": {
+                "name": "Memory agent",
+                "agent": true
+              },
+              "app": "pdf"
+            },
+            {
+              "name": "Reply drafted",
+              "by": {
+                "name": "Cash agent",
+                "agent": true
+              },
+              "app": "outlook"
+            },
+            {
+              "name": "Decided",
+              "by": {
+                "name": "Ruth Kaplan",
+                "role": "Finance lead"
+              },
+              "app": "bc"
+            },
+            {
+              "name": "Kept",
+              "by": {
+                "name": "Memory agent",
+                "agent": true
+              },
+              "app": "powerbi"
+            }
+          ],
+          "app": "outlook",
+          "from": {
+            "name": "Harborline Foods",
+            "role": "Accounts payable"
+          },
+          "signal": "Paid $1,840 short: 20 cartons and a temperature fee",
+          "question": "Accept the deduction, or settle it line by line?",
+          "options": [
+            {
+              "label": "Accept the full $1,840",
+              "note": "Receiver signed clean",
+              "good": false
+            },
+            {
+              "label": "Reject the short, accept the fee",
+              "note": "$1,060 back",
+              "good": true
+            }
+          ],
+          "decider": {
+            "name": "Ruth Kaplan",
+            "role": "Finance lead"
+          },
+          "learned": "Harborline's receivers sign clean, then claim short. Check the signed count first.",
+          "action": "Send reply",
+          "done": "Sent",
+          "panel": {
+            "kind": "remit",
+            "header": "Remittance advice, Harborline Foods",
+            "billedLabel": "Billed, INV-9012",
+            "billed": "$43,800",
+            "paidLabel": "Paid",
+            "paid": "$41,960",
+            "lines": [
+              {
+                "label": "Short 20 cartons",
+                "amount": "−$1,060",
+                "proof": "Signed POD: 380 of 380",
+                "holds": false
+              },
+              {
+                "label": "Temperature fee",
+                "amount": "−$780",
+                "proof": "Temp log: 2h above −18°C",
+                "holds": true
+              }
+            ],
+            "results": [
+              "$1,840 written off",
+              "$1,060 claimed back, $780 accepted"
+            ]
+          }
+        }
+      },
+      "ctaDemo": "See it in a demo",
+      "spine": {
+        "sales": "Sales",
+        "raw": "Raw material",
+        "packaging": "Packaging",
+        "production": "Production",
+        "qa": "QA/QC",
+        "cold": "Cold storage",
+        "logistics": "Logistics",
+        "exports": "Exports",
+        "destination": "Destination",
+        "finance": "Finance"
+      },
+      "stepsAria": "Steps in this workflow. Pick one to see it.",
+      "replay": "Play the steps again"
     }
   },
   "pricing": {
     "seo": {
-      "title": "Pricing | Ubik",
+      "title": "Pricing | ubik",
       "description": "ubik is priced per workflow, not per person, with no user or token limit. Enterprise adds more workflows and decision briefs."
     },
     "badge": "Pricing",
@@ -926,7 +2138,7 @@
     "replaces": {
       "title": "Only pay for outcomes",
       "oldWay": "The old way",
-      "ubik": "Ubik",
+      "ubik": "ubik",
       "rows": [
         {
           "old": "Per-seat SaaS, price grows with headcount",
@@ -968,8 +2180,8 @@
         {
           "q": "What data is shared with LLMs?",
           "a": [
-            "Ubik minimizes what is sent to external LLMs. Models are used for planning, reasoning and drafting actions, not for bulk raw-data ingestion.",
-            "Sensitive context like RFQs, supplier pricing, margins, customer names and credentials is kept in Ubik's context layer. Customer data is never used to train third-party models."
+            "ubik minimizes what is sent to external LLMs. Models are used for planning, reasoning and drafting actions, not for bulk raw-data ingestion.",
+            "Sensitive context like RFQs, supplier pricing, margins, customer names and credentials is kept in ubik's context layer. Customer data is never used to train third-party models."
           ]
         },
         {
@@ -1201,7 +2413,7 @@
       ]
     },
     "seo": {
-      "title": "How ubik works | AI-native platform for cross-border trade",
+      "title": "How ubik works | Self-improving operating system for food trade",
       "description": "How ubik reads your inbox, WhatsApp, ERP and documents, flags what changed, and drafts the next step for your team to approve."
     },
     "eyebrow": "Platform",
@@ -1236,7 +2448,116 @@
       ]
     },
     "workflowsTitle": "See it on a real job",
-    "cta": "Review your first workflow"
+    "cta": "Review your first workflow",
+    "layers": {
+      "title": "One slipped date, through every layer",
+      "case": "PO-2481 · supplier moves ETD from 14 Nov to 18 Nov",
+      "aria": "ubik's layers",
+      "items": {
+        "workspace": {
+          "name": "Workspace",
+          "line": "Where a person decides"
+        },
+        "teammates": {
+          "name": "Teammates",
+          "line": "An agent per workflow"
+        },
+        "apps": {
+          "name": "Apps",
+          "line": "The tools you already use"
+        },
+        "harness": {
+          "name": "Harness",
+          "line": "Always on, with memory"
+        },
+        "models": {
+          "name": "Models",
+          "line": "The right one per step"
+        }
+      },
+      "workspace": {
+        "title": "Buyer promise at risk",
+        "detail": "Harbour Foods was promised 20 Nov. The container now lands 18 Nov and clears in 2 to 3 days.",
+        "draft": "Note to Harbour Foods, drafted",
+        "review": "Review",
+        "approve": "Approve",
+        "decides": "Decides",
+        "decider": "Planning lead",
+        "copied": "Copied",
+        "copiedWho": "Sales"
+      },
+      "teammates": {
+        "steps": [
+          "Read the supplier's reply",
+          "Matched it to PO-2481",
+          "Checked MSK-2841 with the carrier",
+          "Compared it with the buyer promise",
+          "Drafted the note to the buyer"
+        ]
+      },
+      "apps": {
+        "rows": [
+          {
+            "logo": "gmail",
+            "label": "Gmail",
+            "what": "Supplier reply read"
+          },
+          {
+            "logo": "excel",
+            "label": "Excel",
+            "what": "Work-in-progress sheet read"
+          },
+          {
+            "logo": "zoho",
+            "label": "Zoho",
+            "what": "PO-2481 and the buyer order"
+          },
+          {
+            "logo": "outlook",
+            "label": "Outlook",
+            "what": "Note to the buyer, waiting for approval"
+          }
+        ]
+      },
+      "harness": {
+        "chain": [
+          "PO-2481",
+          "MSK-2841",
+          "ETA 18 Nov",
+          "Buyer promise 20 Nov"
+        ],
+        "was": "ETD 14 Nov",
+        "wasWhen": "recorded 2 Nov",
+        "now": "ETD 18 Nov",
+        "nowWhen": "recorded 9 Nov",
+        "next": "Next carrier check",
+        "nextTime": "18:00"
+      },
+      "models": {
+        "rows": [
+          {
+            "step": "Which email is this?",
+            "by": "Small model"
+          },
+          {
+            "step": "Read the supplier's sheet",
+            "by": "Vision model"
+          },
+          {
+            "step": "Date and quantity checks",
+            "by": "Rules, not a model"
+          },
+          {
+            "step": "The note to the buyer",
+            "by": "Language model, approved by a person"
+          }
+        ]
+      },
+      "loop": {
+        "label": "Every fix comes back",
+        "copy": "Last time, your planner allowed Harbour Foods 2 days. This slip is 4, so ubik asks instead of sending."
+      }
+    }
   },
   "workflows": {
     "seo": {
@@ -1261,7 +2582,7 @@
       "supplier-followups": {
         "name": "Supplier updates",
         "audience": "Procurement and import operations",
-        "seoTitle": "Supplier updates | ubik",
+        "seoTitle": "Supplier follow-up for importers: weekly ETD and ETA updates | ubik",
         "seoDescription": "ubik sends each supplier their open POs as a weekly sheet, chases replies, and shows only what changed: ETD, ETA, container and B/L.",
         "summary": "A weekly sheet to every supplier. Replies read back as changes.",
         "lede": "Each supplier gets their open POs as a sheet every week. ubik chases the reply, reads it back and shows you only what changed.",
@@ -1334,7 +2655,7 @@
       "shipment-documents": {
         "name": "Document verification",
         "audience": "Import documents team",
-        "seoTitle": "Document verification | ubik",
+        "seoTitle": "Import document verification: invoice, packing list and B/L checked against the PO | ubik",
         "seoDescription": "ubik files supplier documents to their PO, checks invoice, packing list, bill of lading and certificates against each other and the order, and drafts the email to fix what disagrees.",
         "summary": "Every document for a PO, checked against the others and the order.",
         "lede": "ubik files each supplier document to its PO, checks it against the other documents and the order, and drafts the email that fixes what disagrees.",
@@ -1424,7 +2745,7 @@
       "production-planning": {
         "name": "Production planning",
         "audience": "Planning and production",
-        "seoTitle": "Production planning | ubik",
+        "seoTitle": "Production planning for food processors: the monthly plan against daily output | ubik",
         "seoDescription": "Upload the monthly production plan. ubik tracks every load against daily production, computes raw material need, flags loads at risk and sends the weekly plant report.",
         "summary": "The monthly plan, against what the plant actually produced.",
         "lede": "Upload the month’s plan. ubik tracks every load against daily production, flags the ones at risk and sends the plant report.",
@@ -1500,7 +2821,7 @@
       "packaging-quality": {
         "name": "Packaging tracker",
         "audience": "Packaging and artwork",
-        "seoTitle": "Packaging tracker | ubik",
+        "seoTitle": "Packaging artwork and label approval tracker for food importers | ubik",
         "seoDescription": "ubik turns artwork, dieline, label and carton emails into tasks with an owner and a deadline, follows them across customer, printer and vendor, and closes them on evidence.",
         "summary": "Every artwork, label and carton request, tracked from email to done.",
         "lede": "ubik turns packaging emails into tasks with an owner and a deadline, follows them across customer, printer and vendor, and closes them on evidence.",
@@ -1582,7 +2903,7 @@
       "export-shipments": {
         "name": "Export shipments",
         "audience": "Export documentation team",
-        "seoTitle": "Export shipments | ubik",
+        "seoTitle": "Export shipment documentation: booking to draft B/L in 15 stages | ubik",
         "seoDescription": "ubik matches carrier and forwarder email to each export shipment, moves it through 15 stages on evidence, and drafts booking, SI and draft B/L emails for approval.",
         "summary": "Every export shipment, staged by what has arrived.",
         "lede": "ubik reads booking, SI, VGM and draft B/L mail, moves each shipment through 15 stages on evidence alone, and drafts the next email for you to approve.",
@@ -1628,7 +2949,7 @@
       "production-reconciliation": {
         "name": "Production reconciliation",
         "audience": "Plant and finance",
-        "seoTitle": "Production reconciliation | ubik",
+        "seoTitle": "Production yield reconciliation for processing plants | ubik",
         "seoDescription": "ubik reads a plant's daily grading, value addition and soaking reports, checks yields against your policy, asks the plant about every gap and sends the tallying report once all three are approved.",
         "summary": "Three plant reports a day, tallied, every gap asked and answered.",
         "lede": "Each plant sends its grading, value addition and soaking reports. ubik reads them cell by cell, tests every yield against your policy and drafts the question for each gap.",
@@ -1720,7 +3041,7 @@
       "replenishment": {
         "name": "Replenishment",
         "audience": "Purchasing and inventory",
-        "seoTitle": "Replenishment | ubik",
+        "seoTitle": "Replenishment for importers: reorder from stock, forecast and what is at sea | ubik",
         "seoDescription": "ubik combines ERP stock, open POs, your forecast and supplier ETAs into a reorder call per item: reorder, no order, shortage, excess or watch. A person approves; nothing goes to suppliers.",
         "summary": "What to reorder, from stock, forecast and what is already at sea.",
         "lede": "ubik reads ERP stock and open POs, your forecast and the ETAs suppliers report, and queues one call per item for a person to approve.",
@@ -1766,7 +3087,7 @@
       "customer-planning": {
         "name": "Customer planning",
         "audience": "Sales and planning",
-        "seoTitle": "Customer planning | ubik",
+        "seoTitle": "Customer order planning: every open order against production | ubik",
         "seoDescription": "ubik joins production status and unissued sales orders per customer, flags late and unissued orders, and sends a weekly order-book brief when an admin turns it on.",
         "summary": "Every open order, per customer, against what the plant made.",
         "lede": "ubik joins production status with the sales orders not yet issued, customer by customer, flags what is late and sends the weekly order-book brief once you switch it on.",
@@ -1812,7 +3133,7 @@
       "ceo-control-panel": {
         "name": "CEO control panel",
         "audience": "Founders and CEOs",
-        "seoTitle": "CEO control panel | ubik",
+        "seoTitle": "CEO daily brief from Business Central: exceptions and payment promises by 07:00 | ubik",
         "seoDescription": "A nightly snapshot of Business Central turned into exceptions, payment promises and a 07:00 brief in French or English. Acknowledge, snooze or resolve each one.",
         "summary": "Last night's books as exceptions and promises, before 7 am.",
         "lede": "Every night ubik snapshots Business Central, lists what is new or worse since yesterday, tracks who promised to pay, and sends a 07:00 brief in French or English.",
@@ -1858,7 +3179,7 @@
       "csr-monitor": {
         "name": "CSR monitor",
         "audience": "Sustainability and compliance",
-        "seoTitle": "CSR monitor | ubik",
+        "seoTitle": "CSR, regulation and certificate expiry monitor | ubik",
         "seoDescription": "ubik monitors regulation, peer claims and certificate expiry, grades each source, keeps title-only sources out of stated fact and writes a weekly CSR memo.",
         "summary": "Regulators, peers and certificates, read weekly and never overstated.",
         "lede": "ubik watches the regulators, peers and certification bodies you name, grades every source it reads, and writes a weekly memo that never states a headline it could not open.",
@@ -1904,7 +3225,7 @@
       "packaging-specs": {
         "name": "Packaging specifications",
         "audience": "Packaging and procurement",
-        "seoTitle": "Packaging specifications | ubik",
+        "seoTitle": "Packaging specification register by SKU, supplier and country | ubik",
         "seoDescription": "A packaging register from country to supplier to SKU to layer, with photos and a completeness check per SKU and supplier.",
         "summary": "Every pack layer per SKU, per supplier, per country, with the photo.",
         "lede": "One register of packaging, from country to supplier to SKU to each layer, with the photo that proves it and a completeness check that names what is missing.",

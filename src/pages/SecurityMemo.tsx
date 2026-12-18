@@ -23,7 +23,7 @@ const memoBlocks = [
   {
     title: "You approve the workspace",
     copy:
-      "Admins choose the connected tools and workflows. Ubik does not replace your ERP, inbox, or document store.",
+      "Admins choose the connected tools and workflows. ubik does not replace your ERP, inbox, or document store.",
     icon: LockKeyIcon
   },
   {
@@ -35,7 +35,7 @@ const memoBlocks = [
   {
     title: "AI drafts, humans approve",
     copy:
-      "Ubik can summarize, extract, prioritize, and draft. Replies, approvals, and ERP-ready handoffs stay human-reviewed.",
+      "ubik can summarize, extract, prioritize, and draft. Replies, approvals, and ERP-ready handoffs stay human-reviewed.",
     icon: FingerprintIcon
   },
   {
@@ -71,7 +71,7 @@ const reviewChecklist = [
   "Choose one workflow to start: inquiry, PO, approvals, shipment visibility, or traceability.",
   "Confirm the tools, inboxes, folders, files, and ERP or CRM touchpoints needed.",
   "Confirm who can approve buyer replies, confirmations, approvals, and ERP-ready handoffs.",
-  "Confirm what Ubik may read, summarize, extract, or draft.",
+  "Confirm what ubik may read, summarize, extract, or draft.",
   "Confirm where your admin can revoke Google or Microsoft access.",
   "Confirm the audit or security packet your customer needs before go-live."
 ];
@@ -129,11 +129,11 @@ export default function SecurityMemo() {
   return (
     <PageShell>
       <Seo
-        title="Ubik Security Note for Frozen Food Operators"
+        title="ubik Security Note for Frozen Food Operators"
         description="A client-facing trust note for frozen food importers, exporters, processors, and their customers."
-        canonical="https://theubik.com/security"
+        canonical="https://theubik.com/security/"
         image="/security/og-image.png"
-        imageAlt="Ubik security note preview"
+        imageAlt="ubik security note preview"
       />
       <main className="security-brand-page relative overflow-hidden">
         <MatrixField variant="security" density="high" seed="client-trust-note" />
@@ -146,7 +146,7 @@ export default function SecurityMemo() {
                   Security for frozen food operators and their customers
                 </h1>
                 <p className="max-w-3xl text-lg leading-8 text-primary-foreground">
-                  Ubik connects only approved company tools for quotes, approvals, POs, and shipment
+                  ubik connects only approved company tools for quotes, approvals, POs, and shipment
                   work. It drafts; operators stay in control.
                 </p>
               </div>
@@ -167,7 +167,7 @@ export default function SecurityMemo() {
 
             <div className="mb-10 flex flex-col gap-3 sm:flex-row">
               <Button asChild>
-                <Link to="/demo">
+                <Link to="/demo/">
                   Review access before onboarding <ArrowRightIcon data-icon="inline-end" />
                 </Link>
               </Button>
@@ -239,7 +239,7 @@ export default function SecurityMemo() {
             <div className="mt-8 border bg-background/88 p-5 text-sm leading-6 text-muted-foreground">
               <p className="font-medium text-foreground">For workspace admins</p>
               <p className="mt-2">
-                Treat Ubik like any other app approval: confirm the app and permissions, approve only
+                Treat ubik like any other app approval: confirm the app and permissions, approve only
                 the pilot workflow, and revoke access if the pilot ends.
               </p>
             </div>
@@ -252,7 +252,7 @@ export default function SecurityMemo() {
                 <h2 className="text-3xl font-semibold">Production review</h2>
                 <p className="mt-3 text-muted-foreground">
                   Confirm scope, owners, approvals, revocation, and customer security expectations
-                  before Ubik handles live replies, confirmations, or ERP-ready actions.
+                  before ubik handles live replies, confirmations, or ERP-ready actions.
                 </p>
               </div>
               <div className="grid gap-px bg-border">
@@ -270,9 +270,9 @@ export default function SecurityMemo() {
               <p className="mt-2 text-muted-foreground">
                 SOC 2, GDPR, DPDP and ISO 27001 work is in progress. None of them is certified yet. What we
                 process, where and with whom is set out in the{" "}
-                <Link to="/legal/privacy" className="font-semibold text-primary hover:underline">privacy notice</Link>,{" "}
-                <Link to="/legal/subprocessors" className="font-semibold text-primary hover:underline">subprocessor list</Link> and{" "}
-                <Link to="/legal/cookies" className="font-semibold text-primary hover:underline">cookie notice</Link>.
+                <Link to="/legal/privacy/" className="font-semibold text-primary hover:underline">privacy notice</Link>,{" "}
+                <Link to="/legal/subprocessors/" className="font-semibold text-primary hover:underline">subprocessor list</Link> and{" "}
+                <Link to="/legal/cookies/" className="font-semibold text-primary hover:underline">cookie notice</Link>.
               </p>
             </section>
 
@@ -287,7 +287,7 @@ export default function SecurityMemo() {
                   </p>
                 </div>
                 <Button asChild variant="secondary">
-                  <Link to="/demo">
+                  <Link to="/demo/">
                     Review access before onboarding <ArrowRightIcon data-icon="inline-end" />
                   </Link>
                 </Button>

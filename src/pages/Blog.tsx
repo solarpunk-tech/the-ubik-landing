@@ -1,5 +1,6 @@
 import { type FormEvent, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
+import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
@@ -8,8 +9,10 @@ import {
   WarningDiamondIcon
 } from "@phosphor-icons/react";
 import { AiMonitorLayerArticle } from "@/components/blog/AiMonitorLayerVisuals";
+import { DocumentMismatchesArticle, DocumentMismatchesFigure, SupplierUpdatesArticle, SupplierUpdatesFigure } from "@/components/blog/ImportOperationsArticles";
 import { MarginLeakArticle } from "@/components/blog/MarginLeakVisuals";
 import { DecisionTreeTable, OriginFlowMap, OriginPortraitRail, TariffDifferentialMatrix } from "@/components/blog/OriginRouletteVisuals";
+import NotFound from "@/pages/NotFound";
 import { PageShell } from "@/components/landing/PageShell";
 import { SharePostPanel } from "@/components/landing/SharePostPanel";
 import { MarginBleedFigure, MonitorGateFigure, OriginRouletteFigure } from "@/components/landing/iso-scenes/scenes";
@@ -21,17 +24,21 @@ import {
   aiMonitorPost,
   blogCategories,
   blogPosts,
+  documentMismatchesPost,
   getBlogCategory,
   getBlogPostBySlug,
   getBlogPostCategorySlugs,
+  formatNoteDate,
   getBlogPostCategoryTrail,
   marginLeakPost,
   originRoulettePost,
+  supplierUpdatesPost,
   type BlogCategorySlug,
   type BlogPost
 } from "@/lib/blog";
 import { sourceNotes } from "@/lib/blog/origin-roulette";
-import { trackEvent } from "@/lib/posthog";
+import { captureError, trackEvent } from "@/lib/posthog";
+import { cn } from "@/lib/utils";
 
 type ArticleShellProps = {
   post: BlogPost;
@@ -119,7 +126,18 @@ function TradeNotesNewsletter({ source }: { source: string }) {
       const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
-        throw new Error(typeof data.message === "string" ? data.message : "Could not subscribe this email right now.");
+        // The function returns its request id on failure; show it so a reader
+        // who writes in can quote it, and send it with the error report.
+        const requestId = typeof data.request_id === "string" ? data.request_id : "";
+        const base = typeof data.message === "string" ? data.message : "Could not subscribe this email right now.";
+        if (response.status >= 500) {
+          captureError(new Error(`newsletter-subscribe ${response.status}`), {
+            request_id: requestId || undefined,
+            status: response.status,
+            source,
+          });
+        }
+        throw new Error(requestId ? `${base} (reference ${requestId})` : base);
       }
 
       setStatus("success");
@@ -164,8 +182,8 @@ function TradeNotesNewsletter({ source }: { source: string }) {
             </Button>
           </div>
           <p className="text-xs leading-5 text-muted-foreground">
-            We use your email to send Trade Notes and product-relevant operator updates. You can unsubscribe any time. Read Ubik&apos;s{" "}
-            <Link to="/legal/privacy" className="font-medium text-primary underline-offset-4 hover:underline">
+            We use your email to send Trade Notes and product-relevant operator updates. You can unsubscribe any time. Read ubik&apos;s{" "}
+            <Link to="/legal/privacy/" className="font-medium text-primary underline-offset-4 hover:underline">
               Privacy Notice
             </Link>
             {" "}and Loops&apos;{" "}
@@ -190,6 +208,22 @@ function TradeNotesNewsletter({ source }: { source: string }) {
   );
 }
 
+/**
+ * The byline. "ubik field team" is set as the ubik wordmark (blue square + lower-case ubik,
+ * ubik-design brand/*.svg, never under 72px wide) followed by the team name in plain text.
+ */
+function AuthorByline({ author }: { author: string }) {
+  const team = author.match(/^ubik\s+(.+)$/i)?.[1];
+  if (!team) return <span>{author}</span>;
+  return (
+    <span className="inline-flex items-center gap-2 text-foreground">
+      <img src="/brand/ubik-wordmark-light.svg" alt="ubik" width={72} height={20} className="h-5 w-[72px] dark:hidden" />
+      <img src="/brand/ubik-wordmark-dark.svg" alt="ubik" width={72} height={20} className="hidden h-5 w-[72px] dark:block" />
+      <span className="font-medium">{team}</span>
+    </span>
+  );
+}
+
 function ArticleShell({ post, children }: ArticleShellProps) {
   const jsonLd = {
     "@context": "https://schema.org",
@@ -204,9 +238,10 @@ function ArticleShell({ post, children }: ArticleShellProps) {
     },
     publisher: {
       "@type": "Organization",
-      name: "Ubik",
-      url: "https://theubik.com"
+      name: "ubik",
+      url: "https://theubik.com/"
     },
+    articleSection: getBlogPostCategorySlugs(post).map((slug) => getBlogCategory(slug)?.label).filter(Boolean),
     mainEntityOfPage: post.canonical,
     url: post.canonical,
     image: post.ogImage
@@ -215,7 +250,7 @@ function ArticleShell({ post, children }: ArticleShellProps) {
   return (
     <PageShell>
       <Seo
-        title={`${post.seoTitle} | Ubik Trade Notes`}
+        title={`${post.seoTitle} | ubik Trade Notes`}
         description={post.seoDescription}
         canonical={post.canonical}
         image={post.ogImage}
@@ -224,23 +259,28 @@ function ArticleShell({ post, children }: ArticleShellProps) {
       />
       <JsonLd data={jsonLd} />
       <main className="trade-notes-article container-page section-y">
-        <Link to="/blog" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
+        <Link to="/blog/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeftIcon aria-hidden /> Trade Notes
         </Link>
         <article className="mt-10 grid gap-10 xl:grid-cols-[minmax(0,1fr)_16rem] xl:items-start">
           <div className="min-w-0">
             <header className="max-w-4xl">
               <p className="section-label">
-                {post.date} / {getBlogPostCategoryTrail(post)} / {post.category}
+                <time dateTime={post.date}>{formatNoteDate(post.date)}</time> / {getBlogPostCategoryTrail(post)}
+                {getBlogPostCategoryTrail(post).includes(post.category) ? null : ` / ${post.category}`}
               </p>
               <h1 className="mt-4 text-5xl font-semibold leading-[1.05] sm:text-6xl lg:text-7xl">{post.title}</h1>
               <p className="mt-6 max-w-3xl text-lg leading-8 text-muted-foreground">{post.excerpt}</p>
-              <div className="mt-6 flex flex-wrap gap-3 text-xs text-muted-foreground">
-                <span>Last updated {post.updated}</span>
-                <span>/</span>
-                <span>{post.author}</span>
-                <span>/</span>
+              <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
+                <AuthorByline author={post.author} />
+                <span aria-hidden>/</span>
                 <span>{post.readingTime}</span>
+                {post.updated !== post.date ? (
+                  <>
+                    <span aria-hidden>/</span>
+                    <span>Updated <time dateTime={post.updated}>{formatNoteDate(post.updated)}</time></span>
+                  </>
+                ) : null}
               </div>
             </header>
             {post.heroLightImage && post.heroDarkImage ? (
@@ -448,73 +488,85 @@ function ArticleBody({ post }: { post: BlogPost }) {
     return <OriginRouletteArticle />;
   }
 
+  if (post.slug === documentMismatchesPost.slug) {
+    return <DocumentMismatchesArticle />;
+  }
+
+  if (post.slug === supplierUpdatesPost.slug) {
+    return <SupplierUpdatesArticle />;
+  }
+
   return <TemplatePlaceholder template={post.template} />;
 }
 
-function BlogNotFound() {
-  return (
-    <PageShell>
-      <Seo
-        title="Trade Note not found | Ubik"
-        description="The requested Ubik Trade Note could not be found."
-        canonical="https://theubik.com/blog"
-      />
-      <main className="trade-notes-empty container-page section-y">
-        <Link to="/blog" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
-          <ArrowLeftIcon aria-hidden /> Trade Notes
-        </Link>
-        <div className="mt-10 max-w-2xl border bg-card p-6">
-          <h1 className="mt-4 text-4xl font-semibold">This Trade Note is not published</h1>
-          <p className="mt-5 text-base leading-8 text-muted-foreground">
-            The blog route is live, but this slug does not match a published Ubik Trade Note.
-          </p>
-          <Link to="/blog" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary">
-            Back to Trade Notes <ArrowRightIcon aria-hidden />
-          </Link>
-        </div>
-      </main>
-    </PageShell>
-  );
-}
+/**
+ * One row of underline tabs (ubik-design: underline marks page-level sections, pills are for
+ * status only). The underline slides to the chosen tab; each tab says how many notes it holds.
+ */
+type CategoryTab = { slug: string | null; label: string; count: number };
 
-function CategoryTab({ to, active, children }: { to: string; active: boolean; children: React.ReactNode }) {
-  return (
+/**
+ * Two levels of underline tabs (ubik-design: underline marks page-level sections, pills are for
+ * status only). The top row is the main categories; choosing one opens a second row with its
+ * subcategories that hold notes. The underline slides; the second row rises in, transform only.
+ */
+function CategoryTabs({ tabs, subTabs, active, activeTop }: { tabs: CategoryTab[]; subTabs: CategoryTab[]; active: string | null; activeTop: string | null }) {
+  const reduce = Boolean(useReducedMotion());
+  const spring = reduce ? { duration: 0 } : { type: "spring" as const, stiffness: 520, damping: 42 };
+  const tabLink = (tab: CategoryTab, isActive: boolean, sub: boolean) => (
     <Link
-      to={to}
-      aria-current={active ? "page" : undefined}
-      className={`border-b-2 pb-1 text-sm font-semibold transition-colors ${active ? "border-primary text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}
+      key={tab.slug ?? "all"}
+      to={sub && isActive && activeTop ? `/blog/?category=${activeTop}` : tab.slug ? `/blog/?category=${tab.slug}` : "/blog/"}
+      aria-current={isActive ? "page" : undefined}
+      className={cn(sub ? "trade-notes-subtab" : "trade-notes-tab", isActive && "is-active")}
+      onClick={() => trackEvent("blog_category_clicked", { category: tab.slug ?? "all" })}
     >
-      {children}
+      {tab.label}
+      <span className="trade-notes-tab-count tabular-nums">{tab.count}</span>
+      {isActive ? (
+        <motion.span
+          layoutId={sub ? "trade-notes-subtab-underline" : "trade-notes-tab-underline"}
+          className={sub ? "trade-notes-subtab-underline" : "trade-notes-tab-underline"}
+          transition={spring}
+        />
+      ) : null}
     </Link>
   );
-}
-
-/** Commodity labels inside a category: pills, the way the product shows a status. */
-function CategoryLabel({ to, active, children }: { to: string; active: boolean; children: React.ReactNode }) {
   return (
-    <Link
-      to={to}
-      aria-current={active ? "page" : undefined}
-      className={`rounded-full px-2.5 py-0.5 text-[12px] font-medium transition-colors ${active ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:bg-shell"}`}
-    >
-      {children}
-    </Link>
+    <nav aria-label="Trade Notes categories" className="mt-10">
+      <div className="trade-notes-tabs">{tabs.map((tab) => tabLink(tab, tab.slug === activeTop, false))}</div>
+      {subTabs.length ? (
+        <motion.div
+          key={activeTop}
+          className="trade-notes-subtabs"
+          aria-label="Subcategories"
+          initial={reduce ? false : { y: -6 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {subTabs.map((tab) => tabLink(tab, tab.slug === active, true))}
+        </motion.div>
+      ) : null}
+    </nav>
   );
 }
 
 const noteFigures: Record<string, (props: { className?: string }) => React.ReactNode> = {
   [aiMonitorPost.slug]: MonitorGateFigure,
   [marginLeakPost.slug]: MarginBleedFigure,
-  [originRoulettePost.slug]: OriginRouletteFigure
+  [originRoulettePost.slug]: OriginRouletteFigure,
+  [documentMismatchesPost.slug]: DocumentMismatchesFigure,
+  [supplierUpdatesPost.slug]: SupplierUpdatesFigure
 };
 
 export default function Blog() {
   const { slug } = useParams();
   const [searchParams] = useSearchParams();
+  const reduceMotion = Boolean(useReducedMotion());
   const selected = slug ? getBlogPostBySlug(slug) : null;
 
   if (slug && !selected) {
-    return <BlogNotFound />;
+    return <NotFound />;
   }
 
   if (selected) {
@@ -530,7 +582,20 @@ export default function Blog() {
     ? (requestedCategory as BlogCategorySlug)
     : null;
   const categoryMetadata = activeCategory ? getBlogCategory(activeCategory) : null;
-  const topCategories = blogCategories.filter((category) => !category.parent);
+  // Main categories show once they hold a note; a chosen one opens its subcategories that hold notes.
+  const countFor = (slug: BlogCategorySlug) => blogPosts.filter((post) => getBlogPostCategorySlugs(post).includes(slug)).length;
+  const toTab = (category: (typeof blogCategories)[number]): CategoryTab => ({ slug: category.slug, label: category.label, count: countFor(category.slug) });
+  const activeTop = activeCategory ? (getBlogCategory(activeCategory)?.parent ?? activeCategory) : null;
+  const categoryTabs: CategoryTab[] = [
+    { slug: null, label: "All notes", count: blogPosts.length },
+    ...blogCategories.filter((category) => !category.parent).map(toTab).filter((tab) => tab.count > 0 || tab.slug === activeTop)
+  ];
+  const activeTopCategory = activeTop ? getBlogCategory(activeTop as BlogCategorySlug) : null;
+  const childTabs = activeTop
+    ? blogCategories.filter((category) => category.parent === activeTop).map(toTab).filter((tab) => tab.count > 0 || tab.slug === activeCategory)
+    : [];
+  // The top tab already means "all of it", so the second row lists only the subcategories.
+  const subTabs: CategoryTab[] = activeTopCategory ? childTabs : [];
   const filteredPosts = activeCategory
     ? blogPosts.filter((post) => getBlogPostCategorySlugs(post).includes(activeCategory))
     : blogPosts;
@@ -538,31 +603,15 @@ export default function Blog() {
   return (
     <PageShell>
       <Seo
-        title="Ubik Trade Notes"
+        title="ubik Trade Notes"
         description="Buyer strategy notes on food trade operations, sourcing, reviewed automation, and the operator layer above existing systems."
-        canonical="https://theubik.com/blog"
+        canonical="https://theubik.com/blog/"
       />
       <main className="trade-notes-page">
         <section className="border-b border-border">
           <div className="container-page pt-16 pb-10 sm:pt-24 sm:pb-12">
             <h1 className="home-display">Trade Notes</h1>
-            <nav aria-label="Trade Notes categories" className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <CategoryTab to="/blog" active={activeCategory === null}>All notes</CategoryTab>
-              {topCategories.map((parent) => (
-                <div key={parent.slug} className="flex flex-wrap items-center gap-2">
-                  <CategoryTab to={`/blog?category=${parent.slug}`} active={activeCategory === parent.slug}>
-                    {parent.label}
-                  </CategoryTab>
-                  {blogCategories
-                    .filter((category) => category.parent === parent.slug)
-                    .map((category) => (
-                      <CategoryLabel key={category.slug} to={`/blog?category=${category.slug}`} active={activeCategory === category.slug}>
-                        {category.label}
-                      </CategoryLabel>
-                    ))}
-                </div>
-              ))}
-            </nav>
+            <CategoryTabs tabs={categoryTabs} subTabs={subTabs} active={activeCategory} activeTop={activeTop} />
           </div>
         </section>
         <div className="container-page py-12 sm:py-16">
@@ -572,24 +621,34 @@ export default function Blog() {
               const Figure = noteFigures[post.slug] ?? MonitorGateFigure;
               const labels = getBlogPostCategorySlugs(post)
                 .map((slug) => getBlogCategory(slug))
-                .filter((category) => category?.parent);
+                .filter((category) => category?.parent)
+                .map((category) => category!.label);
+              // A note filed only under Food applies to every commodity, and says so.
+              const tags = labels.length ? labels : ["All food"];
               return (
-                <Link
+                <motion.div
                   key={post.slug}
-                  to={`/blog/${post.slug}`}
-                  className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-[box-shadow,border-color] hover:border-border-strong hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  layout={!reduceMotion}
+                  initial={reduceMotion ? false : { y: 14, scale: 0.985 }}
+                  animate={{ y: 0, scale: 1 }}
+                  transition={{ layout: { type: "spring", stiffness: 380, damping: 38 }, default: { duration: 0.32, ease: [0.22, 1, 0.36, 1] } }}
+                  className="flex"
+                >
+                <Link
+                  to={`/blog/${post.slug}/`}
+                  className="group flex w-full flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-[box-shadow,border-color] hover:border-border-strong hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <div className="border-b border-border bg-background">
                     <Figure className="h-[15rem] w-full" />
                   </div>
                   <div className="flex flex-1 flex-col p-5 sm:p-6">
                     <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-muted-foreground">
-                      <span className="tabular-nums">{post.date}</span>
+                      <time dateTime={post.date} className="tabular-nums">{formatNoteDate(post.date)}</time>
                       <span aria-hidden>·</span>
                       <span>{post.category}</span>
-                      {labels.map((label) => (
-                        <span key={label!.slug} className="rounded-full bg-muted px-2 py-0.5 text-[11.5px] font-medium text-muted-foreground">
-                          {label!.label}
+                      {tags.map((tag) => (
+                        <span key={tag} className="rounded-full bg-muted px-2 py-0.5 text-[11.5px] font-medium text-muted-foreground">
+                          {tag}
                         </span>
                       ))}
                     </div>
@@ -600,13 +659,14 @@ export default function Blog() {
                     </span>
                   </div>
                 </Link>
+                </motion.div>
               );
             })}
           </div>
         ) : (
           <div className="rounded-xl border border-border bg-card p-6 sm:p-8">
             <h2 className="text-2xl font-semibold">{categoryMetadata?.emptyState}</h2>
-            <Link to="/blog" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary">
+            <Link to="/blog/" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary">
               View published notes <ArrowRightIcon aria-hidden />
             </Link>
           </div>

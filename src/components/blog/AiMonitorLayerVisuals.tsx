@@ -450,7 +450,7 @@ export function AiMonitorLayerArticle() {
             The lesson is not that every task needs two LLMs. The lesson is that every AI-assisted decision needs a monitor appropriate to its risk. Low-risk enrichment can move with agreement and evidence. Medium-risk workflows need disagreement queues. High-risk workflows need direct source traceability and human sign-off.
           </p>
           <p>
-            Ubik’s job is to make that practical: read messy trade context, preserve evidence, compare competing answers, route exceptions, remember corrections, and keep the operator in control when the decision matters.
+            ubik’s job is to make that practical: read messy trade context, preserve evidence, compare competing answers, route exceptions, remember corrections, and keep the operator in control when the decision matters.
           </p>
         </div>
       </section>
@@ -471,7 +471,7 @@ export function AiMonitorLayerArticle() {
         <div className="mt-6 grid gap-px bg-border sm:grid-cols-3">
           {[
             ["Route the model", "Use the right frontier intelligence for research, extraction, exception review, planning, customer updates, or compliance support."],
-            ["Deploy the operator layer", "Ubik brings seafood context, workflow design, evidence routing, and continuous improvement into the day-to-day system."],
+            ["Deploy the operator layer", "ubik brings seafood context, workflow design, evidence routing, and continuous improvement into the day-to-day system."],
             ["Lower the transformation cost", "Teams get operating discipline associated with elite consulting and platform work, without waiting for a massive transformation program."]
           ].map(([title, copy]) => (
             <div key={title} className="bg-background p-4">

@@ -1,6 +1,6 @@
 export type BlogTemplate = "market-intelligence" | "workflow" | "founder-thesis" | "visual-analysis";
 
-export type BlogCategorySlug = "food" | "seafood" | "agri" | "dairy" | "poultry";
+export type BlogCategorySlug = "food" | "seafood" | "agri" | "dairy" | "poultry" | "importers" | "operations" | "ontology" | "research";
 
 export type BlogCategory = {
   slug: BlogCategorySlug;

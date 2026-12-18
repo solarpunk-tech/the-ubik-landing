@@ -247,7 +247,7 @@ export function OwnYourStack() {
                   ))}
                 </ul>
               </div>
-              <Link to="/security" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
+              <Link to="/security/" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
                 {copy.securityLink} <ArrowRightIcon aria-hidden />
               </Link>
             </div>

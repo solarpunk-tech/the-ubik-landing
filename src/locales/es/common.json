@@ -47,7 +47,7 @@
   "step.3.p": "Ubik muestra lo que necesita tu atención, prepara lo que puede y espera tu decisión para el resto. Cada acción queda registrada; nada se ejecuta sin tu confirmación.",
   "security.h2": "Seguridad &amp; uso de datos",
   "security.p1": "Ubik solo solicita los permisos OAuth de Google y Microsoft necesarios para las funciones que habilitas. No vendemos tus datos, no los usamos para entrenar modelos de terceros y puedes revocar el acceso en cualquier momento desde la configuración de tu cuenta de Google o Microsoft.",
-  "security.p2": "Para conocer todos los detalles sobre qué recopilamos, por qué y durante cuánto tiempo lo conservamos, consulta nuestra <a href=\"/privacy-policy.html\">Política de privacidad</a> y nuestros <a href=\"/terms-of-service.html\">Términos de uso</a>.",
+  "security.p2": "Para conocer todos los detalles sobre qué recopilamos, por qué y durante cuánto tiempo lo conservamos, consulta nuestra <a href=\"/legal/privacy/\">Política de privacidad</a> y nuestros <a href=\"/terms-of-service/\">Términos de uso</a>.",
   "footer.privacy": "Política de privacidad",
   "footer.terms": "Términos de uso",
   "footer.contact": "Talk to founders",

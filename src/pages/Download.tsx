@@ -43,7 +43,7 @@ const mobileOptions: MobileOption[] = [
   {
     id: "app_store",
     label: "App Store",
-    storeUrl: null
+    storeUrl: "https://apps.apple.com/us/app/ubik-app/id6808150067"
   },
   {
     id: "google_play",
@@ -178,20 +178,20 @@ export default function Download() {
                         variant="outline"
                         className={live ? "shrink-0 tabular-nums text-[0.62rem]" : "shrink-0 border-primary/30 tabular-nums text-[0.62rem] text-primary"}
                       >
-                        {live ? "Android" : "Coming soon"}
+                        {live ? (option.id === "app_store" ? "iPhone" : "Android") : "Coming soon"}
                       </Badge>
                     </div>
-                    <p className="tabular-nums text-[0.66rem] text-muted-foreground">{live ? "Capture app" : "iPhone and iPad"}</p>
+                    <p className="tabular-nums text-[0.66rem] text-muted-foreground">{live ? (option.id === "app_store" ? "iPhone and iPad" : "Capture app") : "iPhone and iPad"}</p>
                     {live ? (
                       <Button asChild size="lg" variant="outline" className="mt-auto w-full">
                         <a
                           href={option.storeUrl!}
                           target="_blank"
                           rel="noopener noreferrer"
-                          onClick={() => trackEvent("download_clicked", { os: "android", build: option.id })}
+                          onClick={() => trackEvent("download_clicked", { os: option.id === "app_store" ? "ios" : "android", build: option.id })}
                         >
-                          <GooglePlayLogoIcon data-icon="inline-start" aria-hidden />
-                          Get it on Google Play
+                          <OptionIcon data-icon="inline-start" aria-hidden />
+                          {option.id === "app_store" ? "Download on the App Store" : "Get it on Google Play"}
                         </a>
                       </Button>
                     ) : (

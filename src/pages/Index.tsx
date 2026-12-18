@@ -1,33 +1,23 @@
 import { Link } from "react-router-dom";
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowRightIcon, CheckIcon, DatabaseIcon, FileXlsIcon } from "@phosphor-icons/react";
+import { ArrowRightIcon, CheckIcon } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Seo } from "@/components/seo/Seo";
 import { PageShell } from "@/components/landing/PageShell";
 import { DiscussButton } from "@/components/landing/DiscussButton";
 import { LiveSquare } from "@/components/landing/SupplierExampleCard";
-import { AgentRun, type RunStep } from "@/components/landing/motion/AgentRun";
-import {
-  AllocationArtifact,
-  BuyerEmailArtifact,
-  ComplianceBrowserArtifact,
-  ContainerLoadArtifact,
-  PhotoshopArtifact,
-  SupplierCompareArtifact
-} from "@/components/landing/motion/RunArtifacts";
 import { useInView } from "@/lib/use-in-view";
-import { VisualPanel } from "@/components/landing/VisualPanel";
 import { BlueLattice } from "@/components/landing/BlueLattice";
 import { StatCard } from "@/components/landing/StatCard";
 import { HeroJourney } from "@/components/landing/iso-scenes/HeroJourney";
 import { WorkflowVisual } from "@/components/landing/WorkflowVisuals";
 import { OwnYourStack } from "@/components/landing/OwnYourStack";
+import { AppIcon } from "@/components/landing/WorkflowPanels";
+import { WorkflowStack, type DecisionFlowCopy, type WorkflowStackItem, type WorkflowStackLabels } from "@/components/landing/WorkflowStack";
 import { cn } from "@/lib/utils";
 import { featuredBlogPost } from "@/lib/landing-content";
-import { appLink } from "@/lib/links";
-import { featuredWorkflowSlugs, workflowPath, type WorkflowCopy as WorkflowPageCopy } from "@/lib/workflows";
+import { workflowSlugs, workflowPath, type WorkflowCopy as WorkflowPageCopy } from "@/lib/workflows";
 import { trackEvent } from "@/lib/posthog";
 
 /* The loop verb lives on the card chip, not in a caption strip above the grid.
@@ -58,93 +48,7 @@ const teamCompanies: readonly TeamCompany[] = [
   { label: "Housing", domain: "housing.com" }
 ] as const;
 
-// Every row carries a list of interchangeable tools rather than one logo: real
-// operators run Gmail *or* Outlook, SAP *or* Oracle *or* Odoo. The source panel
-// cycles them so the stack reads as "whatever you already use". Visible copy
-// lives under home.workflows.items.<kind>; apps and stats line up by index.
-const workflowTeams = [
-  {
-    number: "01",
-    apps: [["gmail.com", "outlook.com"], ["whatsapp.com", "slack.com"], ["salesforce.com", "hubspot.com", "odoo.com"]],
-    entity: "Buyer promise / SO-29481",
-    validTime: "29 JUL · 12:00",
-    knownTime: "19 JUL · 10:06",
-    kind: "promise",
-    chart: "line",
-    stats: ["03", "01", "07"]
-  },
-  {
-    number: "02",
-    apps: [["sap.com", "oracle.com", "zoho.com", "odoo.com"], ["manh.com", "blueyonder.com"], ["powerbi.microsoft.com", "tableau.com", "metabase.com"]],
-    entity: "Lot allocation / LOT-87",
-    validTime: "18 JUL · 14:20",
-    knownTime: "19 JUL · 08:16",
-    kind: "inventory",
-    chart: "bars",
-    stats: ["04", "02", "0"]
-  },
-  {
-    number: "03",
-    apps: [["/logos/photoshop.svg", "adobe.com"], ["dropbox.com", "box.com", "sharepoint.com"], ["notion.so", "atlassian.com"]],
-    entity: "Pack spec / SKU-4471",
-    validTime: "21 JUL · 09:00",
-    knownTime: "19 JUL · 11:24",
-    kind: "override",
-    chart: "steps",
-    stats: ["18", "18", "16"]
-  },
-  {
-    number: "04",
-    apps: [["outlook.com", "gmail.com"], ["coupa.com", "ariba.com", "zycus.com"], ["docusign.com", "dropbox.com"]],
-    entity: "Supplier promise / PKG-2841",
-    validTime: "22 JUL · 17:00",
-    knownTime: "19 JUL · 14:38",
-    kind: "vendors",
-    chart: "funnel",
-    stats: ["04", "03", "01"]
-  },
-  {
-    number: "05",
-    apps: [["fda.gov", "europa.eu"], ["bapcertification.org", "asc-aqua.org", "globalgap.org"], ["docusign.com", "adobe.com"]],
-    entity: "Health certificate / Lot 87",
-    validTime: "17 JUL · 06:00",
-    knownTime: "19 JUL · 09:42",
-    kind: "traceability",
-    chart: "heatmap",
-    stats: ["12", "02", "00"]
-  },
-  {
-    number: "06",
-    apps: [["ramp.com", "brex.com"], ["maersk.com", "flexport.com"], ["xe.com", "wise.com"]],
-    entity: "Landed cost / SH-29481",
-    validTime: "17 JUL · 16:10",
-    knownTime: "19 JUL · 09:52",
-    kind: "margin",
-    chart: "stack",
-    stats: ["18.4%", "17.5%", "+90 bps"]
-  }
-] as const;
-
-type WorkflowTeam = (typeof workflowTeams)[number];
-
-type WorkflowCopy = {
-  team: string;
-  shortTeam: string;
-  sourceLine: string;
-  apps: { label: string; status: string }[];
-  memoryLabel: string;
-  links: string[];
-  resultLabel: string;
-  outcomeTitle: string;
-  resultTitle: string;
-  resultDetail: string;
-  stats: string[];
-  run: { steps: RunStep[]; result: string };
-};
-
-type RunLabels = { step: string; agent: string; reads: string; review: string; approve: string; open: string; memory: string; links: string; subagents: string };
-
-/* Bios are background, not job description. What each person does at Ubik is
+/* Bios are background, not job description. What each person does at ubik is
    already the whole page above them; what a buyer cannot tell from the product
    is who built it and what they saw before this. Role and bio live under
    home.team.profiles, in this order. */
@@ -156,208 +60,211 @@ function SectionHead({ id, title, inverse = false }: { id: string; title: string
   return <h2 id={id} className={cn("home-section-title !max-w-none", inverse && "text-primary-foreground")}>{title}</h2>;
 }
 
-/** The four workflow pages, each with a live widget for the record it works on. */
+/** The eight hero workflows as one wall, in the order an exporter's trade runs, front card full width. */
+type StackItemCopy = DecisionFlowCopy & Pick<WorkflowStackItem, "title" | "href" | "stage" | "headline" | "outcome" | "steps" | "viz">;
+
 function WorkflowLibrary() {
   const { t } = useTranslation();
+  const labels = t("home.stack", { returnObjects: true }) as WorkflowStackLabels & { ctaDemo: string };
+  const stackItems = t("home.stack.items", { returnObjects: true }) as Record<string, StackItemCopy>;
+  const items: WorkflowStackItem[] = Object.entries(stackItems).map(([key, { title, href, stage, headline, outcome, steps, viz, ...flow }]) => ({
+    key,
+    href,
+    title,
+    stage,
+    headline,
+    outcome,
+    steps,
+    viz,
+    flow,
+    cta: href.startsWith("/workflows/") ? t("workflows.labels.seeWorkflow") : labels.ctaDemo,
+    onOpen: () => trackEvent("workflow_card_clicked", { workflow: key, location: "home" })
+  }));
   return (
-    <section className="border-b border-border" aria-labelledby="home-workflows-title">
-      <div className="container-page py-16 sm:py-24">
-        <SectionHead id="home-workflows-title" title={t("home.workflows.title")} />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {featuredWorkflowSlugs.map((slug) => {
-            const item = t(`workflows.items.${slug}`, { returnObjects: true }) as WorkflowPageCopy;
-            return (
-              <Link
-                key={slug}
-                to={workflowPath(slug)}
-                onClick={() => trackEvent("workflow_card_clicked", { workflow: slug, location: "home" })}
-                className="group relative isolate flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-[box-shadow,border-color] hover:border-border-strong hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <VisualPanel lattice>
-                  <WorkflowVisual slug={slug} visual={item.visual} className="h-[17.5rem]" />
-                </VisualPanel>
-                <div className="flex flex-1 flex-col p-5">
-                  <h3 className="text-lg font-semibold">{item.name}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-6 text-muted-foreground">{item.summary}</p>
-                  <span className="mt-5 inline-flex items-center gap-2 border-t border-border pt-4 text-[13px] font-medium text-primary-text">
-                    {t("workflows.labels.seeWorkflow")}
-                    <ArrowRightIcon aria-hidden className="transition-transform group-hover:translate-x-1" />
-                  </span>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-const runArtifacts: Record<WorkflowTeam["kind"], (props: { step: number }) => React.ReactNode> = {
-  promise: BuyerEmailArtifact,
-  inventory: AllocationArtifact,
-  traceability: ComplianceBrowserArtifact,
-  override: PhotoshopArtifact,
-  vendors: SupplierCompareArtifact,
-  margin: ContainerLoadArtifact
-};
-
-function TradeFlowOntology({ active, onSelect }: { active: number; onSelect: (index: number) => void }) {
-  const { t } = useTranslation();
-  const [isPaused, setIsPaused] = useState(false);
-  const item = workflowTeams[active];
-  const copyFor = (kind: WorkflowTeam["kind"]) => t(`home.workflows.items.${kind}`, { returnObjects: true }) as WorkflowCopy;
-  const copy = copyFor(item.kind);
-  const labels = t("home.workflows.run", { returnObjects: true }) as RunLabels;
-  const Artifact = runArtifacts[item.kind];
-
-  return (
-    <section id="workflows" className="trade-flow-section scroll-mt-20 border-b border-border">
-      <div className="container-page py-16 sm:py-24">
-        <SectionHead id="home-loop-title" title={t("home.workflows.examplesTitle")} />
-        <div className="mt-10 flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label={t("home.workflows.spineLabel")}>
-          {workflowTeams.map((team, index) => (
-            <button
-              key={team.kind}
-              type="button"
-              role="tab"
-              aria-selected={index === active}
-              onClick={() => {
-                onSelect(index);
-                setIsPaused(true);
-              }}
-              className={cn(
-                "inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                index === active ? "border-foreground bg-foreground text-background" : "border-border bg-card text-muted-foreground hover:border-border-strong hover:text-foreground"
-              )}
-            >
-              {copyFor(team.kind).team}
-            </button>
-          ))}
-        </div>
-        <AgentRun
-          key={item.kind}
-          className="mt-6"
-          team={copy.team}
-          steps={copy.run.steps}
-          result={copy.run.result}
-          labels={labels}
-          artifact={(step) => <Artifact step={step} />}
-          onDone={isPaused ? undefined : () => onSelect((active + 1) % workflowTeams.length)}
-          apps={item.apps.map((alts) => favicon(alts[0]))}
-        />
-      </div>
+    <section className="border-b border-border py-16 sm:py-24" aria-labelledby="home-workflows-title">
+      <WorkflowStack
+        items={items}
+        labels={labels}
+        viewAllHref="/workflows/"
+        label={t("home.workflows.title")}
+        heading={<SectionHead id="home-workflows-title" title={t("home.workflows.title")} />}
+      />
     </section>
   );
 }
 
 type CardCopy = { label?: string; verb?: string; title: string; copy?: string };
 
-type PilotWidgetCopy = Record<"pick" | "reads" | "drafts" | "writes" | "afterApproval" | "reviewed" | "live" | "before" | "pilot" | "expand", string>;
+type PilotWidgetCopy = {
+  keys: { people: string; process: string; tech: string };
+  ourTeam: string;
+  mapped: string;
+  connected: string;
+  signsOff: string;
+  rules: string;
+  access: { app: string; label: string }[];
+  approved: string;
+  drafts: string;
+  people: { before: string; after: string };
+  time: { before: string; after: string; label: string };
+  next: string;
+};
 
-const pilotSources = [
-  <img key="gmail" src="/logos/gmail.svg" alt="Gmail" className="size-4" />,
-  <img key="outlook" src="/logos/outlook.svg" alt="Outlook" className="size-4" />,
-  <img key="whatsapp" src="/logos/whatsapp.svg" alt="WhatsApp" className="size-4" />,
-  <DatabaseIcon key="erp" aria-label="ERP" className="size-4 text-primary-text" />,
-  <FileXlsIcon key="sheet" aria-label="Spreadsheet" weight="fill" className="size-4 text-ok-text" />
-];
+type PilotStepCopy = { title: string; when: string };
 
-/** The small picture under each pilot step: what that step actually settles. */
+/* The people in the workflow cards above, so the pilot reads as the same team. */
+const pilotPeople = ["PN", "RK", "HC"];
+
+const fade = (on: boolean, delay: number) => ({
+  className: cn("transition-all duration-500", on ? "opacity-100" : "translate-y-1 opacity-0"),
+  style: { transitionDelay: `${delay}ms` }
+});
+
+/**
+ * The small picture under each pilot step: the same three rows on every card (people, process,
+ * tech), each drawn differently, so the four read as one system that moves. Agents live in the
+ * tech row; blue squares are only what agents prepared.
+ */
+function PilotRow({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="pilot-row">
+      <span className="pilot-key">{label}</span>
+      <span className="pilot-val">{children}</span>
+    </div>
+  );
+}
+
 function PilotWidget({ step, copy, on }: { step: number; copy: PilotWidgetCopy; on: boolean }) {
+  const k = copy.keys;
+  const late = (delay: number, extra?: string | false) => ({ className: cn("transition-opacity duration-500", on ? "opacity-100" : "opacity-0", extra), style: { transitionDelay: `${delay}ms` } });
   if (step === 0) {
     return (
-      <div className="grid gap-3">
-        <div className="flex gap-1.5">
-          {pilotSources.map((icon, index) => (
-            <span
-              key={index}
-              className={cn("inline-flex size-8 items-center justify-center rounded-lg border border-border bg-card transition-all duration-500", on ? "opacity-100" : "translate-y-1 opacity-0")}
-              style={{ transitionDelay: `${index * 90}ms` }}
-            >
-              {icon}
+      <div className="pilot-rows">
+        <PilotRow label={k.people}>
+          {pilotPeople.map((initials, index) => (
+            <span key={initials} {...fade(on, index * 90)}>
+              <span className="wf-avatar is-person pilot-avatar">{initials}</span>
             </span>
           ))}
-        </div>
-        <span className={cn("inline-flex w-fit items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-[12.5px] font-medium text-primary-text transition-opacity duration-500", on ? "opacity-100 delay-500" : "opacity-0")}>
-          <LiveSquare className="size-1.5" />
-          {copy.pick}
-        </span>
+          <span className="pilot-plus" aria-hidden>+</span>
+          <span {...fade(on, 360)}>
+            <span className="pilot-ours">
+              <img src="/logos/ubik-app-icon.png" alt="" />
+              {copy.ourTeam}
+            </span>
+          </span>
+        </PilotRow>
+        <PilotRow label={k.process}>
+          <span className="pilot-steps" aria-label={copy.mapped}>
+            {Array.from({ length: 5 }, (_, index) => (
+              <i key={index} className={on ? "is-on" : undefined} style={{ transitionDelay: `${500 + index * 140}ms` }} />
+            ))}
+          </span>
+        </PilotRow>
+        <PilotRow label={k.tech}>
+          {copy.access.map((row, index) => (
+            <span key={row.app} {...fade(on, 1200 + index * 120)}>
+              <AppIcon app={row.app} className="pilot-app" />
+            </span>
+          ))}
+          <span {...late(1600)}>{copy.connected}</span>
+        </PilotRow>
       </div>
     );
   }
   if (step === 1) {
-    const rows: [string, boolean][] = [[copy.reads, true], [copy.drafts, true], [copy.writes, false]];
     return (
-      <ul className="grid gap-2 text-[13px]">
-        {rows.map(([label, enabled], index) => (
-          <li key={label} className="flex items-center justify-between gap-3">
-            <span className="text-muted-foreground">{label}</span>
-            {enabled ? (
-              <span aria-label="On" className={cn("relative h-4 w-7 rounded-full transition-colors duration-300", on ? "bg-primary" : "bg-border")} style={{ transitionDelay: `${300 + index * 200}ms` }}>
-                <span className={cn("absolute top-0.5 size-3 rounded-full bg-white transition-[left] duration-300", on ? "left-3.5" : "left-0.5")} style={{ transitionDelay: `${300 + index * 200}ms` }} />
-              </span>
-            ) : (
-              <span className="rounded-full bg-support/25 px-2 py-0.5 text-[12px] font-medium text-support-text">{copy.afterApproval}</span>
-            )}
-          </li>
-        ))}
-      </ul>
+      <div className="pilot-rows">
+        <PilotRow label={k.people}>
+          <span className="wf-avatar is-person pilot-avatar">{pilotPeople[0]}</span>
+          <span>{copy.signsOff}</span>
+        </PilotRow>
+        <PilotRow label={k.process}>
+          <span className={cn("pilot-tick", on && "is-on")} style={{ transitionDelay: "300ms" }}>
+            <CheckIcon weight="bold" />
+          </span>
+          <span>{copy.rules}</span>
+        </PilotRow>
+        <PilotRow label={k.tech}>
+          {copy.access.map((row, index) => (
+            <span key={row.app} {...late(600 + index * 200, cn("pilot-perm", index === copy.access.length - 1 && "is-gated"))}>
+              <AppIcon app={row.app} className="pilot-app" />
+              {row.label}
+            </span>
+          ))}
+        </PilotRow>
+      </div>
     );
   }
   if (step === 2) {
     return (
-      <div className="grid gap-2.5">
-        <div className="grid grid-cols-8 gap-1">
-          {Array.from({ length: 8 }, (_, index) => (
-            <span key={index} className="relative h-5 overflow-hidden rounded-[3px] bg-border/70">
-              <span
-                className={cn("absolute inset-0 flex items-center justify-center bg-ok/80 text-white transition-opacity duration-300", on ? "opacity-100" : "opacity-0")}
-                style={{ transitionDelay: `${400 + index * 160}ms` }}
-              >
-                <CheckIcon weight="bold" className="size-3" />
-              </span>
-            </span>
-          ))}
-        </div>
-        <div className="flex items-center justify-between text-[12.5px] text-muted-foreground">
-          <span className="inline-flex items-center gap-1.5"><LiveSquare className="size-1.5" />{copy.live}</span>
-          <span className="font-medium text-ok-text">{copy.reviewed}</span>
-        </div>
+      <div className="pilot-rows">
+        <PilotRow label={k.people}>
+          <span className="pilot-cells">
+            {Array.from({ length: 6 }, (_, index) => (
+              <i key={index} className={cn("is-check", on && "is-on")} style={{ transitionDelay: `${800 + index * 120}ms` }}>
+                <CheckIcon weight="bold" />
+              </i>
+            ))}
+          </span>
+        </PilotRow>
+        <PilotRow label={k.process}>
+          <span {...late(1600, "pilot-ok")}>{copy.approved}</span>
+        </PilotRow>
+        <PilotRow label={k.tech}>
+          <span className="pilot-cells">
+            {Array.from({ length: 6 }, (_, index) => (
+              <i key={index} className={cn("is-agent", on && "is-on")} style={{ transitionDelay: `${200 + index * 120}ms` }} />
+            ))}
+          </span>
+          <span>{copy.drafts}</span>
+        </PilotRow>
       </div>
     );
   }
-  const bars: [string, string, string][] = [[copy.before, "92%", "bg-foreground/20"], [copy.pilot, "38%", "bg-primary"]];
   return (
-    <div className="grid gap-2.5">
-      {bars.map(([label, width, tone], index) => (
-        <div key={label} className="grid grid-cols-[3.25rem_1fr] items-center gap-2 text-[12.5px] text-muted-foreground">
-          <span>{label}</span>
-          <span className="h-2.5 rounded-full bg-border/50">
-            <span className={cn("block h-full rounded-full transition-[width] duration-700 ease-out", tone)} style={{ width: on ? width : "0%", transitionDelay: `${400 + index * 300}ms` }} />
-          </span>
-        </div>
-      ))}
-      <span className={cn("ml-[3.75rem] inline-flex w-fit items-center gap-1 rounded-full border border-border bg-card px-2.5 py-0.5 text-[12px] font-medium transition-opacity duration-500", on ? "opacity-100 delay-1000" : "opacity-0")}>
-        {copy.expand}
-        <ArrowRightIcon aria-hidden className="size-3 text-primary-text" />
-      </span>
+    <div className="pilot-rows">
+      <PilotRow label={k.people}>
+        <span className="pilot-crowd">
+          {Array.from({ length: 12 }, (_, index) => (
+            <i key={index} className={cn(index >= 2 && on && "is-freed")} style={{ transitionDelay: `${300 + (11 - index) * 60}ms` }} />
+          ))}
+        </span>
+        <span className="tabular-nums pilot-delta">
+          <s>{copy.people.before}</s> {copy.people.after}
+        </span>
+      </PilotRow>
+      <PilotRow label={k.process}>
+        <span className="tabular-nums pilot-delta">
+          <s>{copy.time.before}</s> {copy.time.after}
+        </span>
+        <span>{copy.time.label}</span>
+      </PilotRow>
+      <PilotRow label={k.tech}>
+        <span {...late(1200, "pilot-next")}>
+          {copy.next}
+          <ArrowRightIcon aria-hidden className="size-3 text-primary-text" />
+        </span>
+      </PilotRow>
     </div>
   );
 }
 
 /** One pilot step. Each card watches itself, so on a phone the widgets play as each card arrives. */
-function PilotStep({ step, index, widget }: { step: CardCopy; index: number; widget: PilotWidgetCopy }) {
+function PilotStep({ step, index, widget }: { step: PilotStepCopy; index: number; widget: PilotWidgetCopy }) {
   const { ref, inView } = useInView<HTMLLIElement>({ threshold: 0.45 });
   return (
     <li ref={ref} className="relative flex min-w-0 flex-col">
-      <span className={cn("relative z-10 inline-flex size-8 items-center justify-center rounded-lg border text-[12.5px] font-medium tabular-nums transition-colors duration-500", inView ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-primary-text")} style={{ transitionDelay: `${index * 250}ms` }}>
-        0{index + 1}
+      <span className="relative z-10 flex items-center gap-2.5">
+        <span className={cn("inline-flex size-8 items-center justify-center rounded-lg border text-[12.5px] font-medium tabular-nums transition-colors duration-500", inView ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-primary-text")} style={{ transitionDelay: `${index * 250}ms` }}>
+          0{index + 1}
+        </span>
+        <span className="bg-background pr-2 text-[13px] font-medium tabular-nums">{step.when}</span>
       </span>
       <BlueLattice edge="bottom" className="mt-4 flex flex-1 flex-col rounded-2xl border border-border bg-card p-5 shadow-sm">
         <h3 className="text-xl font-semibold">{step.title}</h3>
-                <div className="mt-auto pt-5">
-          <div className="rounded-xl border border-border bg-background p-3.5">
+        <div className="mt-auto pt-5">
+          <div className="rounded-xl border border-border bg-card px-3.5 py-1">
             <PilotWidget step={index} copy={widget} on={inView} />
           </div>
         </div>
@@ -368,7 +275,7 @@ function PilotStep({ step, index, widget }: { step: CardCopy; index: number; wid
 
 function PilotSteps() {
   const { t } = useTranslation();
-  const steps = t("home.pilot.steps", { returnObjects: true }) as CardCopy[];
+  const steps = t("home.pilot.steps", { returnObjects: true }) as PilotStepCopy[];
   const widget = t("home.pilot.widget", { returnObjects: true }) as PilotWidgetCopy;
   const { ref, inView } = useInView<HTMLOListElement>({ threshold: 0.3 });
   return (
@@ -379,7 +286,7 @@ function PilotSteps() {
           <div className="flex flex-wrap items-center gap-3">
             <DiscussButton location="pilot" />
             <Button asChild variant="outline" size="lg" className="home-secondary-action">
-              <Link to="/pricing">{t("cta.pricing")}</Link>
+              <Link to="/pricing/">{t("cta.pricing")}</Link>
             </Button>
           </div>
         </div>
@@ -427,7 +334,6 @@ function HomeFaq({ items }: { items: FaqCopy[] }) {
 
 export default function Index() {
   const { t } = useTranslation();
-  const [activeWorkflow, setActiveWorkflow] = useState(0);
   const scale = t("home.hero.scale", { returnObjects: true }) as { value: string; label: string; note: string }[];
   const faq = t("home.faq.items", { returnObjects: true }) as FaqCopy[];
 
@@ -444,11 +350,10 @@ export default function Index() {
         data={{
           "@context": "https://schema.org",
           "@type": "SoftwareApplication",
-          name: "Ubik",
+          name: "ubik",
           applicationCategory: "BusinessApplication",
           description: t("home.hero.definition"),
-          operatingSystem: "Web",
-          offers: { "@type": "Offer", price: "1000", priceCurrency: "USD", url: "https://theubik.com/pricing" }
+          operatingSystem: "Web"
         }}
       />
       <JsonLd
@@ -467,25 +372,13 @@ export default function Index() {
         <section className="home-hero relative border-b border-border">
           <div className="container-page relative z-10 pt-16 sm:pt-24">
             <div className="mx-auto flex max-w-3xl flex-col items-center text-center lg:max-w-none">
-              <h1 className="home-display lg:whitespace-nowrap" style={{ fontSize: "clamp(2.6rem, 4.6vw, 4.8rem)" }}>
+              <h1 className="home-display max-w-5xl text-balance" style={{ fontSize: "clamp(2.4rem, 4.6vw, 4.8rem)" }}>
                 {t("home.hero.titleLead")} <em>{t("home.hero.titleEmphasis")}</em>
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground lg:max-w-none lg:whitespace-nowrap">{t("home.hero.lede")}</p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <DiscussButton location="hero" />
-                <Button asChild variant="outline" size="lg" className="home-secondary-action">
-                  <Link to="/workflows" onClick={() => trackEvent("cta_clicked", { cta: "workflows", location: "hero" })}>
-                    {t("home.hero.example")}
-                  </Link>
-                </Button>
               </div>
-              <a
-                href={appLink("hero_open_app")}
-                onClick={() => trackEvent("cta_clicked", { cta: "open_app", location: "hero" })}
-                className="mt-4 inline-block text-sm text-muted-foreground underline-offset-4 hover:underline"
-              >
-                {t("cta.openApp")}
-              </a>
             </div>
           </div>
 
@@ -523,8 +416,6 @@ export default function Index() {
 
         <WorkflowLibrary />
 
-        <TradeFlowOntology active={activeWorkflow} onSelect={setActiveWorkflow} />
-
         <OwnYourStack />
 
         <PilotSteps />
@@ -536,7 +427,7 @@ export default function Index() {
                 <h2 className="home-section-title closing-cta-title">{t("home.closing.title")}</h2>
                 <p className="mt-3 text-sm text-muted-foreground">
                   {t("home.closing.pricing")}{" "}
-                  <Link to="/pricing" className="font-semibold text-primary hover:underline">{t("cta.pricing")}</Link>
+                  <Link to="/pricing/" className="font-semibold text-primary hover:underline">{t("cta.pricing")}</Link>
                 </p>
               </div>
               <DiscussButton location="closing" />
@@ -553,7 +444,7 @@ export default function Index() {
             </div>
             <div className="border-l-2 border-primary pl-6 sm:pl-8">
               <h3 className="max-w-2xl text-2xl font-semibold leading-tight sm:text-3xl">{featuredBlogPost.title}</h3>
-              <Link to="/blog" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">{t("home.journal.readLatest")} <ArrowRightIcon /></Link>
+              <Link to="/blog/" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">{t("home.journal.readLatest")} <ArrowRightIcon /></Link>
             </div>
           </div>
         </section>

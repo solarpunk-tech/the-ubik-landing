@@ -79,8 +79,8 @@ export const originRoulettePost: BlogPost = {
   seoTitle: "Origin Roulette 2026: Shrimp sourcing strategy by origin",
   seoDescription:
     "Shrimp sourcing strategy for 2026 buyers: Ecuador, India, Vietnam, Indonesia, Thailand, China, Saudi Arabia, Bangladesh, duty-stack exposure, compliance, origin mix, and forward-book risk.",
-  canonical: "https://theubik.com/blog/origin-roulette-2026-shrimp-sourcing",
-  author: "Ubik field team",
+  canonical: "https://theubik.com/blog/origin-roulette-2026-shrimp-sourcing/",
+  author: "ubik field team",
   readingTime: "12 min read",
   template: "market-intelligence",
   ogImage: "/blog/origin-roulette/header-light.png",

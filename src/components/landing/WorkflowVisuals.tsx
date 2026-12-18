@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useReducedMotion } from "motion/react";
-import { ArrowRightIcon, CheckIcon, EnvelopeSimpleIcon, FileIcon, FilePdfIcon, FileXlsIcon, MinusIcon, WarningIcon, XIcon } from "@phosphor-icons/react";
+import { ArrowRightIcon, CheckIcon, MinusIcon, WarningIcon, XIcon } from "@phosphor-icons/react";
 import type {
   DocumentCheckVisual,
   PackagingVisual,
@@ -10,7 +10,7 @@ import type {
   WorkflowSlug
 } from "@/lib/workflows";
 import { cn } from "@/lib/utils";
-import { LiveSquare } from "./SupplierExampleCard";
+import { AppMark, fileLogo, mark } from "./AppMark";
 import { RunPreview } from "@/components/landing/WorkflowRun";
 
 /**
@@ -56,27 +56,24 @@ function SupplierUpdates({ v, className }: { v: SupplierUpdatesVisual; className
   const { ref, step } = useStepper(v.changes.length + 1);
   return (
     <Frame innerRef={ref} className={className}>
-      <div className="flex items-start gap-2.5 rounded-md border border-border p-2.5">
-        <EnvelopeSimpleIcon className="mt-0.5 size-4 shrink-0 text-primary-text" />
+      <div className="flex items-start gap-2.5">
+        <AppMark src={mark("Gmail")} className="mt-0.5" />
         <div className="min-w-0 flex-1">
           <p className="truncate font-medium">{v.subject}</p>
           <p className="truncate text-muted-foreground">{v.to}</p>
-          <span className="mt-1.5 inline-flex max-w-full items-center gap-1.5 rounded-md border border-border bg-card px-2 py-0.5">
-            <FileXlsIcon className="size-3.5 shrink-0 text-ok-text" />
+          <span className="mt-1.5 flex min-w-0 items-center gap-1.5">
+            <AppMark src={fileLogo(v.attachment)} className="size-3.5" />
             <span className="truncate">{v.attachment}</span>
           </span>
         </div>
       </div>
-      <div className="flex items-center justify-between gap-2 text-muted-foreground">
-        <span className="flex items-center gap-2">
-          <LiveSquare className="size-1.5" />
-          {v.repliesLabel}
-        </span>
-        <span className={cn("inline-flex items-center gap-1.5 text-[12px] font-medium text-ok-text", shown(step >= 1))}><span className="size-1.5 rounded-full bg-ok" />{v.status}</span>
-      </div>
-      <ul className="grid gap-1.5">
+      <p className={cn("flex items-center gap-1.5 border-t border-border pt-2.5 text-[12px] font-medium", shown(step >= 1))}>
+        <CheckIcon weight="bold" className="size-3 text-ok-text" />
+        {v.repliesLabel}
+      </p>
+      <ul className="grid gap-2">
         {v.changes.map((change, index) => (
-          <li key={change.po} className={cn("flex items-center gap-2 border-b border-border px-0.5 py-1.5 tabular-nums", shown(step > index + 0))}>
+          <li key={change.po} className={cn("flex items-center gap-2 tabular-nums", shown(step > index))}>
             <span className="shrink-0 font-medium">{change.po}</span>
             <span className="shrink-0 text-muted-foreground">{change.field}</span>
             <span className="ml-auto flex min-w-0 items-center gap-1.5">
@@ -92,9 +89,9 @@ function SupplierUpdates({ v, className }: { v: SupplierUpdatesVisual; className
 }
 
 const docIcon = {
-  received: <CheckIcon weight="bold" className="size-3 text-ok-text" />,
-  partial: <MinusIcon weight="bold" className="size-3 text-support-text" />,
-  missing: <XIcon weight="bold" className="size-3 text-destructive" />
+  received: <CheckIcon weight="bold" className="size-3.5 text-ok-text" />,
+  partial: <MinusIcon weight="bold" className="size-3.5 text-support-text" />,
+  missing: <XIcon weight="bold" className="size-3.5 text-destructive" />
 };
 
 /** Document verification: the checklist fills in, one disagreement surfaces, the fix is drafted. */
@@ -105,14 +102,17 @@ function DocumentCheck({ v, className }: { v: DocumentCheckVisual; className?: s
   return (
     <Frame innerRef={ref} className={className}>
       <div className="flex items-center justify-between gap-2">
-        <span className="font-medium tabular-nums">{v.po}</span>
+        <span className="flex items-center gap-1.5 font-medium tabular-nums">
+          <AppMark src={mark("Gmail")} className="size-3.5" />
+          {v.po}
+        </span>
         <span className="inline-flex items-center gap-1.5 text-[12px] text-muted-foreground"><span className="size-1.5 rounded-full bg-support" />{v.stage}</span>
       </div>
-      <ul className="grid grid-cols-2 gap-x-3 gap-y-1">
+      <ul className="grid grid-cols-2 gap-x-3 gap-y-1.5">
         {v.docs.map((doc, index) => (
           <li key={doc.name} className="flex min-w-0 items-center gap-1.5">
-            <span className={cn("inline-flex size-4 shrink-0 items-center justify-center rounded-[4px] border", step > index ? "border-transparent bg-muted" : "border-border")}>
-              {step > index ? docIcon[doc.state] : null}
+            <span className="inline-flex size-4 shrink-0 items-center justify-center">
+              {step > index ? docIcon[doc.state] : <span className="size-3 rounded-[3px] border border-border-strong" />}
             </span>
             <span className={cn("truncate", step > index ? "text-foreground" : "text-muted-foreground")}>{doc.name}</span>
           </li>
@@ -127,7 +127,7 @@ function DocumentCheck({ v, className }: { v: DocumentCheckVisual; className?: s
       </div>
       <div className={cn("mt-auto flex items-center justify-between gap-2", shown(draftOn))}>
         <span className="flex min-w-0 items-center gap-1.5">
-          <FilePdfIcon className="size-3.5 shrink-0 text-destructive" />
+          <AppMark src={fileLogo(v.invoice)} className="size-3.5" />
           <span className="truncate">{v.invoice}</span>
         </span>
         <span className="inline-flex h-7 shrink-0 items-center rounded-md bg-primary px-2.5 text-[12px] font-medium text-primary-foreground">{v.send}</span>
@@ -136,9 +136,10 @@ function DocumentCheck({ v, className }: { v: DocumentCheckVisual; className?: s
   );
 }
 
+/** Late and flagged loads carry colour in the label; the rest read as ordinary text. */
 const riskTone: Record<string, string> = {
-  Finished: "text-ok-text",
-  Safe: "text-ok-text",
+  Finished: "text-muted-foreground",
+  Safe: "text-muted-foreground",
   Watch: "text-support-text",
   "At risk": "text-destructive",
   Critical: "text-destructive"
@@ -163,7 +164,7 @@ function Planning({ v, className }: { v: PlanningVisual; className?: string }) {
           <li key={load.id} className="grid gap-1">
             <div className="flex items-center gap-2 tabular-nums">
               <span className="w-14 shrink-0 font-medium">{load.id}</span>
-              <span className="relative h-2 flex-1 overflow-hidden rounded-full bg-muted">
+              <span className="relative h-2 flex-1 overflow-hidden rounded-full ring-1 ring-inset ring-border-strong">
                 <span
                   className={cn("absolute inset-y-0 left-0 rounded-full transition-[width] duration-[1400ms] ease-out", barTone[load.risk])}
                   style={{ width: filled ? `${load.progress}%` : "0%" }}
@@ -175,10 +176,10 @@ function Planning({ v, className }: { v: PlanningVisual; className?: string }) {
           </li>
         ))}
       </ul>
-      <div className={cn("mt-auto flex items-center gap-2 rounded-md border border-border px-2 py-1.5", shown(step >= 2))}>
-        <EnvelopeSimpleIcon className="size-3.5 shrink-0 text-primary-text" />
+      <div className={cn("mt-auto flex items-center gap-2 border-t border-border pt-2.5", shown(step >= 2))}>
+        <AppMark src={mark("Gmail")} className="size-3.5" />
         <span className="shrink-0 text-muted-foreground">{v.reportLabel}</span>
-        <FileXlsIcon className="ml-auto size-3.5 shrink-0 text-ok-text" />
+        <AppMark src={fileLogo(v.report)} className="ml-auto size-3.5" />
         <span className="truncate">{v.report}</span>
       </div>
     </Frame>
@@ -191,28 +192,22 @@ function Packaging({ v, className }: { v: PackagingVisual; className?: string })
   return (
     <Frame innerRef={ref} className={className}>
       <div className="flex items-center justify-between gap-2">
-        <p className="truncate font-medium">{v.task}</p>
+        <p className="flex min-w-0 items-center gap-1.5 font-medium">
+          <AppMark src={mark("Gmail")} className="size-3.5" />
+          <span className="truncate">{v.task}</span>
+        </p>
         <span className="shrink-0 text-muted-foreground">{v.owner}</span>
       </div>
-      <ol className="grid gap-1">
+      <ol className="grid gap-1.5">
         {v.thread.map((message, index) => {
           const ours = message.from === "You";
           return (
             <li key={index} className={cn("flex min-w-0 items-center gap-1.5", ours && "justify-end", shown(step > index))}>
-              <span
-                className={cn(
-                  "flex min-w-0 max-w-[88%] items-center gap-1.5 rounded-md px-2 py-1",
-                  ours ? "border border-primary/40" : "border border-border"
-                )}
-              >
+              <span className={cn("flex min-w-0 max-w-[90%] items-center gap-1.5 rounded-md px-2 py-1", ours ? "border border-primary/40" : "border border-border")}>
                 {!ours ? <span className="shrink-0 font-medium">{message.from}</span> : null}
                 {message.file ? (
                   <>
-                    {message.file.endsWith(".psd") ? (
-                      <img src="/logos/photoshop.svg" alt="" className="size-3.5 shrink-0 rounded-[3px]" />
-                    ) : (
-                      <FileIcon className="size-3.5 shrink-0 text-primary-text" />
-                    )}
+                    <AppMark src={fileLogo(message.file)} className="size-3.5" />
                     <span className="truncate font-medium">{message.file}</span>
                   </>
                 ) : (
@@ -223,12 +218,12 @@ function Packaging({ v, className }: { v: PackagingVisual; className?: string })
           );
         })}
       </ol>
-      <div className={cn("mt-auto flex flex-wrap items-center gap-1.5", shown(step > v.thread.length - 1))}>
-        <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-support-text"><span className="size-1.5 rounded-full bg-support" />{v.status}</span>
-        <span className="text-[12px] font-medium text-muted-foreground">{v.chase}</span>
+      <div className={cn("mt-auto flex flex-wrap items-center gap-x-2.5 gap-y-1", shown(step > v.thread.length - 1))}>
+        <span className="inline-flex items-center gap-1.5 text-[12px] font-medium"><span className="size-1.5 rounded-full bg-support" />{v.status}</span>
+        <span className="text-[12px] text-muted-foreground">{v.chase}</span>
         <span className="ml-auto flex gap-0.5" title="SLA">
           {v.sla.map((level, index) => (
-            <span key={level} className={cn("h-1.5 w-4 rounded-full", index <= v.slaActive ? (index === 0 ? "bg-ok" : "bg-support") : "bg-muted")} />
+            <span key={level} className={cn("h-1.5 w-4 rounded-full", index <= v.slaActive ? (index === 0 ? "bg-ok" : "bg-support") : "ring-1 ring-inset ring-border-strong")} />
           ))}
         </span>
       </div>

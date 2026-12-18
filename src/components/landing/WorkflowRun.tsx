@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
-import { CheckIcon, PaperPlaneTiltIcon, PaperclipIcon, WarningIcon } from "@phosphor-icons/react";
+import { CheckIcon, MinusIcon, PaperPlaneTiltIcon, WarningIcon } from "@phosphor-icons/react";
 import { useReducedMotion } from "motion/react";
 import { Badge } from "@/components/ui/badge";
+import { AppMark, fileLogo } from "@/components/landing/AppMark";
+import { appIcons, workflowApps } from "@/lib/apps";
 import { Button } from "@/components/ui/button";
 import { useInView } from "@/lib/use-in-view";
 import { cn } from "@/lib/utils";
@@ -20,17 +22,18 @@ import type { WorkflowSlug, WorkflowStep } from "@/lib/workflows";
 const STEP_MS = 5600;
 const PHASE_MS = 1700;
 
+/* Status is a mark and a label. Colour sits on the text only when something is flagged or late. */
 const toneClass: Record<Pill["tone"], string> = {
-  ok: "bg-primary/12 text-primary-text",
-  warn: "bg-support/15 text-support-foreground",
-  bad: "bg-destructive/12 text-destructive",
-  muted: "bg-muted text-muted-foreground"
+  ok: "text-foreground",
+  warn: "text-support-text",
+  bad: "text-destructive",
+  muted: "text-muted-foreground"
 };
 
 function PillTag({ pill, className }: { pill: Pill; className?: string }) {
   return (
-    <span className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded px-1.5 py-0.5 text-[11px] font-medium transition-colors duration-500", toneClass[pill.tone], className)}>
-      {pill.tone === "ok" ? <CheckIcon aria-hidden weight="bold" /> : pill.tone === "bad" ? <WarningIcon aria-hidden weight="bold" /> : null}
+    <span className={cn("inline-flex items-center gap-1 whitespace-nowrap text-[11.5px] font-medium transition-colors duration-500", toneClass[pill.tone], className)}>
+      {pill.tone === "ok" ? <CheckIcon aria-hidden weight="bold" className="text-ok-text" /> : pill.tone === "bad" || pill.tone === "warn" ? <WarningIcon aria-hidden weight="fill" /> : <MinusIcon aria-hidden weight="bold" />}
       {pill.text}
     </span>
   );
@@ -41,12 +44,12 @@ const label = "text-[12px] font-semibold text-muted-foreground";
 
 function ListPanel({ s, phase }: { s: ListScreen; phase: number }) {
   return (
-    <div className={cn("grid gap-4", s.side && "lg:grid-cols-[1.3fr_1fr]")}>
+    <div className={cn("grid gap-4", s.side && "lg:grid-cols-[1.3fr_1fr] lg:gap-8")}>
       <div>
         <p className={label}>{s.title}</p>
-        <ul className="mt-2 grid gap-2">
+        <ul className="mt-3 grid gap-4">
           {s.rows.map((row, index) => (
-            <li key={row.title} className="run-row rounded-xl border border-border p-3" style={{ animationDelay: `${index * 180}ms` }}>
+            <li key={row.title} className="run-row" style={{ animationDelay: `${index * 180}ms` }}>
               <p className="flex items-center gap-2 text-[13px] font-medium">
                 {row.icon ? <img src={row.icon} alt="" className="size-3.5 shrink-0 object-contain" /> : null}
                 <span className="min-w-0 flex-1 truncate">{row.title}</span>
@@ -54,10 +57,10 @@ function ListPanel({ s, phase }: { s: ListScreen; phase: number }) {
               </p>
               {row.meta ? <p className="mt-1 text-[12px] text-muted-foreground">{row.meta}</p> : null}
               {row.files ? (
-                <p className="mt-1.5 flex flex-wrap gap-1">
+                <p className="mt-1.5 flex flex-wrap gap-y-1">
                   {row.files.map((file) => (
-                    <span key={file} className="inline-flex items-center gap-1 rounded-md bg-muted px-1.5 py-0.5 font-mono text-[10.5px] text-muted-foreground">
-                      <PaperclipIcon aria-hidden className="size-3" /> {file}
+                    <span key={file} className="inline-flex items-center gap-1 pr-2 text-[12px] text-muted-foreground">
+                      <AppMark src={fileLogo(file)} className="size-3.5" /> {file}
                     </span>
                   ))}
                 </p>
@@ -75,9 +78,9 @@ function ListPanel({ s, phase }: { s: ListScreen; phase: number }) {
       {s.side ? (
         <div>
           <p className={label}>{s.side.title}</p>
-          <ul className="mt-2 grid gap-1.5">
+          <ul className="mt-3 grid gap-3">
             {s.side.items.map((item) => (
-              <li key={item.label} className="flex items-center justify-between gap-2 rounded-lg border border-border px-3 py-2 text-[12.5px]">
+              <li key={item.label} className="flex items-center justify-between gap-2 text-[12.5px]">
                 {item.label}
                 <PillTag pill={phase >= 2 ? item.after : item.before} />
               </li>
@@ -93,24 +96,24 @@ function ComparePanel({ s, phase }: { s: CompareScreen; phase: number }) {
   return (
     <div>
       <p className={label}>{s.title}</p>
-      <div className="mt-2 overflow-x-auto rounded-xl border border-border">
+      <div className="mt-2 overflow-x-auto">
         <table className="w-full min-w-[28rem] text-left text-[12.5px]">
-          <thead className="bg-secondary/50 text-[11px] text-muted-foreground">
+          <thead className="border-b border-border text-[11px] text-muted-foreground">
             <tr>
-              {[...s.columns, ""].map((head, index) => <th key={`${head}-${index}`} className="px-3 py-2 font-medium">{head}</th>)}
+              {[...s.columns, ""].map((head, index) => <th key={`${head}-${index}`} className="px-3 py-2 font-medium first:pl-0 last:pr-0">{head}</th>)}
             </tr>
           </thead>
           <tbody>
             {s.rows.map((row) => {
               const hot = phase >= 1 && row.verdict.tone === "bad";
               return (
-                <tr key={row.cells.join("|")} className={cn("border-t border-border transition-colors duration-500", hot && "bg-destructive/[0.06]")}>
+                <tr key={row.cells.join("|")} className="transition-colors duration-500">
                   {row.cells.map((cell, cellIndex) => (
-                    <td key={cellIndex} className={cn("px-3 py-2.5", cellIndex === 0 ? "font-medium" : "font-mono tabular-nums", hot && row.flag === cellIndex && "font-semibold text-destructive")}>
+                    <td key={cellIndex} className={cn("px-3 py-2.5 first:pl-0", cellIndex === 0 ? "font-medium" : "font-mono tabular-nums", hot && row.flag === cellIndex && "font-semibold text-destructive")}>
                       {cell}
                     </td>
                   ))}
-                  <td className="px-3 py-2.5 text-right">
+                  <td className="px-3 py-2.5 pr-0 text-right">
                     <PillTag pill={row.verdict} className={reveal(phase >= 1)} />
                   </td>
                 </tr>
@@ -123,31 +126,31 @@ function ComparePanel({ s, phase }: { s: CompareScreen; phase: number }) {
         <div
           className={cn(
             "mt-3 flex flex-wrap items-center gap-2 rounded-xl border p-3 text-[12.5px]",
-            s.finding.tone === "warn" ? "border-support/50 bg-support/[0.08]" : "border-destructive/40 bg-destructive/[0.05]",
+            s.finding.tone === "warn" ? "border-support/60" : "border-destructive/40",
             reveal(phase >= 2)
           )}
         >
           <PillTag pill={{ text: s.finding.severity, tone: s.finding.tone ?? "bad" }} />
           <span className="font-medium">{s.finding.text}</span>
-          <span className="ml-auto rounded-md border border-border px-1.5 py-0.5 text-[11px] text-muted-foreground">{s.finding.owner}</span>
+          <span className="ml-auto text-[12px] text-muted-foreground">{s.finding.owner}</span>
         </div>
       ) : null}
     </div>
   );
 }
 
-function DraftPanel({ s, phase }: { s: DraftScreen; phase: number }) {
+function DraftPanel({ s, phase, mail }: { s: DraftScreen; phase: number; mail?: string }) {
   return (
-    <div className="rounded-xl border border-border">
-      <div className="grid gap-1 border-b border-border px-4 py-3 text-[12.5px]">
-        <p><span className="inline-block w-16 text-muted-foreground">To</span> {s.to}</p>
-        <p><span className="inline-block w-16 text-muted-foreground">Subject</span> {s.subject}</p>
+    <div>
+      <div className="grid gap-1 border-b border-border pb-3 text-[12.5px]">
+        <p className="flex items-center gap-1.5"><AppMark src={mail} className="size-3.5" /><span className="inline-block w-[3.25rem] text-muted-foreground">To</span> {s.to}</p>
+        <p className="flex items-center gap-1.5"><span className="inline-block w-[1.875rem] shrink-0" /><span className="inline-block w-[3.25rem] shrink-0 text-muted-foreground">Subject</span> {s.subject}</p>
       </div>
-      <div className="grid gap-2 px-4 py-3 text-[13px] leading-6">
+      <div className="grid gap-2 py-3 text-[13px] leading-6">
         {s.body.map((line) => <p key={line}>{line}</p>)}
-        {s.attached ? <p className="flex items-center gap-1.5 text-muted-foreground"><PaperclipIcon aria-hidden className="size-3.5" /> {s.attached}</p> : null}
+        {s.attached ? <p className="flex items-center gap-1.5 text-muted-foreground"><AppMark src={fileLogo(s.attached)} className="size-3.5" /> {s.attached}</p> : null}
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-secondary/40 px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
         <p className="text-[12px] text-muted-foreground">{s.note}</p>
         {phase >= 2 ? (
           <span className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-primary-text"><CheckIcon aria-hidden weight="bold" /> {s.sent}</span>
@@ -163,8 +166,8 @@ function DraftPanel({ s, phase }: { s: DraftScreen; phase: number }) {
 
 function ApprovePanel({ s, phase }: { s: ApproveScreen; phase: number }) {
   return (
-    <div className={cn("grid gap-4", s.side && "lg:grid-cols-2")}>
-      <div className="rounded-xl border border-border p-4">
+    <div className={cn("grid gap-4", s.side && "lg:grid-cols-2 lg:gap-6")}>
+      <div>
         <p className="flex items-center justify-between gap-2 text-[13px] font-semibold">
           {s.title} {s.badge ? <Badge variant="outline" className="rounded-md font-mono">{s.badge}</Badge> : null}
         </p>
@@ -183,8 +186,8 @@ function ApprovePanel({ s, phase }: { s: ApproveScreen; phase: number }) {
         {s.footnote ? <p className="mt-3 text-[11px] leading-4 text-muted-foreground">{s.footnote}</p> : null}
       </div>
       {s.side ? (
-        <div className={cn("rounded-xl border border-border p-4", reveal(phase >= 1))}>
-          <p className="flex items-center gap-2 text-[13px] font-semibold">{s.side.icon ? <img src={s.side.icon} alt="" className="size-4 object-contain" /> : null} {s.side.title}</p>
+        <div className={cn("lg:border-l lg:border-border lg:pl-6", reveal(phase >= 1))}>
+          <p className="flex items-center gap-2 text-[13px] font-semibold">{s.side.icon ? <AppMark src={s.side.icon} /> : null} {s.side.title}</p>
           <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[12.5px]">
             {s.side.rows.map(([key, value]) => (
               <div key={key} className="contents">
@@ -204,32 +207,38 @@ function ApprovePanel({ s, phase }: { s: ApproveScreen; phase: number }) {
   );
 }
 
-function Screen({ screen, phase }: { screen: RunScreen; phase: number }) {
+function Screen({ screen, phase, mail }: { screen: RunScreen; phase: number; mail?: string }) {
   switch (screen.kind) {
     case "list":
       return <ListPanel s={screen} phase={phase} />;
     case "compare":
       return <ComparePanel s={screen} phase={phase} />;
     case "draft":
-      return <DraftPanel s={screen} phase={phase} />;
+      return <DraftPanel s={screen} phase={phase} mail={mail} />;
     case "approve":
       return <ApprovePanel s={screen} phase={phase} />;
   }
 }
 
+/** The mail app this workflow reads and sends from, as its mark. */
+const mailFor = (slug: WorkflowSlug) => (workflowApps[slug].core.includes("Gmail") ? appIcons.Gmail : appIcons.Outlook);
+
 /** The product window: app name, the record, its status. */
 function Frame({ run, children, className }: { run: WorkflowRunData; children: React.ReactNode; className?: string }) {
   return (
-    <div className={cn("overflow-hidden rounded-2xl border border-border bg-card text-foreground shadow-xl", className)}>
-      <div className="flex items-center justify-between gap-3 border-b border-border bg-secondary/50 px-4 py-2.5">
+    <div className={cn("overflow-hidden rounded-2xl border border-border bg-card text-foreground shadow-sm", className)}>
+      <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-2.5">
         <p className="flex min-w-0 items-center gap-2 text-[12.5px] text-muted-foreground">
           <span aria-hidden className="size-2.5 shrink-0 bg-primary" />
           <span className="truncate">{run.app}</span> <span aria-hidden>/</span>
           <span className="truncate font-mono font-medium text-foreground">{run.ref}</span>
         </p>
-        <span className="flex shrink-0 gap-1.5">
+        <span className="flex shrink-0 items-center gap-3 text-[12px] font-medium">
           {run.badges.map((badge, index) => (
-            <Badge key={badge} variant={index === 0 ? "outline" : "secondary"} className="rounded-md">{badge}</Badge>
+            <span key={badge} className={cn("inline-flex items-center gap-1.5", index > 0 && "text-muted-foreground")}>
+              {index === 0 ? <span aria-hidden className="size-1.5 rounded-full bg-support" /> : null}
+              {badge}
+            </span>
           ))}
         </span>
       </div>
@@ -244,7 +253,7 @@ export function RunPreview({ slug, className }: { slug: WorkflowSlug; className?
   return (
     <Frame run={run} className={cn("text-left", className)}>
       <div className="p-4">
-        <Screen screen={run.screens[0]} phase={2} />
+        <Screen screen={run.screens[0]} phase={2} mail={mailFor(slug)} />
       </div>
     </Frame>
   );
@@ -310,7 +319,7 @@ export function WorkflowRun({ slug, steps, title }: { slug: WorkflowSlug; steps:
       <div className="min-w-0" role="tabpanel">
         <Frame run={run}>
           <div className="min-h-[22rem] p-4 sm:p-5">
-            <Screen key={active} screen={run.screens[active]} phase={shown} />
+            <Screen key={active} screen={run.screens[active]} phase={shown} mail={mailFor(slug)} />
           </div>
         </Frame>
       </div>

@@ -9,6 +9,8 @@ type SeoProps = {
   image?: string;
   imageAlt?: string;
   type?: "website" | "article";
+  /** Error and utility pages: emits robots noindex and no canonical or og:url. */
+  noindex?: boolean;
 };
 
 function setMeta(selector: string, attr: string, value: string) {
@@ -34,7 +36,7 @@ const ORGANIZATION_JSON_LD = {
   "@type": "Organization",
   name: "Ubik",
   alternateName: ["Ubik AI", "Ubik App", "theubik"],
-  url: SITE_ORIGIN,
+  url: `${SITE_ORIGIN}/`,
   logo: `${SITE_ORIGIN}/icon-512.png`,
   // The description above names Solarpunk Tech Inc. in prose; this states the
   // same link in a field a crawler can actually follow.
@@ -53,7 +55,7 @@ const ORGANIZATION_JSON_LD = {
     "Ubik, the software product for importers and exporters in cross-border trade at theubik.com. Not the 1969 Philip K. Dick novel, and not any other unrelated product or company also named Ubik."
 };
 
-export type SsrHead = { title: string; description: string; canonical: string; type: string; image?: string; imageAlt?: string };
+export type SsrHead = { title: string; description: string; canonical: string | null; type: string; noindex?: boolean; image?: string; imageAlt?: string };
 
 // Effects do not run during the build-time render, so the prerender reads the
 // page's head from here instead. Only ever written when there is no window.
@@ -66,13 +68,14 @@ export function takeSsrHead() {
   return head;
 }
 
-export function Seo({ title, description, canonical: canonicalProp, image, imageAlt, type = "website" }: SeoProps) {
+export function Seo({ title, description, canonical: canonicalProp, image, imageAlt, type = "website", noindex = false }: SeoProps) {
   // Defaulting to the homepage made every page without an explicit canonical
   // (Learn, Download) declare itself a duplicate of "/".
   const { pathname } = useLocation();
-  const canonical = canonicalProp ?? `${SITE_ORIGIN}${pathname === "/" ? "/" : pathname.replace(/\/$/, "")}`;
+  // Every URL is served with a trailing slash (Netlify 301s the slashless form).
+  const canonical = noindex ? null : (canonicalProp ?? `${SITE_ORIGIN}${pathname.endsWith("/") ? pathname : `${pathname}/`}`);
   if (typeof window === "undefined") {
-    ssrHeads.push({ title, description, canonical, type, image: image && absoluteUrl(image), imageAlt });
+    ssrHeads.push({ title, description, canonical, type, noindex, image: image && absoluteUrl(image), imageAlt });
   }
 
   useEffect(() => {
@@ -80,7 +83,7 @@ export function Seo({ title, description, canonical: canonicalProp, image, image
     setMeta('meta[name="description"]', "content", description);
     setMeta('meta[property="og:title"]', "content", title);
     setMeta('meta[property="og:description"]', "content", description);
-    setMeta('meta[property="og:url"]', "content", canonical);
+    if (canonical) setMeta('meta[property="og:url"]', "content", canonical);
     setMeta('meta[property="og:type"]', "content", type);
     setMeta('meta[name="twitter:title"]', "content", title);
     setMeta('meta[name="twitter:description"]', "content", description);
@@ -94,8 +97,22 @@ export function Seo({ title, description, canonical: canonicalProp, image, image
         setMeta('meta[name="twitter:image:alt"]', "content", imageAlt);
       }
     }
-    document.querySelector('link[rel="canonical"]')?.setAttribute("href", canonical);
-  }, [canonical, description, image, imageAlt, title, type]);
+    let canonicalLink = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      if (!canonicalLink) {
+        canonicalLink = document.createElement("link");
+        canonicalLink.setAttribute("rel", "canonical");
+        document.head.appendChild(canonicalLink);
+      }
+      canonicalLink.setAttribute("href", canonical);
+    } else canonicalLink?.remove();
+    if (!noindex) return;
+    const robots = document.createElement("meta");
+    robots.name = "robots";
+    robots.content = "noindex";
+    document.head.appendChild(robots);
+    return () => robots.remove();
+  }, [canonical, description, image, imageAlt, noindex, title, type]);
 
   return <JsonLd data={ORGANIZATION_JSON_LD} />;
 }

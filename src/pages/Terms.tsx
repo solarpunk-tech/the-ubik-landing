@@ -151,9 +151,9 @@ export default function Terms() {
   return (
     <PageShell>
       <Seo
-        title="Terms and Conditions | Ubik"
-        description="The terms governing access to and use of Ubik."
-        canonical="https://theubik.com/terms-of-service"
+        title="Terms and Conditions | ubik"
+        description="The terms governing access to and use of ubik."
+        canonical="https://theubik.com/terms-of-service/"
       />
       <main className="container-page section-y">
         <article className="mx-auto max-w-4xl">

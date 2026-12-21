@@ -96,7 +96,6 @@ export default function Pricing() {
     ...list<string[]>("pricing.start.features"),
     <ConnectorsFeature key="connectors" label={t("pricing.teammate.connectors")} more={t("pricing.teammate.connectorsMore")} />
   ];
-  const replacesRows = list<{ old: string; new: string }[]>("pricing.replaces.rows");
   const privacyText = list<string[]>("pricing.apps.privacy");
   const pricingFaqs = list<FaqCopy[]>("pricing.faq.items");
 
@@ -161,33 +160,6 @@ export default function Pricing() {
 
           </div>
 
-          <section className="mt-16" aria-labelledby="pricing-replaces-title">
-            <h2 id="pricing-replaces-title" className="text-2xl font-semibold sm:text-3xl">
-              {t("pricing.replaces.title")}
-            </h2>
-            <table className="mt-6 w-full border-collapse text-left text-sm leading-6 sm:text-base">
-              <thead>
-                <tr className="border-b border-border">
-                  <th scope="col" className="section-label w-1/2 pb-3 pr-6 font-medium">{t("pricing.replaces.oldWay")}</th>
-                  <th scope="col" className="section-label w-1/2 pb-3 font-medium">{t("pricing.replaces.ubik")}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {replacesRows.map(({ old: oldWay, new: ubik }) => (
-                  <tr key={oldWay} className="border-b border-border">
-                    <td className="py-4 pr-6 align-top text-muted-foreground">{oldWay}</td>
-                    <td className="py-4 align-top">
-                      <span className="flex gap-3">
-                        <ArrowRightIcon className="mt-1.5 size-3.5 shrink-0 text-primary" weight="bold" aria-hidden />
-                        <span className="font-medium">{ubik}</span>
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <p className="mt-6 text-muted-foreground">{t("pricing.replaces.closing")}</p>
-          </section>
 
           <section className="mt-16 grid gap-px overflow-hidden rounded-xl border border-border bg-border lg:grid-cols-[1.1fr_0.9fr]" aria-labelledby="pricing-apps-title">
             <StripHero className="min-h-[16rem] h-full" />

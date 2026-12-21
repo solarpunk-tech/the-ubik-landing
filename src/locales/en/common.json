@@ -2121,7 +2121,7 @@
     "lede": "We route each step to the frontier model that can do it and pay for the tokens, so your bill reads the same in a quiet week and a full one.",
     "teammate": {
       "connectors": "Connectors",
-      "connectorsMore": "and 100+ more"
+      "connectorsMore": "and 100+ more. MCP, API and CLI coming soon."
     },
     "enterprise": {
       "name": "Enterprise",
@@ -2134,34 +2134,6 @@
         "A trade expert and a product engineer on the account"
       ],
       "cta": "Talk to us"
-    },
-    "replaces": {
-      "title": "Only pay for outcomes",
-      "oldWay": "The old way",
-      "ubik": "ubik",
-      "rows": [
-        {
-          "old": "Per-seat SaaS, price grows with headcount",
-          "new": "One price per workflow, no user or token limit"
-        },
-        {
-          "old": "Six-month ERP implementation",
-          "new": "Scoped around the systems you already run"
-        },
-        {
-          "old": "Implementation consultants and transformation decks",
-          "new": "Trade expert and engineer on the account, included"
-        },
-        {
-          "old": "Forward-deployed engineers at day rates",
-          "new": "Workflows personalised, not configured or modular"
-        },
-        {
-          "old": "Four to seven coordinators chasing emails",
-          "new": "One teammate that chases, checks and prepares the decision"
-        }
-      ],
-      "closing": "Coordination used to be a payroll line. Now it is a workflow."
     },
     "apps": {
       "title": "ubik lives where your work is",
@@ -2247,13 +2219,13 @@
     "start": {
       "name": "Make ubik your favourite employee",
       "price": "Free for 30 days",
-      "summary": "ubik comes with no usage, token or seat limits. Working 24x7 shouldn't come with caveats.",
+      "summary": "ubik comes with no usage, token or seat limits, because working 24x7 shouldn't come with caveats.",
       "cta": "Request demo",
       "features": [
-        "Customise workflows and map them to your daily operations",
-        "Fine-tune ubik on your workspace for your hardest metric: revenue, cost or margin leakage",
-        "Pay only for outcomes and decisions delivered. The software is free.",
-        "A trade expert and a product engineer on the account"
+        "Define the outcomes, goals and metrics ubik owns",
+        "Runs on our cloud, your servers or local inference, or a mix of them",
+        "Your best people govern the agent loops, not build, operate or maintain them",
+        "No predatory pricing or vendor lock-in: migrate in one click"
       ]
     }
   },

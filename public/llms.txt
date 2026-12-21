@@ -35,6 +35,10 @@ Each workflow has a trigger, the evidence behind it, an action within the team's
 
 Importers, exporters, processors and distributors in perishable food trade whose working context lives in inboxes and WhatsApp threads rather than in the ERP. The ERP stays the system of record; ubik works around it, including ERPs with no API. The people who feel this first are the ones retyping the same PO into three systems.
 
+## Compare
+
+- /compare/: how ubik compares with other food trade software, grouped by the job each tool does (ordering apps, seafood and food ERPs, AI agents) with a "when another tool is the better pick" note per group. Details about other products are taken from each company's own public site and dated.
+
 ## Products
 
 - Pricing (December 2026): priced per workflow, not per person, with no user or token limit. The first workflow runs with your team for a month, free. Each workflow includes the full Workspace (including the mobile app for the floor) and connectors for ERP, CRM and 100+ more apps.
@@ -54,6 +58,7 @@ ubik minimizes what reaches external models. Models plan, reason and draft actio
 - /demo
 - /platform
 - /pricing
+- /compare
 - /download
 - /security
 - /blog

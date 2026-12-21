@@ -213,6 +213,7 @@ export function PageShell({ children }: { children: React.ReactNode }) {
               <Link to="/workflows/" className="hover:text-primary-text">{t("footer.workflows")}</Link>
               <Link to="/platform/" className="hover:text-primary-text">{t("footer.platform")}</Link>
               <Link to="/pricing/" className="hover:text-primary-text">{t("footer.pricing")}</Link>
+              <Link to="/compare/" className="hover:text-primary-text">{t("footer.compare")}</Link>
               <Link to={downloadHref} className="hover:text-primary-text">ubik app</Link>
             </nav>
             <nav aria-label={t("footer.resources")} className="grid content-start gap-2.5 text-sm">

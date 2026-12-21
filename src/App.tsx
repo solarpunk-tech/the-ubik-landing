@@ -15,6 +15,7 @@ const Terms = lazy(() => import("@/pages/Terms"));
 const SecurityMemo = lazy(() => import("@/pages/SecurityMemo"));
 const HowItWorks = lazy(() => import("@/pages/HowItWorks"));
 const Blog = lazy(() => import("@/pages/Blog"));
+const Compare = lazy(() => import("@/pages/Compare"));
 const Pricing = lazy(() => import("@/pages/Pricing"));
 const Download = lazy(() => import("@/pages/Download"));
 const GoogleWorkspaceAdminGuide = lazy(() => import("@/pages/GoogleWorkspaceAdminGuide"));
@@ -98,6 +99,7 @@ export default function App() {
             <Route key={`${prefix}/`} path={prefix || "/"} element={<Index />} />,
             <Route key={`${prefix}/platform`} path={`${prefix}/platform`} element={<HowItWorks />} />,
             <Route key={`${prefix}/pricing`} path={`${prefix}/pricing`} element={<Pricing />} />,
+            <Route key={`${prefix}/compare`} path={`${prefix}/compare`} element={<Compare />} />,
             <Route key={`${prefix}/workflows`} path={`${prefix}/workflows`} element={<Workflows />} />,
             <Route key={`${prefix}/workflows/:slug`} path={`${prefix}/workflows/:slug`} element={<WorkflowPage />} />,
             <Route key={`${prefix}/demo`} path={`${prefix}/demo`} element={<Demo />} />,

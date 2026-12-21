@@ -40,7 +40,7 @@ export function splitLocale(pathname: string): { lang: SiteLanguage; path: strin
   return { lang: match[1] as SiteLanguage, path: pathname.slice(match[0].length) || "/" };
 }
 
-const TRANSLATED_PATH_RE = /^\/(?:(?:workflows(?:\/[^/]+)?|platform|pricing|demo|download)\/?)?$/;
+const TRANSLATED_PATH_RE = /^\/(?:(?:workflows(?:\/[^/]+)?|platform|pricing|compare|demo|download)\/?)?$/;
 
 /** True for the pages that exist in every language (the path must carry no language prefix). */
 export function isTranslatedPath(path: string) {

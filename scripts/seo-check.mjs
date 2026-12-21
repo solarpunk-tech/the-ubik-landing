@@ -59,7 +59,7 @@ const sitemapPaths = new Set();
 // Keep in step with src/lib/locale-routing.ts.
 const LANGS = ["en", "es", "nl", "pt"];
 const OG_LOCALES = { en: "en_US", es: "es_ES", nl: "nl_NL", pt: "pt_PT" };
-const TRANSLATED_PATH = /^\/(?:(?:workflows(?:\/[^/]+)?|platform|pricing|demo|download)\/?)?$/;
+const TRANSLATED_PATH = /^\/(?:(?:workflows(?:\/[^/]+)?|platform|pricing|compare|demo|download)\/?)?$/;
 const splitLocale = (p) => {
   const m = /^\/(es|nl|pt)(?=\/|$)/.exec(p);
   return m ? { lang: m[1], path: p.slice(m[0].length) || "/" } : { lang: "en", path: p };

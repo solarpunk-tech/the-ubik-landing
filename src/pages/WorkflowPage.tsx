@@ -5,7 +5,7 @@ import { DiscussButton } from "@/components/landing/DiscussButton";
 import NotFound from "@/pages/NotFound";
 import { PageShell } from "@/components/landing/PageShell";
 import { WorkflowRun } from "@/components/landing/WorkflowRun";
-import { WorkflowVisual } from "@/components/landing/WorkflowVisuals";
+import { WorkflowScene } from "@/components/landing/iso-scenes/workflow-scenes";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Seo } from "@/components/seo/Seo";
 import { useState } from "react";
@@ -57,7 +57,7 @@ export default function WorkflowPage() {
             <DiscussButton location={`workflow_${slug}_hero`} label={item.cta} className="mt-8" />
           </div>
           <div className="home-stage relative">
-            <WorkflowVisual slug={slug} visual={item.visual} className="min-h-[19rem] p-5 text-[13.5px]" />
+            <WorkflowScene slug={slug} className="w-full" />
           </div>
         </section>
 

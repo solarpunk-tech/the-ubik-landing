@@ -1,5 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
+import { CheckCircleIcon, CheckIcon, EnvelopeSimpleIcon, FactoryIcon, FilesIcon, PackageIcon, WarningIcon } from "@phosphor-icons/react";
+import { LiveSquare, UbikWord } from "@/components/landing/SupplierExampleCard";
 import { MatrixField } from "@/components/landing/MatrixField";
 import { PageShell } from "@/components/landing/PageShell";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -17,6 +19,19 @@ type Group = {
   better: string;
 };
 type Faq = { q: string; a: string[] };
+type FitItem = { title: string; body: string; to: string; icon: "mail" | "files" | "factory" | "package" };
+type FitExample = {
+  label: string;
+  title: string;
+  entity: string;
+  status: string;
+  columns: string[];
+  rows: { field: string; a: string; b: string; match: boolean }[];
+  draftLabel: string;
+  draft: string;
+  edit: string;
+  approve: string;
+};
 type PickItem = { label: string; to: string; anchor: string };
 
 /**
@@ -36,6 +51,8 @@ const logos: Record<string, { src: string; width: number; height: number }> = {
   stockline: { src: "/logos/stockline.svg", width: 148, height: 148 },
   visco: { src: "/logos/visco.png", width: 148, height: 61 }
 };
+
+const fitIcons = { mail: EnvelopeSimpleIcon, files: FilesIcon, factory: FactoryIcon, package: PackageIcon };
 
 /** The company name, where the row shows a product name (alt text is the company). */
 const brandNames: Record<string, string> = { aptean: "Aptean", choco: "Choco" };
@@ -64,7 +81,8 @@ export default function Compare() {
   const list = <T,>(key: string) => t(key, { returnObjects: true }) as T;
   const groups = list<Group[]>("compare.groups");
   const faqs = list<Faq[]>("compare.faq.items");
-  const fitPoints = list<string[]>("compare.fit.points");
+  const fitItems = list<FitItem[]>("compare.fit.items");
+  const example = list<FitExample>("compare.fit.example");
   const pick = list<PickItem[]>("compare.pick.items");
   const columnNames = list<Record<string, string>>("compare.columns");
 
@@ -200,20 +218,91 @@ export default function Compare() {
         })}
 
         <section id={t("compare.fit.id")} className="container-page scroll-mt-20 border-t border-border py-10 sm:py-12">
-          <h2 className="text-2xl font-semibold sm:text-3xl">{t("compare.fit.title")}</h2>
-          <p className="mt-3 max-w-3xl text-base leading-7 text-muted-foreground">{t("compare.fit.intro")}</p>
-          <ul className="mt-6 grid max-w-3xl gap-3 text-base leading-7">
-            {fitPoints.map((point) => (
-              <li key={point} className="border-l border-primary pl-4">
-                {point}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 max-w-3xl text-base leading-7">{t("compare.fit.priceLine")}</p>
-          <div className="mt-6 grid gap-1 text-sm font-medium sm:flex sm:flex-wrap sm:gap-x-6">
-            <Link to="/workflows/" className="flex min-h-11 items-center text-primary-text hover:underline">{t("compare.fit.workflows")} →</Link>
-            <Link to="/pricing/" className="flex min-h-11 items-center text-primary-text hover:underline">{t("compare.fit.pricing")} →</Link>
-            <Link to="/platform/" className="flex min-h-11 items-center text-primary-text hover:underline">{t("compare.fit.ctaLead")} →</Link>
+          <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+            <div>
+              <h2 className="text-2xl font-semibold sm:text-3xl">{t("compare.fit.title")}</h2>
+              <p className="mt-3 max-w-xl text-base leading-7 text-muted-foreground">{t("compare.fit.intro")}</p>
+              <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+                {fitItems.map((item) => {
+                  const Icon = fitIcons[item.icon];
+                  return (
+                    <li key={item.title}>
+                      <Link
+                        to={item.to}
+                        className="group flex h-full flex-col gap-2 rounded-xl border border-border bg-card p-4 transition duration-200 hover:-translate-y-0.5 hover:border-primary"
+                      >
+                        <Icon className="size-6 text-primary-text" weight="duotone" aria-hidden />
+                        <span className="font-medium">{item.title}</span>
+                        <span className="text-sm leading-6 text-muted-foreground">{item.body}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+              <p className="mt-6 flex items-start gap-2 text-base leading-7">
+                <CheckCircleIcon className="mt-1 size-5 shrink-0 text-primary-text" weight="fill" aria-hidden />
+                {t("compare.fit.approval")}
+              </p>
+              <p className="mt-3 max-w-xl text-base leading-7">{t("compare.fit.priceLine")}</p>
+              <div className="mt-4 grid gap-1 text-sm font-medium sm:flex sm:flex-wrap sm:gap-x-6">
+                <Link to="/workflows/" className="flex min-h-11 items-center text-primary-text hover:underline">{t("compare.fit.workflows")} →</Link>
+                <Link to="/pricing/" className="flex min-h-11 items-center text-primary-text hover:underline">{t("compare.fit.pricing")} →</Link>
+                <Link to="/platform/" className="flex min-h-11 items-center text-primary-text hover:underline">{t("compare.fit.ctaLead")} →</Link>
+              </div>
+            </div>
+
+            {/* An invented example of the approval step, built in site components. */}
+            <div className="overflow-hidden rounded-xl border border-border bg-card shadow-lg">
+              <div className="flex items-center justify-between gap-3 border-b border-border bg-background/60 px-4 py-2.5">
+                <p className="flex min-w-0 items-center gap-1.5 truncate text-[12.5px] text-muted-foreground">
+                  <UbikWord className="text-foreground" />
+                  <span className="truncate font-medium text-foreground">{example.title}</span>
+                </p>
+                <span className="shrink-0 rounded-full border border-border px-2 py-0.5 text-[11px] text-muted-foreground">{example.label}</span>
+              </div>
+              <div className="grid gap-4 p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-sm font-medium">{example.entity}</p>
+                  <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                    <LiveSquare />
+                    {example.status}
+                  </p>
+                </div>
+                <table className="w-full border-separate border-spacing-0 overflow-hidden rounded-lg border border-border text-sm">
+                  <thead className="bg-background/60 text-left text-xs text-muted-foreground">
+                    <tr>
+                      {example.columns.map((col) => (
+                        <th key={col} scope="col" className="px-3 py-2 font-medium">{col}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {example.rows.map((row) => (
+                      <tr key={row.field} className="border-t border-border">
+                        <th scope="row" className="border-t border-border px-3 py-2 text-left font-medium">{row.field}</th>
+                        <td className="border-t border-border px-3 py-2">{row.a}</td>
+                        <td className="flex items-center gap-1.5 border-t border-border px-3 py-2">
+                          {row.match ? (
+                            <CheckIcon className="size-3.5 text-primary-text" weight="bold" aria-hidden />
+                          ) : (
+                            <WarningIcon className="size-3.5 text-[#9a6700]" weight="fill" aria-hidden />
+                          )}
+                          {row.b}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <div className="rounded-lg border border-border bg-background/60 p-3">
+                  <p className="text-xs font-medium text-muted-foreground">{example.draftLabel}</p>
+                  <p className="mt-1 text-sm leading-6">{example.draft}</p>
+                </div>
+                <div className="flex gap-2">
+                  <span className="rounded-md border border-border px-3 py-2 text-sm">{example.edit}</span>
+                  <span className="rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground">{example.approve}</span>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 

@@ -1,8 +1,8 @@
 # ubik
 
-> ubik is a self-improving operating system for food trade. It reads email, WhatsApp, ERP and documents, flags supplier, shipment and order exceptions, and drafts the next action for the team to approve. Specialist agents share one trade memory that learns from every decision the team approves, and nothing is written back without human approval.
+> ubik is a self-improving operating system for food trade. It reads your email, WhatsApp, ERP and documents, works order changes and supplier, shipment and document exceptions through under your rules, drafts the next action for your team to approve, and learns from every decision. Nothing is sent or written back without a named person approving it.
 
-Last updated: October 2026.
+Last updated: December 2026.
 
 ubik is a product of Solarpunk Technology, at theubik.com. It is not the Philip K. Dick novel of the same name, and not the unrelated cube, band, card and hardware products that share the word.
 
@@ -18,18 +18,26 @@ Trade context arrives as email, WhatsApp threads, spreadsheets, PDFs, meetings a
 
 Each workflow has a trigger, the evidence behind it, a reviewed action and a recorded outcome. Coverage for a customer's systems is confirmed during scoping.
 
-- Supplier updates (/workflows/supplier-followups/): sends each supplier their open POs as a weekly sheet, chases replies, and reads them back as ETD, ETA, container and B/L changes.
-- Document verification (/workflows/shipment-documents/): files supplier documents to their PO, checks invoice, packing list, bill of lading and certificates against each other and the order, and drafts the email that fixes what disagrees.
-- Production planning (/workflows/production-planning/): tracks each load in the monthly plan against daily production, computes raw material need, flags loads at risk and sends a weekly plant report.
+- Supplier updates (/workflows/supplier-followups/): sends each supplier their open POs as a weekly sheet, chases the reply, and reads it back as ETD, ETA, container and B/L changes.
+- Document verification (/workflows/shipment-documents/): files each supplier document to its PO, checks invoice, packing list, bill of lading and certificates against each other and the order, and drafts the email that fixes what disagrees.
+- Export shipments (/workflows/export-shipments/): reads booking, SI, VGM and draft B/L mail, moves each export shipment through 15 stages on evidence alone, and drafts the next email for approval.
+- Replenishment (/workflows/replenishment/): reads ERP stock, open POs, the forecast and supplier ETAs, and queues one reorder call per item for a person to approve.
+- Production planning (/workflows/production-planning/): tracks each load in the monthly plan against daily production, flags loads at risk and sends the plant report.
+- Production reconciliation (/workflows/production-reconciliation/): reads each plant's grading, value addition and soaking reports cell by cell, tests every yield against policy and drafts the question for each gap.
+- Production sheets (/workflows/production-sheets/): operators photograph handwritten floor sheets; two OCR engines read them, arithmetic checks them, a manager approves them, and the figures land in the data warehouse.
+- Customer planning (/workflows/customer-planning/): joins production status with open sales orders customer by customer, flags what is late and sends a weekly order-book brief.
 - Packaging tracker (/workflows/packaging-quality/): turns artwork, dieline, label and carton emails into tasks with an owner and a deadline, and follows them across customer, printer and vendor until closed on evidence.
+- Packaging specifications (/workflows/packaging-specs/): one register of packaging from country to supplier to SKU to each layer, with the photo that proves it and a check that names what is missing.
+- CEO control panel (/workflows/ceo-control-panel/): snapshots Business Central nightly, lists what is new or worse since yesterday, tracks payment promises and sends a 07:00 brief in French or English.
+- CSR monitor (/workflows/csr-monitor/): watches named regulators, peers and certification bodies, grades every source and writes a weekly memo that never states a headline it could not open.
 
 ## Who it is for
 
-Frozen food importers, exporters, processors and distributors whose working context lives in inboxes and WhatsApp threads rather than in the ERP. The people who feel this first are the ones retyping the same PO into three systems.
+Importers, exporters, processors and distributors in perishable food trade whose working context lives in inboxes and WhatsApp threads rather than in the ERP. The ERP stays the system of record; ubik works around it, including ERPs with no API. The people who feel this first are the ones retyping the same PO into three systems.
 
 ## Products
 
-- Teammate (as of October 2026): $1,000 per month for one production workflow on the full Workspace (including the mobile app for the floor), connectors for ERP, CRM and 100+ more apps, no user or token limit. Priced per workflow, not per person.
+- Pricing (December 2026): priced per workflow, not per person, with no user or token limit. The first workflow runs with your team for a month, free. Each workflow includes the full Workspace (including the mobile app for the floor) and connectors for ERP, CRM and 100+ more apps.
 - Enterprise: custom. Platform plus workflows, priced each, custom decision logic on the customer's own context graph, policy engine and audit trail, and a trade expert and a product engineer on the account
 - ubik Meetings: desktop app for Mac (Apple silicon and Intel) and Windows 10 or 11. It records, transcribes and summarizes from your own machine, so no extra bot appears in the guest list.
 - ubik mobile, listed as "ubik" on Google Play (https://play.google.com/store/apps/details?id=technology.solarpunk.ubik.capture) and as "ubik app" on the App Store (https://apps.apple.com/us/app/ubik-app/id6808150067): invite-only app for floor staff to photograph paper production records so office teams can review them
@@ -49,6 +57,7 @@ ubik minimizes what reaches external models. Models plan, reason and draft actio
 - /download
 - /security
 - /blog
+- /google-workspace-admin-guide
 - /legal/privacy
 - /legal/subprocessors
 - /legal/cookies
@@ -57,6 +66,18 @@ ubik minimizes what reaches external models. Models plan, reason and draft actio
 ## Trade Notes
 
 Trade Notes publishes operating research for perishable-trade teams. Treat published notes as research, not as customer proof.
+
+### Which mismatches hold a container
+
+Path: /blog/invoice-packing-list-bill-of-lading-mismatches
+
+Which invoice, packing list and bill of lading mismatches hold a food container at a US port, which are only rounding, and what extra documents meat, produce, dairy, rice and coffee need.
+
+### Supplier ETAs without a portal
+
+Path: /blog/supplier-etd-eta-updates-without-a-portal
+
+Send every supplier one sheet a week with only their open POs, ask for four fields, and read back only what changed. No factory logs in to anything.
 
 ### The Invisible Drift
 

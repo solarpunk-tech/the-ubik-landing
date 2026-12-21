@@ -35,6 +35,15 @@ export default function WorkflowPage() {
           step: item.steps.map((step, index) => ({ "@type": "HowToStep", position: index + 1, name: step.title, text: step.copy }))
         }}
       />
+      {item.faq?.length ? (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: item.faq.map((faq) => ({ "@type": "Question", name: faq.q, acceptedAnswer: { "@type": "Answer", text: faq.a } }))
+          }}
+        />
+      ) : null}
       <main className="overflow-hidden">
         <section className="container-page grid gap-12 py-16 sm:py-24 lg:grid-cols-[1fr_1fr] lg:items-center">
           <div>
@@ -107,8 +116,34 @@ export default function WorkflowPage() {
             </ul>
           </nav>
         </section>
+
+        {item.faq?.length ? <WorkflowFaq title={label("faq")} items={item.faq} /> : null}
       </main>
     </PageShell>
+  );
+}
+
+/* Native <details>, so closed answers stay in the HTML for crawlers and AI agents. */
+function WorkflowFaq({ title, items }: { title: string; items: { q: string; a: string }[] }) {
+  return (
+    <section className="border-t border-border" aria-labelledby="workflow-faq-title">
+      <div className="container-page grid gap-6 py-14 sm:py-20 lg:grid-cols-[0.8fr_1.2fr]">
+        <h2 id="workflow-faq-title" className="text-2xl font-semibold">{title}</h2>
+        <div className="w-full border-t border-border">
+          {items.map((faq) => (
+            <details key={faq.q} className="group border-b border-border py-4">
+              <summary className="cursor-pointer list-none font-medium marker:hidden">
+                <span className="flex items-start justify-between gap-6">
+                  {faq.q}
+                  <span aria-hidden className="text-primary transition-transform group-open:rotate-45">+</span>
+                </span>
+              </summary>
+              <p className="mt-3 border-l border-border pl-4 text-sm leading-7 text-muted-foreground">{faq.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 

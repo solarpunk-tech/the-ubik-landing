@@ -2113,7 +2113,7 @@
   "pricing": {
     "seo": {
       "title": "Pricing | ubik",
-      "description": "ubik is priced per workflow, not per person, with no user or token limit. Enterprise adds more workflows and decision briefs."
+      "description": "ubik is priced per workflow, not per person, with no user or token limit. The first workflow runs with your team for 30 days, free."
     },
     "badge": "Pricing",
     "titleLead": "The best models,",
@@ -2177,6 +2177,31 @@
       "badge": "Questions",
       "title": "LLMs plan and draft, ubik controls the context",
       "items": [
+        {
+          "q": "How much does ubik cost?",
+          "a": [
+            "ubik is priced per workflow, not per person, with no user or token limit. Each workflow is priced once it is scoped with your team, because a weekly supplier follow-up and a plant's yield reconciliation are different jobs.",
+            "The first workflow runs with your team for 30 days, free."
+          ]
+        },
+        {
+          "q": "Is there a free trial?",
+          "a": [
+            "Yes. The first workflow runs on your own orders, documents and suppliers for 30 days, free, set up around the systems you already use."
+          ]
+        },
+        {
+          "q": "Do you charge for AI or token usage?",
+          "a": [
+            "No. ubik routes each step to the model that can do it and pays for the tokens, so the bill reads the same in a quiet week and a busy one."
+          ]
+        },
+        {
+          "q": "Do I need consultants to set it up?",
+          "a": [
+            "No. A trade expert and a product engineer are on the account, included. The workflow is scoped around the ERP and inboxes you already run, so there is no replacement project."
+          ]
+        },
         {
           "q": "What data is shared with LLMs?",
           "a": [
@@ -2576,7 +2601,8 @@
       "seeWorkflow": "See the workflow",
       "connects": "Connects to",
       "more": "+{{n}} more",
-      "moreNote": "reaches these too, from the same chat."
+      "moreNote": "reaches these too, from the same chat.",
+      "faq": "Questions teams ask"
     },
     "items": {
       "supplier-followups": {
@@ -2650,7 +2676,29 @@
               "to": "MSKU 4821930"
             }
           ]
-        }
+        },
+        "faq": [
+          {
+            "q": "Do suppliers need to log in to a portal?",
+            "a": "No. Each supplier gets an email with a sheet of only their open POs and replies the way they already do. ubik reads the reply back."
+          },
+          {
+            "q": "Which fields does ubik track from supplier replies?",
+            "a": "ETD, ETA, container number and bill of lading. A change shows as before and after, and fields that did not change stay out of the report."
+          },
+          {
+            "q": "What happens when a supplier does not reply?",
+            "a": "A reminder goes out on the schedule you set, then two levels of escalation. Unclear answers on several POs can be asked about in one email, sent from your own mailbox."
+          },
+          {
+            "q": "Does ubik change my POs on its own?",
+            "a": "No. Changes reach your team as a report, and nothing is written back to your ERP without a named person approving it."
+          },
+          {
+            "q": "Which systems does it work with?",
+            "a": "Zoho, Gmail and Excel today, and Outlook, Google Sheets, NetSuite, Odoo, QuickBooks and WhatsApp through ubik's connectors."
+          }
+        ]
       },
       "shipment-documents": {
         "name": "Document verification",
@@ -2740,7 +2788,29 @@
           "action": "Chase missing documents",
           "send": "Send email",
           "invoice": "Invoice-PO-2481.pdf"
-        }
+        },
+        "faq": [
+          {
+            "q": "Which documents does ubik check?",
+            "a": "The commercial invoice, packing list, bill of lading and certificates, compared field by field with each other and with the PO."
+          },
+          {
+            "q": "How are documents matched to the right PO?",
+            "a": "From the documents themselves. ubik reads each supplier email and its attachments and files them to the PO they belong to, with no one sorting the inbox."
+          },
+          {
+            "q": "Does an AI model decide whether documents match?",
+            "a": "No. The cross-document checks are rules, not a model, and each disagreement is shown with the documents behind it."
+          },
+          {
+            "q": "Does ubik email suppliers or brokers itself?",
+            "a": "It drafts the email that fixes the disagreement. You edit it and send it."
+          },
+          {
+            "q": "Can it create the bill in my ERP?",
+            "a": "Yes, after a manager approves the PO. The bill is created in Zoho from the checked invoice, with a preview first."
+          }
+        ]
       },
       "production-planning": {
         "name": "Production planning",
@@ -2990,7 +3060,25 @@
             "label": "Reports approved before the tallying report can go"
           }
         ],
-        "cta": "Request demo"
+        "cta": "Request demo",
+        "faq": [
+          {
+            "q": "Which plant reports does ubik read?",
+            "a": "Grading, value addition and soaking reports: three per plant per day. Each figure is kept with the cell it came from."
+          },
+          {
+            "q": "How does ubik find yield gaps?",
+            "a": "Every yield is tested against the policy you set. A yield outside it becomes a finding with root cause, corrective action, owner and due date."
+          },
+          {
+            "q": "Who asks the plant about a gap?",
+            "a": "ubik drafts the question. You pick the findings and send it, and the plant's reply is read back against each finding."
+          },
+          {
+            "q": "When does the tallying report go to the plant?",
+            "a": "Only once all three reports for the day are approved. Then the grade-wise tallying report goes out, with an approval trail for every report."
+          }
+        ]
       },
       "production-sheets": {
         "name": "Production sheets",

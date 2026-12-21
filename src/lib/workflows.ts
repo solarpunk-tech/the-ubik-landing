@@ -72,6 +72,8 @@ export type WorkflowCopy = {
   /** Where the figures come from, when they are measured rather than how the product works. */
   statsNote?: string;
   cta: string;
+  /** Buyer questions, shown as plain text on the page and as FAQPage data. Invented examples only, never customer data. */
+  faq?: { q: string; a: string }[];
   /** Hero picture for the first four; the rest show their first How it runs screen. */
   visual?: SupplierUpdatesVisual | DocumentCheckVisual | PlanningVisual | PackagingVisual;
 };

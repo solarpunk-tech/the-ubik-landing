@@ -252,7 +252,7 @@ export default function Compare() {
               </div>
             </div>
 
-            {/* An invented example of the approval step, built in site components. */}
+            {/* An invented example of ubik acting within limits, built in site components. */}
             <div className="overflow-hidden rounded-xl border border-border bg-card shadow-lg">
               <div className="flex items-center justify-between gap-3 border-b border-border bg-background/60 px-4 py-2.5">
                 <p className="flex min-w-0 items-center gap-1.5 truncate text-[12.5px] text-muted-foreground">

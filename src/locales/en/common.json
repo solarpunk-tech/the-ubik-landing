@@ -3547,13 +3547,13 @@
           }
         ],
         "betterTitle": "When another tool is the better pick",
-        "better": "Pick an agent if you want orders from voicemail, text and email entered in your ERP fast. Ask whether it enters them without your approval."
+        "better": "Pick an agent if you want orders from voicemail, text and email entered in your ERP fast. Ask how it handles orders it is unsure about."
       }
     ],
     "fit": {
       "id": "fit",
       "title": "Where ubik fits",
-      "intro": "Built for the buying and shipping side. It reads your email, WhatsApp and files, spots what has gone wrong with a supplier, shipment or document, and writes the next step for you to approve. You keep your ERP.",
+      "intro": "Built for the buying and shipping side. It reads your email, WhatsApp and files, spots what has gone wrong with a supplier, shipment or document, and takes the next step within limits your team sets. You keep your ERP.",
       "priceLine": "Priced per workflow. No limit on users or usage. Your first workflow is free for 30 days.",
       "ctaLead": "See how it works",
       "workflows": "See the workflows",
@@ -3567,7 +3567,7 @@
         },
         {
           "title": "Document checks",
-          "body": "Matches supplier documents against each other and the order. Drafts the email that fixes what doesn't match.",
+          "body": "Matches supplier documents against each other and the order. Emails the fix for what doesn't match.",
           "to": "/workflows/shipment-documents/",
           "icon": "files"
         },
@@ -3584,12 +3584,12 @@
           "icon": "package"
         }
       ],
-      "approval": "Nothing is written to your systems until your team approves.",
+      "approval": "ubik acts within limits your team sets, and logs every action.",
       "example": {
         "label": "Example",
         "title": "Supplier updates",
         "entity": "PO 4471 · Supplier 214",
-        "status": "Waiting for your approval",
+        "status": "Handled within your limits",
         "columns": [
           "Field",
           "In your ERP",
@@ -3609,10 +3609,10 @@
             "match": true
           }
         ],
-        "draftLabel": "Drafted reply",
+        "draftLabel": "Reply sent",
         "draft": "Thanks for the update. Can you confirm the new ETD of 19 Jan and send the packing list by Friday?",
         "edit": "Edit",
-        "approve": "Approve and send"
+        "approve": "Step in"
       }
     },
     "faq": {
@@ -3628,13 +3628,13 @@
         {
           "q": "Does ubik replace my ERP?",
           "a": [
-            "No. Your ERP stays where your stock and invoices live. ubik reads it and your inbox. It only writes back after your team approves."
+            "No. Your ERP stays where your stock and invoices live. ubik reads it and your inbox. It writes back within limits your team sets, and logs every write."
           ]
         },
         {
           "q": "Is ubik an AI agent like Burnt, Stockline or Choco?",
           "a": [
-            "Those three mostly work on the selling side: orders in, back office out. ubik works on supplier updates, shipping documents and production plans. Nothing goes to your systems until your team approves."
+            "Those three mostly work on the selling side: orders in, back office out. ubik works on supplier updates, shipping documents and production plans. ubik acts within limits your team sets and logs every action."
           ]
         },
         {

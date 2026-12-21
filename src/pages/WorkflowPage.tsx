@@ -53,7 +53,7 @@ export default function WorkflowPage() {
               {item.audience}
             </p>
             <h1 className="home-display mt-4 max-w-[14ch]" style={{ fontSize: "clamp(2.6rem, 5vw, 4.4rem)" }}>{item.name}</h1>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">{item.lede}</p>
+            <p className="mt-6 text-lg leading-8 text-muted-foreground">{item.lede}</p>
             <DiscussButton location={`workflow_${slug}_hero`} label={item.cta} className="mt-8" />
           </div>
           <div className="home-stage relative">

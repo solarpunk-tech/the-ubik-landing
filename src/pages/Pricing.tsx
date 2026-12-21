@@ -219,7 +219,7 @@ export default function Pricing() {
                       <span aria-hidden className="text-primary transition-transform group-open:rotate-45">+</span>
                     </span>
                   </summary>
-                  <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">{faq.a.join(" ")}</p>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">{faq.a.join(" ")}</p>
                 </details>
               ))}
             </div>

@@ -25,10 +25,18 @@ type Faq = { q: string; a: string[] };
 const logos: Record<string, { src: string; width: number; height: number }> = {
   aptean: { src: "/logos/aptean.svg", width: 128, height: 40 },
   bluecart: { src: "/logos/bluecart.svg", width: 241, height: 64 },
+  burnt: { src: "/logos/burnt.svg", width: 88, height: 23 },
+  choco: { src: "/logos/choco.svg", width: 205, height: 103 },
+  "cut-and-dry": { src: "/logos/cut-and-dry.svg", width: 161, height: 34 },
+  fresho: { src: "/logos/fresho.svg", width: 146, height: 57 },
   inecta: { src: "/logos/inecta.svg", width: 636, height: 140 },
+  netyield: { src: "/logos/netyield.svg", width: 500, height: 120 },
   stockline: { src: "/logos/stockline.svg", width: 148, height: 148 },
   visco: { src: "/logos/visco.png", width: 148, height: 61 }
 };
+
+/** The company name, where the row shows a product name (alt text is the company). */
+const brandNames: Record<string, string> = { aptean: "Aptean", choco: "Choco" };
 
 function ToolName({ row }: { row: Row }) {
   const logo = logos[row.key];
@@ -37,7 +45,7 @@ function ToolName({ row }: { row: Row }) {
       {logo ? (
         <img
           src={logo.src}
-          alt={row.name}
+          alt={brandNames[row.key] ?? row.name}
           width={logo.width}
           height={logo.height}
           loading="lazy"
@@ -96,9 +104,9 @@ export default function Compare() {
           <section key={group.id} id={group.id} className="container-page border-t border-border py-12">
             <h2 className="text-3xl font-semibold">{group.title}</h2>
             <p className="mt-3 max-w-3xl text-muted-foreground">{group.intro}</p>
-            <div className="mt-6 overflow-x-auto rounded-xl border border-border">
-              <table className="w-full min-w-[44rem] border-collapse text-left text-sm leading-6">
-                <thead className="border-b border-border bg-card text-xs text-muted-foreground">
+            <div className="mt-6 rounded-xl border border-border md:overflow-hidden">
+              <table className="w-full border-collapse text-left text-sm leading-6 max-md:block">
+                <thead className="border-b border-border bg-card text-xs text-muted-foreground max-md:sr-only">
                   <tr>
                     {group.columns.map((col) => (
                       <th key={col} scope="col" className="px-4 py-3 font-medium">
@@ -107,17 +115,21 @@ export default function Compare() {
                     ))}
                   </tr>
                 </thead>
-                <tbody>
+                <tbody className="max-md:block">
                   {group.rows.map((row) => (
-                    <tr key={row.name} className="border-b border-border align-top last:border-b-0">
-                      <th scope="row" className="px-4 py-4 text-left font-normal">
+                    <tr key={row.name} className="border-b border-border align-top last:border-b-0 max-md:block max-md:px-4 max-md:py-5">
+                      <th scope="row" className="px-4 py-4 text-left font-normal max-md:block max-md:p-0 max-md:pb-3">
                         <ToolName row={row} />
                         <span className="mt-2 block text-xs font-normal text-muted-foreground">
                           {t("compare.sourceLabel")}: {row.source}
                         </span>
                       </th>
-                      {row.cells.map((cell) => (
-                        <td key={cell} className="px-4 py-4 text-muted-foreground">
+                      {row.cells.map((cell, index) => (
+                        <td
+                          key={cell}
+                          data-label={columnNames[group.columns[index + 1]]}
+                          className="px-4 py-4 text-muted-foreground max-md:block max-md:p-0 max-md:pb-3 max-md:before:mb-0.5 max-md:before:block max-md:before:text-xs max-md:before:font-medium max-md:before:text-foreground max-md:before:content-[attr(data-label)]"
+                        >
                           {cell}
                         </td>
                       ))}

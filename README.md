@@ -162,6 +162,10 @@ promise rejections go to PostHog error tracking, cookieless like the page analyt
 To check a deploy, open any page with `?ph-test-error`: it throws one test error about 1.5 s after
 load, which should appear in PostHog → Error tracking with that page's URL.
 
+## Translations
+
+English lives in `src/locales/en/common.json`; Spanish, Dutch and Portuguese are served at `/es/`, `/nl/` and `/pt/`. Any change to English must update `es`, `nl` and `pt` and `src/locales/translation-lock.json` in the same PR: `pnpm build` fails otherwise. Run `pnpm i18n:todo`, translate, then `pnpm i18n:lock`. Register, rules and glossary: [src/locales/TRANSLATING.md](src/locales/TRANSLATING.md).
+
 ## Project Structure
 
 ```text

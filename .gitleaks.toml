@@ -23,7 +23,7 @@ entropy = 3
 keywords = ["q~"]
 
 # src/locales/translation-lock.json holds sha256 fingerprints (16 hex chars) of
-# each English UI string, used by scripts/translate-locales.mjs to tell which
+# each English UI string and its translation, used by scripts/translate-locales.mjs to tell which
 # translations are stale. They are hashes of public website copy, not secrets.
 # generic-api-key fires where the string key contains a word like "access".
 [allowlist]

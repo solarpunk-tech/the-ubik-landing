@@ -1,7 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { CheckCircleIcon, CheckIcon, EnvelopeSimpleIcon, FactoryIcon, FilesIcon, PackageIcon, WarningIcon } from "@phosphor-icons/react";
-import { LiveSquare, UbikWord } from "@/components/landing/SupplierExampleCard";
+import { BrandLogo } from "@/components/landing/BrandLogo";
+import { LiveSquare } from "@/components/landing/SupplierExampleCard";
 import { MatrixField } from "@/components/landing/MatrixField";
 import { PageShell } from "@/components/landing/PageShell";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -110,7 +111,7 @@ export default function Compare() {
           <MatrixField variant="hero" density="medium" seed="compare-page" />
           <div className="container-page section-y relative z-10 grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:gap-8">
             <h1 className="text-4xl font-semibold leading-[1.05] sm:text-5xl">{t("compare.title")}</h1>
-            <div className="max-w-2xl">
+            <div>
               <p className="text-base leading-7 text-foreground sm:text-lg sm:leading-8">{t("compare.answer")}</p>
               <p className="mt-4 text-sm text-muted-foreground">{t("compare.updated")}</p>
             </div>
@@ -141,7 +142,7 @@ export default function Compare() {
           return (
             <section key={group.id} id={group.id} className="container-page scroll-mt-20 border-t border-border py-10 sm:py-12">
               <h2 className="text-2xl font-semibold sm:text-3xl">{group.title}</h2>
-              <p className="mt-3 max-w-3xl text-base leading-7 text-muted-foreground">{group.intro}</p>
+              <p className="mt-3 text-base leading-7 text-muted-foreground">{group.intro}</p>
 
               {/* Wide screens: one table. */}
               <div className="mt-6 overflow-hidden rounded-xl border border-border max-md:hidden">
@@ -209,7 +210,7 @@ export default function Compare() {
                 })}
               </ul>
 
-              <div className="mt-6 max-w-3xl rounded-lg bg-card p-4">
+              <div className="mt-6 rounded-lg bg-card p-4">
                 <h3 className="text-sm font-medium">{group.betterTitle}</h3>
                 <p className="mt-1 text-base leading-7 text-muted-foreground">{group.better}</p>
               </div>
@@ -218,11 +219,11 @@ export default function Compare() {
         })}
 
         <section id={t("compare.fit.id")} className="container-page scroll-mt-20 border-t border-border py-10 sm:py-12">
-          <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+          <div className="grid gap-10 md:grid-cols-[1.05fr_0.95fr] md:items-start">
             <div>
               <h2 className="text-2xl font-semibold sm:text-3xl">{t("compare.fit.title")}</h2>
-              <p className="mt-3 max-w-xl text-base leading-7 text-muted-foreground">{t("compare.fit.intro")}</p>
-              <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+              <p className="mt-3 text-base leading-7 text-muted-foreground">{t("compare.fit.intro")}</p>
+              <ul className="mt-6 grid gap-3 sm:max-md:grid-cols-2 xl:grid-cols-2">
                 {fitItems.map((item) => {
                   const Icon = fitIcons[item.icon];
                   return (
@@ -243,7 +244,7 @@ export default function Compare() {
                 <CheckCircleIcon className="mt-1 size-5 shrink-0 text-primary-text" weight="fill" aria-hidden />
                 {t("compare.fit.approval")}
               </p>
-              <p className="mt-3 max-w-xl text-base leading-7">{t("compare.fit.priceLine")}</p>
+              <p className="mt-3 text-base leading-7">{t("compare.fit.priceLine")}</p>
               <div className="mt-4 grid gap-1 text-sm font-medium sm:flex sm:flex-wrap sm:gap-x-6">
                 <Link to="/workflows/" className="flex min-h-11 items-center text-primary-text hover:underline">{t("compare.fit.workflows")} →</Link>
                 <Link to="/pricing/" className="flex min-h-11 items-center text-primary-text hover:underline">{t("compare.fit.pricing")} →</Link>
@@ -255,7 +256,7 @@ export default function Compare() {
             <div className="overflow-hidden rounded-xl border border-border bg-card shadow-lg">
               <div className="flex items-center justify-between gap-3 border-b border-border bg-background/60 px-4 py-2.5">
                 <p className="flex min-w-0 items-center gap-1.5 truncate text-[12.5px] text-muted-foreground">
-                  <UbikWord className="text-foreground" />
+                  <BrandLogo className="[&_img]:w-16 [&_img]:sm:w-16" />
                   <span className="truncate font-medium text-foreground">{example.title}</span>
                 </p>
                 <span className="shrink-0 rounded-full border border-border px-2 py-0.5 text-[11px] text-muted-foreground">{example.label}</span>
@@ -331,7 +332,7 @@ export default function Compare() {
         </section>
 
         <section className="container-page border-t border-border py-8">
-          <p className="max-w-3xl text-xs leading-6 text-muted-foreground">{t("compare.trademark")}</p>
+          <p className="text-xs leading-6 text-muted-foreground">{t("compare.trademark")}</p>
         </section>
       </main>
     </PageShell>

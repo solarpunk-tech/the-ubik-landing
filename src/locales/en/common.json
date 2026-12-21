@@ -3553,7 +3553,7 @@
     "fit": {
       "id": "fit",
       "title": "Where ubik fits",
-      "intro": "ubik works on the buying and shipping side. It reads your email, WhatsApp and files, spots what has gone wrong with a supplier, shipment or document, and writes the next step for you to approve. You keep your ERP.",
+      "intro": "Built for the buying and shipping side. It reads your email, WhatsApp and files, spots what has gone wrong with a supplier, shipment or document, and writes the next step for you to approve. You keep your ERP.",
       "priceLine": "Priced per workflow. No limit on users or usage. Your first workflow is free for 30 days.",
       "ctaLead": "See how it works",
       "workflows": "See the workflows",

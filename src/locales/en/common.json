@@ -2657,10 +2657,6 @@
             "a": "A reminder goes out on the schedule you set, then two levels of escalation. Unclear answers on several POs can be asked about in one email, sent from your own mailbox."
           },
           {
-            "q": "Does ubik change my POs on its own?",
-            "a": "No. Changes reach your team as a report, and nothing is written back to your ERP without a named person approving it."
-          },
-          {
             "q": "Which systems does it work with?",
             "a": "Zoho, Gmail and Excel today, and Outlook, Google Sheets, NetSuite, Odoo, QuickBooks and WhatsApp through ubik's connectors."
           }

@@ -294,7 +294,7 @@ const statusLine: Record<RunScreen["kind"], [string, string]> = {
   list: ["Working through the list", "Up to date"],
   compare: ["Checking field by field", "Checked"],
   draft: ["Drafted for you to send", "Sent from your mailbox"],
-  approve: ["Waiting for a named approver", "Approved and logged"]
+  approve: ["Ready for sign-off", "Signed off and logged"]
 };
 
 /** The product window: app name, the record, its status, which step is showing and what ubik is doing. */
@@ -336,7 +336,6 @@ function Frame({ run, children, className, step, phase, kind }: { run: WorkflowR
             {done ? <CheckIcon aria-hidden weight="bold" className="text-ok-text" /> : <CircleNotchIcon aria-hidden weight="bold" className="animate-spin text-primary-text" />}
             {statusLine[kind][done ? 1 : 0]}
           </span>
-          <span className="hidden items-center gap-1.5 sm:inline-flex"><LockSimpleIcon aria-hidden /> Nothing goes out without approval</span>
         </div>
       ) : null}
     </div>

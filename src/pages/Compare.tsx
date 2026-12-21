@@ -5,17 +5,19 @@ import { PageShell } from "@/components/landing/PageShell";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Seo } from "@/components/seo/Seo";
 
-type Row = { key: string; name: string; cells: string[]; source: string };
+type Row = { key: string; name: string; cells: string[] };
 type Group = {
   id: string;
   title: string;
   intro: string;
   columns: string[];
+  mobileFacts: string[];
   rows: Row[];
   betterTitle: string;
   better: string;
 };
 type Faq = { q: string; a: string[] };
+type PickItem = { label: string; to: string; anchor: string };
 
 /**
  * Self-hosted marks, each taken from the brand's own site and shown unchanged.
@@ -63,6 +65,7 @@ export default function Compare() {
   const groups = list<Group[]>("compare.groups");
   const faqs = list<Faq[]>("compare.faq.items");
   const fitPoints = list<string[]>("compare.fit.points");
+  const pick = list<PickItem[]>("compare.pick.items");
   const columnNames = list<Record<string, string>>("compare.columns");
 
   return (
@@ -87,85 +90,136 @@ export default function Compare() {
       <main className="relative overflow-hidden">
         <section className="branded-page-hero relative border-b">
           <MatrixField variant="hero" density="medium" seed="compare-page" />
-          <div className="container-page section-y relative z-10 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+          <div className="container-page section-y relative z-10 grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:gap-8">
             <h1 className="text-4xl font-semibold leading-[1.05] sm:text-5xl">{t("compare.title")}</h1>
             <div className="max-w-2xl">
-              <p className="text-lg leading-8 text-foreground">{t("compare.answer")}</p>
+              <p className="text-base leading-7 text-foreground sm:text-lg sm:leading-8">{t("compare.answer")}</p>
               <p className="mt-4 text-sm text-muted-foreground">{t("compare.updated")}</p>
             </div>
           </div>
         </section>
 
-        <section className="container-page py-10">
-          <p className="max-w-3xl text-sm leading-7 text-muted-foreground">{t("compare.howToRead")}</p>
-        </section>
+        <nav aria-label={t("compare.pick.title")} className="container-page py-8">
+          <h2 className="text-base font-medium">{t("compare.pick.title")}</h2>
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+            {pick.map((item) => (
+              <li key={item.anchor}>
+                <a
+                  href={`#${item.anchor}`}
+                  className="flex h-full flex-col justify-between gap-2 rounded-lg border border-border p-4 text-sm leading-6 hover:border-primary"
+                >
+                  <span>{item.label}</span>
+                  <span className="font-medium text-primary-text">{item.to} →</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-        {groups.map((group) => (
-          <section key={group.id} id={group.id} className="container-page border-t border-border py-12">
-            <h2 className="text-3xl font-semibold">{group.title}</h2>
-            <p className="mt-3 max-w-3xl text-muted-foreground">{group.intro}</p>
-            <div className="mt-6 rounded-xl border border-border md:overflow-hidden">
-              <table className="w-full border-collapse text-left text-sm leading-6 max-md:block">
-                <thead className="border-b border-border bg-card text-xs text-muted-foreground max-md:sr-only">
-                  <tr>
-                    {group.columns.map((col) => (
-                      <th key={col} scope="col" className="px-4 py-3 font-medium">
-                        {columnNames[col]}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody className="max-md:block">
-                  {group.rows.map((row) => (
-                    <tr key={row.name} className="border-b border-border align-top last:border-b-0 max-md:block max-md:px-4 max-md:py-5">
-                      <th scope="row" className="px-4 py-4 text-left font-normal max-md:block max-md:p-0 max-md:pb-3">
-                        <ToolName row={row} />
-                        <span className="mt-2 block text-xs font-normal text-muted-foreground">
-                          {t("compare.sourceLabel")}: {row.source}
-                        </span>
-                      </th>
-                      {row.cells.map((cell, index) => (
-                        <td
-                          key={cell}
-                          data-label={columnNames[group.columns[index + 1]]}
-                          className="px-4 py-4 text-muted-foreground max-md:block max-md:p-0 max-md:pb-3 max-md:before:mb-0.5 max-md:before:block max-md:before:text-xs max-md:before:font-medium max-md:before:text-foreground max-md:before:content-[attr(data-label)]"
-                        >
-                          {cell}
-                        </td>
+        {groups.map((group) => {
+          const first = group.columns[1];
+          const factCols = group.mobileFacts;
+          const detailCols = group.columns.slice(2).filter((col) => !factCols.includes(col));
+          return (
+            <section key={group.id} id={group.id} className="container-page scroll-mt-20 border-t border-border py-10 sm:py-12">
+              <h2 className="text-2xl font-semibold sm:text-3xl">{group.title}</h2>
+              <p className="mt-3 max-w-3xl text-base leading-7 text-muted-foreground">{group.intro}</p>
+
+              {/* Wide screens: one table. */}
+              <div className="mt-6 overflow-hidden rounded-xl border border-border max-md:hidden">
+                <table className="w-full border-collapse text-left text-sm leading-6">
+                  <thead className="border-b border-border bg-card text-xs text-muted-foreground">
+                    <tr>
+                      {group.columns.map((col) => (
+                        <th key={col} scope="col" className="px-4 py-3 font-medium">
+                          {columnNames[col]}
+                        </th>
                       ))}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <div className="mt-6 max-w-3xl border-l border-border pl-4">
-              <h3 className="font-medium">{group.betterTitle}</h3>
-              <p className="mt-2 text-sm leading-7 text-muted-foreground">{group.better}</p>
-            </div>
-          </section>
-        ))}
+                  </thead>
+                  <tbody>
+                    {group.rows.map((row) => (
+                      <tr key={row.name} className="border-b border-border align-top last:border-b-0">
+                        <th scope="row" className="px-4 py-4 text-left font-normal">
+                          <ToolName row={row} />
+                        </th>
+                        {row.cells.map((cell) => (
+                          <td key={cell} className="px-4 py-4 text-muted-foreground">
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
 
-        <section id={t("compare.fit.id")} className="container-page border-t border-border py-12">
-          <h2 className="text-3xl font-semibold">{t("compare.fit.title")}</h2>
-          <p className="mt-3 max-w-3xl text-muted-foreground">{t("compare.fit.intro")}</p>
-          <ul className="mt-6 grid max-w-3xl gap-3 text-sm leading-7">
+              {/* Phones: one short card per tool, the rest behind Details. */}
+              <ul className="mt-6 grid gap-3 md:hidden">
+                {group.rows.map((row) => {
+                  const cellFor = (col: string) => row.cells[group.columns.indexOf(col) - 1];
+                  return (
+                    <li key={row.name} className="rounded-xl border border-border p-4">
+                      <ToolName row={row} />
+                      <p className="mt-2 text-base leading-6">{cellFor(first)}</p>
+                      <dl className="mt-3 grid gap-3">
+                        {factCols.map((col) => (
+                          <div key={col}>
+                            <dt className="text-xs font-medium text-muted-foreground">{columnNames[col]}</dt>
+                            <dd className="mt-0.5 text-base leading-6">{cellFor(col)}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                      {detailCols.length ? (
+                        <details className="group mt-3 border-t border-border pt-3">
+                          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-sm font-medium text-primary-text marker:hidden">
+                            {t("compare.details")}
+                            <span aria-hidden className="transition-transform group-open:rotate-45">+</span>
+                          </summary>
+                          <dl className="grid gap-3 pb-1">
+                            {detailCols.map((col) => (
+                              <div key={col}>
+                                <dt className="text-xs font-medium text-muted-foreground">{columnNames[col]}</dt>
+                                <dd className="mt-0.5 text-base leading-6">{cellFor(col)}</dd>
+                              </div>
+                            ))}
+                          </dl>
+                        </details>
+                      ) : null}
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <div className="mt-6 max-w-3xl rounded-lg bg-card p-4">
+                <h3 className="text-sm font-medium">{group.betterTitle}</h3>
+                <p className="mt-1 text-base leading-7 text-muted-foreground">{group.better}</p>
+              </div>
+            </section>
+          );
+        })}
+
+        <section id={t("compare.fit.id")} className="container-page scroll-mt-20 border-t border-border py-10 sm:py-12">
+          <h2 className="text-2xl font-semibold sm:text-3xl">{t("compare.fit.title")}</h2>
+          <p className="mt-3 max-w-3xl text-base leading-7 text-muted-foreground">{t("compare.fit.intro")}</p>
+          <ul className="mt-6 grid max-w-3xl gap-3 text-base leading-7">
             {fitPoints.map((point) => (
               <li key={point} className="border-l border-primary pl-4">
                 {point}
               </li>
             ))}
           </ul>
-          <p className="mt-6 max-w-3xl text-sm leading-7">{t("compare.fit.priceLine")}</p>
-          <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
-            <Link to="/platform/" className="text-primary-text hover:underline">{t("compare.fit.ctaLead")} →</Link>
-            <Link to="/workflows/" className="text-primary-text hover:underline">{t("compare.fit.workflows")} →</Link>
-            <Link to="/pricing/" className="text-primary-text hover:underline">{t("compare.fit.pricing")} →</Link>
-          </p>
+          <p className="mt-6 max-w-3xl text-base leading-7">{t("compare.fit.priceLine")}</p>
+          <div className="mt-6 grid gap-1 text-sm font-medium sm:flex sm:flex-wrap sm:gap-x-6">
+            <Link to="/workflows/" className="flex min-h-11 items-center text-primary-text hover:underline">{t("compare.fit.workflows")} →</Link>
+            <Link to="/pricing/" className="flex min-h-11 items-center text-primary-text hover:underline">{t("compare.fit.pricing")} →</Link>
+            <Link to="/platform/" className="flex min-h-11 items-center text-primary-text hover:underline">{t("compare.fit.ctaLead")} →</Link>
+          </div>
         </section>
 
-        <section className="container-page border-t border-border py-12">
+        <section className="container-page border-t border-border py-10 sm:py-12">
           <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
-            <h2 className="text-3xl font-semibold">{t("compare.faq.title")}</h2>
+            <h2 className="text-2xl font-semibold sm:text-3xl">{t("compare.faq.title")}</h2>
             {/* Native <details>, as on the pricing page: closed answers stay in the DOM for crawlers. */}
             <div className="w-full border-t border-border">
               {faqs.map((faq) => (
@@ -176,7 +230,7 @@ export default function Compare() {
                       <span aria-hidden className="text-primary transition-transform group-open:rotate-45">+</span>
                     </span>
                   </summary>
-                  <div className="mt-3 grid gap-4 border-l border-border pl-4 text-sm leading-7 text-muted-foreground">
+                  <div className="mt-3 grid gap-4 border-l border-border pl-4 text-base leading-7 text-muted-foreground">
                     {faq.a.map((paragraph) => (
                       <p key={paragraph}>{paragraph}</p>
                     ))}

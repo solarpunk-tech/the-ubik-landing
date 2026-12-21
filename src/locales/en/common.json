@@ -3323,221 +3323,245 @@
   },
   "compare": {
     "seo": {
-      "title": "How ubik compares with other food trade software | ubik",
-      "description": "See how ordering apps, seafood and food ERPs and AI agents work, and what ubik does on top of your ERP."
+      "title": "Food trade software, side by side | ubik",
+      "description": "Ordering apps, food ERPs and AI agents compared in plain words: what each does, how it connects to your ERP and how long set-up takes."
     },
-    "title": "How ubik compares with other food trade software",
-    "updated": "Product details checked 21 Dec 2026",
-    "answer": "Ordering apps take orders from your customers. Your ERP keeps your books and tracks stock. AI agents read messages and draft what to do next. ubik is a self-improving operating system for food trade. It works on top of your ERP. It follows up with suppliers, tracks shipments and checks documents. Your team approves the next step. Most teams keep their ordering app and ERP and add the other tools. We’ve grouped the tools by what they do. We haven’t ranked them.",
-    "howToRead": "We took the details for each product from the company’s own public website. Under each row you’ll see the source and when we checked it. If the company doesn’t publish prices, we say so. We don’t guess or link to other companies’ sites.",
+    "title": "Food trade software, side by side",
+    "answer": "Ordering apps take orders. ERPs keep your stock and invoices. AI agents read messages and enter orders. ubik is a self-improving operating system for food trade. It chases suppliers, tracks shipments and checks documents. We didn't rank anything.",
+    "updated": "Details come from each company's own website, checked 21 Dec 2026.",
+    "pick": {
+      "title": "Which job do you need done?",
+      "items": [
+        {
+          "label": "Customers place orders with you",
+          "to": "Ordering apps",
+          "anchor": "ordering"
+        },
+        {
+          "label": "Keep stock and invoices in one place",
+          "to": "An ERP",
+          "anchor": "erp"
+        },
+        {
+          "label": "Read messages and type orders in",
+          "to": "AI agents",
+          "anchor": "agents"
+        },
+        {
+          "label": "Chase suppliers and check shipping documents",
+          "to": "ubik",
+          "anchor": "fit"
+        }
+      ]
+    },
     "columns": {
       "tool": "Tool",
-      "what": "What it is",
-      "channels": "How orders come in",
-      "erps": "ERPs it names",
-      "covers": "What it covers",
-      "pricing": "Pricing",
-      "reads": "What it reads",
-      "approval": "Human approval"
+      "what": "What it does",
+      "built": "Built for",
+      "catch": "Catch weight and lots",
+      "acts": "Without asking you",
+      "erp": "Connects to your ERP",
+      "setup": "Set-up time",
+      "price": "Price"
     },
-    "sourceLabel": "Source",
+    "details": "Details",
     "groups": [
       {
         "id": "ordering",
-        "title": "Ordering apps for distributors",
-        "intro": "Your customers place orders. These apps take the orders and organise them for you.",
+        "title": "Ordering apps",
+        "intro": "These help your customers order from you. Some give them a portal to log in to. Some read their messages and type the order for you.",
         "columns": [
           "tool",
           "what",
-          "channels",
-          "erps",
-          "pricing"
+          "erp",
+          "setup",
+          "price"
+        ],
+        "mobileFacts": [
+          "erp",
+          "price"
         ],
         "rows": [
           {
             "key": "choco",
             "name": "Choco",
             "cells": [
-              "Choco automates orders for food and beverage distributors. OrderAgent handles messages and VoiceAgent takes calls.",
-              "Voicemail, WhatsApp, email, text and photos",
-              "Top Shelf and Sage. Choco says it works with any ERP, including custom ones.",
-              "You pay monthly based on usage. Choco doesn’t list prices on its pricing page."
-            ],
-            "source": "choco.com/us/orderagent and choco.com/us/pricing, checked 21 Dec 2026"
+              "Reads orders from voicemail, email, text and photos and enters them for you.",
+              "Says it works with any ERP, custom ones too. Names Top Shelf and Sage.",
+              "As little as two weeks.",
+              "Not published."
+            ]
           },
           {
             "key": "fresho",
             "name": "Fresho",
             "cells": [
-              "Fresho’s OrderPilot uses AI to enter orders for fresh food wholesalers. Fresho has a page for seafood wholesalers.",
-              "Email, texts, WhatsApp, voicemail, PDFs and online orders",
-              "Xero, MYOB, QuickBooks, Sage, NetSuite, Microsoft Dynamics 365, ProducePro and others",
-              "Fresho lists prices by plan. OrderPilot charges by monthly order volume, plus setup and support fees."
-            ],
-            "source": "fresho.com, fresho.com/orderpilot, fresho.com/integrations and fresho.com/pricing, checked 21 Dec 2026"
+              "Order, delivery and invoice software for fresh food wholesalers. OrderPilot enters orders using AI. Has a seafood page.",
+              "Xero, MYOB, QuickBooks, Sage, NetSuite, Dynamics 365 and more.",
+              "About 4 weeks.",
+              "Published on its site. Varies by region."
+            ]
           },
           {
             "key": "cut-and-dry",
             "name": "Cut+Dry",
             "cells": [
-              "Online orders and sales for foodservice distributors, manufacturers and restaurants.",
-              "Customers log in to a portal to order.",
-              "None named on the pages we checked.",
-              "Standard has a flat subscription fee and takes no percentage of each order. No prices published."
-            ],
-            "source": "cutanddry.com and cutanddry.com/distributors/pricing, checked 21 Dec 2026"
+              "A portal where your customers order online.",
+              "Says it connects to your ERP and writes back. Names none.",
+              "45 to 100 days.",
+              "Not published."
+            ]
           },
           {
             "key": "bluecart",
             "name": "BlueCart",
             "cells": [
-              "Food and beverage distributors get a storefront, buyer accounts, order handling and a marketplace. BlueCart’s seafood distributor page mentions catch-weight tools.",
-              "Buyer portal, buyer app, sales rep app, standing orders and reorders",
-              "None named on the pages we checked.",
-              "Monthly subscription. No prices published."
-            ],
-            "source": "bluecart.com and bluecart.com/wholesale-seafood-distributors, checked 21 Dec 2026"
+              "A storefront and app where your customers order, plus a marketplace. Its seafood page lists catch weight tools.",
+              "Syncs orders and invoices with QuickBooks, Xero and NetSuite.",
+              "Within days, it says.",
+              "Not published."
+            ]
           }
         ],
         "betterTitle": "When another tool is the better pick",
-        "better": "Pick an ordering app if you want restaurants and retailers to place their own orders in an app or portal. The same goes if you need a storefront and marketplace for your catalogue. Check how your customers like to order, which ERPs you use and whether the company lists prices. ubik doesn’t replace an ordering app. Many teams use both."
+        "better": "Pick an ordering app if you want restaurants and shops to order from you in a portal or by message."
       },
       {
         "id": "erp",
-        "title": "Seafood and food ERPs",
-        "intro": "Your ERP keeps your books and tracks stock, lots and costs. You keep it when you use ubik.",
+        "title": "ERPs",
+        "intro": "Your ERP is where your stock, costs and invoices live. You keep it when you use ubik.",
         "columns": [
           "tool",
-          "what",
-          "covers",
-          "pricing"
+          "built",
+          "catch",
+          "price"
+        ],
+        "mobileFacts": [
+          "catch",
+          "price"
         ],
         "rows": [
           {
             "key": "maritech",
             "name": "Maritech",
             "cells": [
-              "CAI’s cloud ERP for seafood processors and distributors.",
-              "Purchases and sales, processing and yield, packing and labeling, fishing trip management and claims. Integrates with QuickBooks and Business Central.",
-              "No prices published. Demo only."
-            ],
-            "source": "caisoft.com/product/maritech-seafood-erp, checked 21 Dec 2026"
+              "Seafood processors and distributors. Covers buying, selling, processing and yield, packing and fishing trips.",
+              "Not stated on its site.",
+              "Not published."
+            ]
           },
           {
             "key": "visco",
             "name": "VISCO",
             "cells": [
-              "An ERP for importers and distributors. VISCO lists seafood among the industries it serves.",
-              "Tracks landed cost, shipments, stock and individual lots. Creates documents.",
-              "No prices published. Demo or consultation."
-            ],
-            "source": "viscosoftware.com, checked 21 Dec 2026"
+              "Importers and distributors. Seafood is one of many industries it lists.",
+              "Lot tracking. Catch weight not stated.",
+              "Not published."
+            ]
           },
           {
             "key": "inecta",
             "name": "inecta",
             "cells": [
-              "A cloud food ERP built on Microsoft Dynamics 365 Business Central. inecta has a page for seafood traders.",
-              "Catch weight, yield, lot traceability and recalls, cold chain and EDI Connect",
-              "No prices published. You start with a discovery call."
-            ],
-            "source": "inecta.com and inecta.com/seafood-erp-software, checked 21 Dec 2026"
+              "Food companies, with a page for seafood traders. Built on Microsoft Business Central.",
+              "Both.",
+              "Not published."
+            ]
           },
           {
             "key": "netyield",
             "name": "NetYield",
             "cells": [
-              "Cloud accounting and stock software for seafood companies.",
-              "Accounting, stock and lot traceability for importers, processors and distributors",
-              "No prices published. Contact NetYield by phone."
-            ],
-            "source": "netyield.com, checked 21 Dec 2026"
+              "Seafood companies: accounting and stock.",
+              "Lot tracing. Catch weight not stated.",
+              "Not published."
+            ]
           },
           {
             "key": "dynamics-365",
-            "name": "Microsoft Dynamics 365 Business Central",
+            "name": "Microsoft Business Central",
             "cells": [
-              "A cloud ERP for small and midsize businesses across industries. It isn’t specific to food.",
-              "Finance, sales, purchasing and inventory",
-              "Microsoft lists the monthly price per user for each plan."
-            ],
-            "source": "microsoft.com/en-us/dynamics-365/products/business-central, checked 21 Dec 2026"
+              "Small and midsize businesses in any industry. Not built for food.",
+              "Not stated on its page.",
+              "Per user per month, paid yearly."
+            ]
           },
           {
             "key": "aptean",
             "name": "Aptean Food & Beverage ERP",
             "cells": [
-              "A cloud ERP for food and beverage companies, built on Microsoft Dynamics 365 Business Central.",
-              "Lot traceability, catch weight, quality and first-expired-first-out stock rotation",
-              "No prices published. Ask for pricing."
-            ],
-            "source": "aptean.com/en-US/solutions/erp/food-erp, checked 21 Dec 2026"
+              "Food and beverage companies. Built on Microsoft Business Central.",
+              "Both.",
+              "Not published."
+            ]
           }
         ],
         "betterTitle": "When another tool is the better pick",
-        "better": "Pick an ERP if you need one place to keep your books and track stock, lots and costs. You’ll also want one if you’re replacing spreadsheets and old accounting software. Check what it’s built on and how you’ll pay. Whether you need a seafood ERP or one that works across industries depends on features like catch weight and lot traceability. ubik works on top of the ERP you choose."
+        "better": "Pick an ERP if you need one place for stock, lots and invoices. If you sell by catch weight or must trace lots, check it does that out of the box. inecta says set-up takes 3 to 6 months. Aptean says 4 to 6."
       },
       {
         "id": "agents",
         "title": "AI agents",
-        "intro": "These agents read messages and documents and act on them for distributors.",
+        "intro": "These read customer messages and do back office work for distributors. The question to ask each one is what it does without asking you first. None of the three publish prices.",
         "columns": [
           "tool",
           "what",
-          "reads",
-          "approval",
-          "pricing"
+          "acts",
+          "erp",
+          "setup"
+        ],
+        "mobileFacts": [
+          "acts",
+          "erp"
         ],
         "rows": [
           {
             "key": "choco",
             "name": "Choco OrderAgent",
             "cells": [
-              "Takes food and beverage orders for wholesalers and foodservice distributors and sends them to your ERP.",
-              "Voicemail, WhatsApp, email, text and photos",
-              "You choose when Autopilot can send orders it’s verified straight to your ERP. Your team reviews the rest.",
-              "You pay monthly based on usage. Choco doesn’t list prices on its pricing page."
-            ],
-            "source": "choco.com/uk/orderagent and choco.com/us/pricing, checked 21 Dec 2026"
+              "Enters orders from voicemail, email, text and photos into your ERP.",
+              "Only orders it has checked, and only if you turn Autopilot on. Your team reviews the rest.",
+              "Says it works with any ERP, custom ones too. Names Top Shelf and Sage.",
+              "As little as two weeks."
+            ]
           },
           {
             "key": "burnt",
             "name": "Burnt",
             "cells": [
-              "Handles customer service, purchasing, purchase orders and credit control for foodservice distributors.",
-              "Email, phone, texts, vendor portals, voicemail and invoices",
-              "Burnt says nothing goes out without your team’s approval.",
-              "No prices published. Demo only."
-            ],
-            "source": "getburnt.ai, checked 21 Dec 2026"
+              "Back office for foodservice distributors: customer service, buying and chasing invoices.",
+              "Says no reply or purchase order goes out without your team's approval. Orders go straight into your ERP.",
+              "Connects directly if your ERP has an API, builds a custom link if not. Names none.",
+              "4 to 6 weeks."
+            ]
           },
           {
             "key": "stockline",
             "name": "Stockline",
             "cells": [
-              "Uses AI to enter orders in your ERP, forecast demand and manage promotions for food distribution.",
-              "WhatsApp, email, texts, voicemail, calls and photos of handwritten lists",
-              "Order lines go to your ERP. Your team approves follow-ups, pricing, purchasing and promotions.",
-              "No prices published. Demo only."
-            ],
-            "source": "stockline.ai, checked 21 Dec 2026"
+              "Enters orders into your ERP, forecasts demand and runs promotions for food distributors.",
+              "Enters orders straight into your ERP. Everything else waits for your approval.",
+              "Names none.",
+              "Not stated."
+            ]
           }
         ],
         "betterTitle": "When another tool is the better pick",
-        "better": "If you want orders from voicemail, texts and email in your ERP quickly, pick an agent that enters orders. If you run the back office for a US or UK foodservice distributor, ask which agents handle purchase orders and credit control. Check which channels each one reads, whether you approve changes before it writes them and what it costs. ubik follows up with suppliers, tracks shipments and checks documents. Customer order entry is a different job."
+        "better": "Pick an agent if you want orders from voicemail, text and email entered in your ERP fast. Ask whether it enters them without your approval."
       }
     ],
     "fit": {
       "id": "fit",
       "title": "Where ubik fits",
-      "intro": "ubik is a self-improving operating system for food trade. You keep your ERP. ubik works on top of it.",
+      "intro": "ubik works on the buying and shipping side. It reads your email, WhatsApp and files, spots what has gone wrong with a supplier, shipment or document, and writes the next step for you to approve. You keep your ERP.",
       "points": [
-        "ubik reads your email, WhatsApp, documents and ERP. It spots issues with suppliers, shipments, documents and orders. It drafts the next step for your team to approve.",
-        "ubik only writes back to your systems once your team approves.",
-        "It's built for importers, exporters, processors and distributors. It starts with suppliers and shipments: supplier updates, document checks, production plans and packaging.",
-        "It learns from every decision your team approves. The next draft needs less editing."
+        "Supplier updates: sends each supplier their open POs every week and reads the replies back as date, container and B/L changes.",
+        "Document checks: matches supplier documents against each other and the order, and drafts the email that fixes what doesn't match.",
+        "Production plans: tracks each load against daily production and flags the ones at risk.",
+        "Packaging tracker: turns artwork and label emails into tasks with an owner and a deadline.",
+        "Nothing is written to your systems until your team approves."
       ],
-      "priceLine": "You pay per workflow. We don’t charge per person or limit users or tokens. Your first workflow is free for 30 days.",
+      "priceLine": "Priced per workflow. No limit on users or usage. Your first workflow is free for 30 days.",
       "ctaLead": "See how it works",
       "workflows": "See the workflows",
       "pricing": "How pricing works"
@@ -3547,43 +3571,37 @@
       "title": "Common questions",
       "items": [
         {
-          "q": "How is ubik different from an ordering app like Choco, Fresho or BlueCart?",
+          "q": "How is ubik different from an ordering app?",
           "a": [
-            "Ordering apps take orders from your customers. ubik works on top of your ERP. It follows up with suppliers, tracks shipments and checks documents. It drafts the next step for your team to approve. Many teams use both."
+            "Ordering apps help your customers order from you. ubik helps with your suppliers and shipments. Many teams use both."
           ]
         },
         {
           "q": "Does ubik replace my ERP?",
           "a": [
-            "No. Your ERP stays your system of record. ubik reads it alongside your inbox. It only writes back once your team approves."
+            "No. Your ERP stays where your stock and invoices live. ubik reads it and your inbox. It only writes back after your team approves."
           ]
         },
         {
-          "q": "Is ubik an AI agent like Burnt, Stockline or Choco OrderAgent?",
+          "q": "Is ubik an AI agent like Burnt, Stockline or Choco?",
           "a": [
-            "ubik is a self-improving operating system for food trade. Its specialist workflows share one memory. It learns from every decision your team approves. These agents mainly handle customer orders and back office work for distributors. ubik follows up with suppliers, tracks shipments and checks documents."
+            "Those three mostly work on the selling side: orders in, back office out. ubik works on supplier updates, shipping documents and production plans. Nothing goes to your systems until your team approves."
           ]
         },
         {
           "q": "Who is ubik for?",
           "a": [
-            "Food importers, exporters, processors and distributors whose working context lives in email and WhatsApp threads, not in the ERP."
+            "Food importers, exporters, processors and distributors who run the day out of email and WhatsApp, not the ERP."
           ]
         },
         {
           "q": "How is ubik priced?",
           "a": [
-            "You pay per workflow. We don’t charge per person or limit users or tokens. Your first workflow is free for 30 days."
-          ]
-        },
-        {
-          "q": "Where does the information about other tools come from?",
-          "a": [
-            "Each company’s own public website. We last checked them on 21 Dec 2026. You’ll find the source under each row. If a price or detail is missing, we say so. We don’t guess. Products change, so check the company’s site before you decide."
+            "Per workflow. No limit on users or usage. The first workflow is free for 30 days."
           ]
         }
       ]
     },
-    "trademark": "Product names and logos are trademarks of their owners. We use them only to identify the products. Details checked 21 Dec 2026. ubik is not affiliated with, endorsed by or partnered with any company named here."
+    "trademark": "Product names and logos are trademarks of their owners. We use them only to identify the products. ubik is not affiliated with, endorsed by or partnered with any company named here."
   }
 }

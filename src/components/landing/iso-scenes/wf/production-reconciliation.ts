@@ -28,8 +28,8 @@ const P = fitProjection(
     [52, -38, 0],
     [-52, 30, 0],
     [52, 30, 0],
-    [34, PLANT_Y, 50],
-    [-34, PLANT_Y, 36]
+    [34, PLANT_Y, 40],
+    [-34, PLANT_Y, 30]
   ],
   WIDTH,
   HEIGHT,

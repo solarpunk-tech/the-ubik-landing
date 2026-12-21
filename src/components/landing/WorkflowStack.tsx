@@ -123,6 +123,8 @@ export function WorkflowStack({
   const count = items.length;
   const pointer = useRef<{ x: number; y: number; id: number } | null>(null);
   const play = useStep(items[active]?.key ?? "");
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   const go = (next: number, dir: 1 | -1) => {
     setDirection(dir);
@@ -220,6 +222,17 @@ export function WorkflowStack({
               </article>
             );
           })}
+          {/* Unseen copies of every card at its tallest step set the deck's height, so the front card
+              keeps one size as you move through the workflows (wide screens only). */}
+          {mounted && (
+            <div className="wf-card-sizers" aria-hidden ref={(el) => { if (el) el.setAttribute("inert", ""); }}>
+              {items.map((item) => (
+                <div key={item.key} className="wf-card wf-card-sizer">
+                  <CardBody item={item} labels={labels} play={sizerPlay} />
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="container-page wf-stack-foot">
@@ -235,6 +248,8 @@ export function WorkflowStack({
 }
 
 type Play = ReturnType<typeof useStep>;
+const noop = () => {};
+const sizerPlay: Play = { ref: { current: null }, step: STEPS - 1, choose: noop, replay: noop };
 
 function CardBody({ item, labels, play }: { item: WorkflowStackItem; labels: WorkflowStackLabels; play: Play }) {
   const { step, choose, replay: replayPlay } = play;

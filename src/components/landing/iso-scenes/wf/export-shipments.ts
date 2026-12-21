@@ -35,7 +35,7 @@ const P = fitProjection(
   ],
   WIDTH,
   HEIGHT,
-  { pad: 8, azimuth: 34, elevation: 32 }
+  { pad: 8, azimuth: 48, elevation: 32 }
 );
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));

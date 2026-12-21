@@ -56,7 +56,7 @@ export default function WorkflowPage() {
             <p className="mt-6 text-lg leading-8 text-muted-foreground">{item.lede}</p>
             <DiscussButton location={`workflow_${slug}_hero`} label={item.cta} className="mt-8" />
           </div>
-          <div className="home-stage relative">
+          <div className="relative">
             <WorkflowScene slug={slug} className="w-full" />
           </div>
         </section>
@@ -87,7 +87,7 @@ export default function WorkflowPage() {
             <ul className="mt-6 grid gap-3">
               {item.outputs.map((output) => (
                 <li key={output} className="flex items-start gap-3 text-base">
-                  <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-md bg-accent text-primary-text">
+                  <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center text-primary-text">
                     <CheckIcon weight="bold" className="size-3" />
                   </span>
                   {output}

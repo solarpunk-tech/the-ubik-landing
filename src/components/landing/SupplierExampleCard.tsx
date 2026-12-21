@@ -68,7 +68,7 @@ export function SupplierExampleCard() {
         <div className="p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="rounded-full border border-border px-2.5 py-0.5 text-[12.5px] font-medium tabular-nums">{card.entity}</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-support/20 px-2.5 py-0.5 text-[12px] font-medium text-support-text">
+            <span className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-support-text">
               <span aria-hidden className="size-1.5 rounded-full bg-current" />
               {card.status}
             </span>
@@ -86,7 +86,7 @@ export function SupplierExampleCard() {
             </thead>
             <tbody className="tabular-nums">
               {card.rows.map((row) => (
-                <tr key={row.field} className={row.match ? undefined : "bg-destructive/5"}>
+                <tr key={row.field}>
                   <th scope="row" className="border-t border-border px-3 py-2 text-left font-medium">{row.field}</th>
                   <td className="border-t border-border px-3 py-2">{row.po}</td>
                   <td className={cn("border-t border-border px-3 py-2", !row.match && "font-semibold text-destructive")}>

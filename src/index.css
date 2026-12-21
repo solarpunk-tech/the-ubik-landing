@@ -5195,6 +5195,7 @@
 .run-progress { animation: run-progress linear forwards; transform: scaleX(0); }
 @keyframes run-progress { to { transform: scaleX(1); } }
 .run-screen { animation: run-screen-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.run-screen, .run-screen > *, .run-screen .grid > * { min-width: 0; }
 @keyframes run-screen-in { from { opacity: 0; transform: translateY(8px) scale(0.99); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
 .run-pop { animation: run-pop 320ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
 @keyframes run-pop { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: none; } }
@@ -5499,6 +5500,9 @@
   transition: transform 560ms var(--ease-out), opacity 420ms var(--ease-out), box-shadow 280ms var(--ease-out);
 }
 .wf-card[data-depth="front"] { box-shadow: var(--shadow-lg); }
+.wf-card-sizers { grid-area: 1 / 1; display: grid; visibility: hidden; pointer-events: none; }
+.wf-card-sizer { grid-area: 1 / 1; transform: none; transition: none; box-shadow: none; z-index: auto; }
+@media (max-width: 900px) { .wf-card-sizers { display: none; } }
 .wf-card[data-depth="hidden"] { opacity: 0; pointer-events: none; }
 .wf-card[data-leaving="true"] { opacity: 0; transform: translateY(18%) scale(1.01); pointer-events: none; }
 

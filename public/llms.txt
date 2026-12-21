@@ -27,6 +27,10 @@ Each workflow has a trigger, the evidence behind it, a reviewed action and a rec
 
 Frozen food importers, exporters, processors and distributors whose working context lives in inboxes and WhatsApp threads rather than in the ERP. The people who feel this first are the ones retyping the same PO into three systems.
 
+## Compare
+
+- /compare/: how ubik compares with other food trade software, grouped by the job each tool does (ordering apps, seafood and food ERPs, AI agents) with a "when another tool is the better pick" note per group. Details about other products are taken from each company's own public site and dated.
+
 ## Products
 
 - Teammate (as of October 2026): $1,000 per month for one production workflow on the full Workspace (including the mobile app for the floor), connectors for ERP, CRM and 100+ more apps, no user or token limit. Priced per workflow, not per person.
@@ -46,6 +50,7 @@ ubik minimizes what reaches external models. Models plan, reason and draft actio
 - /demo
 - /platform
 - /pricing
+- /compare
 - /download
 - /security
 - /blog

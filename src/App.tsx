@@ -12,6 +12,7 @@ const Terms = lazy(() => import("@/pages/Terms"));
 const SecurityMemo = lazy(() => import("@/pages/SecurityMemo"));
 const HowItWorks = lazy(() => import("@/pages/HowItWorks"));
 const Blog = lazy(() => import("@/pages/Blog"));
+const Compare = lazy(() => import("@/pages/Compare"));
 const Pricing = lazy(() => import("@/pages/Pricing"));
 const Download = lazy(() => import("@/pages/Download"));
 const GoogleWorkspaceAdminGuide = lazy(() => import("@/pages/GoogleWorkspaceAdminGuide"));
@@ -78,6 +79,7 @@ export default function App() {
           <Route path="/security" element={<SecurityMemo />} />
           <Route path="/platform" element={<HowItWorks />} />
           <Route path="/pricing" element={<Pricing />} />
+          <Route path="/compare" element={<Compare />} />
           <Route path="/workflows" element={<Workflows />} />
           <Route path="/workflows/:slug" element={<WorkflowPage />} />
           <Route path="/demo" element={<Demo />} />

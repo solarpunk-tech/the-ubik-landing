@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import { DiscussButton } from "@/components/landing/DiscussButton";
 import { MatrixField } from "@/components/landing/MatrixField";
 import { PageShell } from "@/components/landing/PageShell";
@@ -37,6 +38,9 @@ export default function HowItWorks() {
 
         <section className="container-page section-y">
           <DiscussButton location="how_it_works_footer" label={t("learn.cta")} />
+          <p className="mt-6 text-sm">
+            <Link to="/compare/" className="font-medium text-primary-text hover:underline">{t("learn.compareLink")} →</Link>
+          </p>
         </section>
       </main>
     </PageShell>

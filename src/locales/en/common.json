@@ -27,7 +27,9 @@
     "socStatus": "Audit in progress, not yet certified",
     "socBadge": "In progress",
     "socLink": "Security and compliance",
-    "company": "Solarpunk Tech Inc., an applied AI lab"
+    "company": "Solarpunk Tech Inc., an applied AI lab",
+    "compare": "Compare",
+    "compareAlt": "Compare food trade software"
   },
   "cta": {
     "discuss": "Request demo",
@@ -2557,7 +2559,8 @@
         "label": "Every fix comes back",
         "copy": "Last time, your planner allowed Harbour Foods 2 days. This slip is 4, so ubik asks instead of sending."
       }
-    }
+    },
+    "compareLink": "How ubik compares with other food trade software"
   },
   "workflows": {
     "seo": {
@@ -3317,5 +3320,270 @@
       }
     ],
     "bookFallbackShort": "Open in a new tab"
+  },
+  "compare": {
+    "seo": {
+      "title": "How ubik compares with other food trade software | ubik",
+      "description": "A plain comparison of ordering apps, seafood and food ERPs, and AI agents for food trade, grouped by the job each does, and where ubik fits on top of them."
+    },
+    "title": "How ubik compares with other food trade software",
+    "updated": "Competitor details checked 21 Dec 2026",
+    "answer": "Food trade software does four different jobs: ordering apps take orders from customers, ERPs hold the books and stock, AI agents read messages and draft actions, and ubik, a self-improving operating system for food trade, sits on top of your ERP to run supplier, shipment and document follow-up for your team to approve. Most teams keep the first two and add the rest. The tools below are grouped by the job each does, not ranked.",
+    "howToRead": "Every detail about another product comes from that company's own public site, named under each row with the date we checked it. Where a company shows no price, we say so and do not guess one. We do not link to other companies.",
+    "columns": {
+      "tool": "Tool",
+      "what": "What it is",
+      "channels": "How orders come in",
+      "erps": "ERPs it names",
+      "covers": "What it covers",
+      "pricing": "Pricing",
+      "reads": "What it reads",
+      "approval": "Human approval"
+    },
+    "sourceLabel": "Source",
+    "groups": [
+      {
+        "id": "ordering",
+        "title": "Ordering apps for distributors",
+        "intro": "These tools sit between a distributor and its customers, taking and organising orders.",
+        "columns": [
+          "tool",
+          "what",
+          "channels",
+          "erps",
+          "pricing"
+        ],
+        "rows": [
+          {
+            "key": "choco",
+            "name": "Choco",
+            "cells": [
+              "Order automation for food and beverage distributors. OrderAgent handles messages and VoiceAgent handles phone calls.",
+              "Voicemail, WhatsApp, email, text and photos.",
+              "Names Top Shelf and Sage, and says it works with any ERP, including custom ones.",
+              "A monthly fee based on usage. Choco does not publish prices on its pricing page."
+            ],
+            "source": "choco.com/us/orderagent and choco.com/us/pricing, checked 21 Dec 2026"
+          },
+          {
+            "key": "fresho",
+            "name": "Fresho",
+            "cells": [
+              "Software for fresh food wholesalers, with OrderPilot for AI order entry. It has a dedicated page for seafood wholesalers.",
+              "Emails, texts, WhatsApp messages, voicemails, PDFs and online ordering.",
+              "Names Xero, MYOB, QuickBooks, Sage, NetSuite, Microsoft Dynamics 365, ProducePro and others.",
+              "Publishes prices by plan. OrderPilot is priced by monthly order volume, with support and setup fees on top."
+            ],
+            "source": "fresho.com, fresho.com/orderpilot, fresho.com/integrations and fresho.com/pricing, checked 21 Dec 2026"
+          },
+          {
+            "key": "cut-and-dry",
+            "name": "Cut+Dry",
+            "cells": [
+              "Online ordering and sales software for foodservice distributors, manufacturers and restaurants.",
+              "Online ordering through login portals.",
+              "Names none on the pages checked.",
+              "A flat software subscription with no percentage order fee on the Standard plan. Cut+Dry does not publish prices."
+            ],
+            "source": "cutanddry.com and cutanddry.com/distributors/pricing, checked 21 Dec 2026"
+          },
+          {
+            "key": "bluecart",
+            "name": "BlueCart",
+            "cells": [
+              "Wholesale software for food and beverage distributors: a storefront, buyer accounts and order handling, plus a marketplace. It has a page for seafood distributors that mentions catch-weight tools.",
+              "A buyer portal, a buyer app, a sales rep app, standing orders and reorders.",
+              "Names none on the pages checked.",
+              "A monthly subscription. BlueCart does not publish prices."
+            ],
+            "source": "bluecart.com and bluecart.com/wholesale-seafood-distributors, checked 21 Dec 2026"
+          }
+        ],
+        "betterTitle": "When another tool is the better pick",
+        "better": "If your main problem is giving restaurants and retailers an app or portal where they place orders themselves, or you want a storefront and marketplace for your catalogue, an ordering app is built for that and ubik is not. Choose by how your customers prefer to order, which ERPs you run, and whether the vendor shows prices. ubik does not replace an ordering app, and many teams run both."
+      },
+      {
+        "id": "erp",
+        "title": "Seafood and food ERPs",
+        "intro": "These systems hold the company's books, stock, lots and costs. ubik does not replace them.",
+        "columns": [
+          "tool",
+          "what",
+          "covers",
+          "pricing"
+        ],
+        "rows": [
+          {
+            "key": "maritech",
+            "name": "Maritech",
+            "cells": [
+              "A cloud ERP for seafood processors and distributors. It is a CAI product.",
+              "Purchase and sales, processing and yield, packing and labeling, fishing trip management and claims. Integrates with QuickBooks and Business Central.",
+              "No prices published. Demo only."
+            ],
+            "source": "caisoft.com/product/maritech-seafood-erp, checked 21 Dec 2026"
+          },
+          {
+            "key": "visco",
+            "name": "VISCO",
+            "cells": [
+              "An ERP for import and distribution businesses. It lists seafood among many industries.",
+              "Landed cost, shipment and inventory tracking, lot-level tracking and document generation.",
+              "No prices published. Demo or consultation."
+            ],
+            "source": "viscosoftware.com, checked 21 Dec 2026"
+          },
+          {
+            "key": "inecta",
+            "name": "inecta",
+            "cells": [
+              "A cloud food ERP built on Microsoft Dynamics 365 Business Central. It has a page for seafood traders.",
+              "Catch weight, yield, lot traceability and recall, cold chain, and EDI Connect.",
+              "No prices published. Starts with a discovery call."
+            ],
+            "source": "inecta.com and inecta.com/seafood-erp-software, checked 21 Dec 2026"
+          },
+          {
+            "key": "netyield",
+            "name": "NetYield",
+            "cells": [
+              "Cloud accounting and inventory software for seafood companies.",
+              "Accounting, inventory and lot traceability for importers, processors and distributors.",
+              "No prices published. Contact by phone."
+            ],
+            "source": "netyield.com, checked 21 Dec 2026"
+          },
+          {
+            "key": "dynamics-365",
+            "name": "Microsoft Dynamics 365 Business Central",
+            "cells": [
+              "A cloud ERP for small and midsize businesses. It is general-purpose, not built for food.",
+              "General ERP: finance, sales, purchasing and inventory.",
+              "Publishes a price per user per month, by plan."
+            ],
+            "source": "microsoft.com/en-us/dynamics-365/products/business-central, checked 21 Dec 2026"
+          },
+          {
+            "key": "aptean",
+            "name": "Aptean Food & Beverage ERP",
+            "cells": [
+              "A cloud food and beverage ERP built on Microsoft Dynamics 365 Business Central.",
+              "Lot traceability, catch weight, quality and first-expired-first-out stock handling.",
+              "No prices published. Request pricing."
+            ],
+            "source": "aptean.com/en-US/solutions/erp/food-erp, checked 21 Dec 2026"
+          }
+        ],
+        "betterTitle": "When another tool is the better pick",
+        "better": "If you need the system of record for finance, inventory, lots and costs, or you are replacing spreadsheets and an old accounting package, you need an ERP, and ubik is not one. Pick one by the product it is built on, the food-specific features you need, such as catch weight and lot traceability, and how it prices. A seafood-specific ERP and a general ERP suit different companies. ubik works on top of the ERP you choose."
+      },
+      {
+        "id": "agents",
+        "title": "AI agents",
+        "intro": "These agents read incoming messages and documents and act on them for distributors.",
+        "columns": [
+          "tool",
+          "what",
+          "reads",
+          "approval",
+          "pricing"
+        ],
+        "rows": [
+          {
+            "key": "choco",
+            "name": "Choco OrderAgent",
+            "cells": [
+              "Captures food and beverage orders and sends them to the ERP, for wholesalers and foodservice distributors.",
+              "Voicemail, WhatsApp, email, text and photos.",
+              "Orders it has verified can go straight to the ERP on Autopilot. The rest go to human review. The customer chooses what runs on Autopilot.",
+              "A monthly fee based on usage. Choco does not publish prices on its pricing page."
+            ],
+            "source": "choco.com/uk/orderagent and choco.com/us/pricing, checked 21 Dec 2026"
+          },
+          {
+            "key": "burnt",
+            "name": "Burnt",
+            "cells": [
+              "AI agents for the back office of foodservice distributors: customer service, procurement and purchase orders, and credit control.",
+              "Email, phone, texts, vendor portals, voicemail and invoices.",
+              "Says a person approves before anything goes out.",
+              "No prices published. Demo only."
+            ],
+            "source": "getburnt.ai, checked 21 Dec 2026"
+          },
+          {
+            "key": "stockline",
+            "name": "Stockline",
+            "cells": [
+              "An AI platform for food distribution: order intake into the ERP, demand forecasting and promotions.",
+              "WhatsApp, email, texts, voicemail, calls and photos of handwritten lists.",
+              "Order lines go to the ERP. Follow-ups, pricing, purchasing and promotions need team approval.",
+              "No prices published. Demo only."
+            ],
+            "source": "stockline.ai, checked 21 Dec 2026"
+          }
+        ],
+        "betterTitle": "When another tool is the better pick",
+        "better": "If your main pain is customers' orders arriving by voicemail, text and email and you want them entered in the ERP quickly, an order-intake agent is built for exactly that. If it is the back office of a US or UK foodservice distributor, such as purchase orders and credit control, ask which of these covers it. Compare the channels each reads, whether a person approves before it writes, and what it costs. ubik focuses on supplier, shipment and document follow-up rather than customer order entry."
+      }
+    ],
+    "fit": {
+      "id": "fit",
+      "title": "Where ubik fits",
+      "intro": "ubik is a self-improving operating system for food trade. It sits on top of the ERP you already run and does not replace it.",
+      "points": [
+        "It reads email, WhatsApp, documents and your ERP, finds the supplier, shipment, document and order exceptions, and drafts the next action for your team to approve.",
+        "Nothing is written back to your systems without a person's approval.",
+        "It is built for importers, exporters, processors and distributors, and starts from the supplier and shipment side: supplier updates, document checks, production plans and packaging.",
+        "It learns from every decision your team approves, so the next draft needs less editing."
+      ],
+      "priceLine": "ubik is priced per workflow, not per person, with no user or token limit. The first workflow is free for 30 days.",
+      "ctaLead": "See how it works",
+      "workflows": "Browse the workflows",
+      "pricing": "How pricing works"
+    },
+    "faq": {
+      "badge": "Questions",
+      "title": "Common questions",
+      "items": [
+        {
+          "q": "How is ubik different from an ordering app like Choco, Fresho or BlueCart?",
+          "a": [
+            "Ordering apps take orders from a distributor's customers. ubik sits on top of your ERP and follows up with suppliers, tracks shipments and checks documents, then drafts the next action for your team to approve. The two do different jobs, so many teams use both."
+          ]
+        },
+        {
+          "q": "Does ubik replace my ERP?",
+          "a": [
+            "No. ubik is not an ERP. It reads your ERP and your inbox together, and nothing is written back without a person's approval. You keep the ERP as your system of record."
+          ]
+        },
+        {
+          "q": "Is ubik an AI agent like Burnt, Stockline or Choco OrderAgent?",
+          "a": [
+            "It is an operating system for food trade that runs several specialist workflows with one shared memory that learns from every approved decision. The agents above focus mainly on customer orders and the distributor's back office. ubik focuses on supplier, shipment and document follow-up."
+          ]
+        },
+        {
+          "q": "Who is ubik for?",
+          "a": [
+            "Importers, exporters, processors and distributors in food trade, whose working context lives in inboxes and WhatsApp threads rather than in the ERP."
+          ]
+        },
+        {
+          "q": "How is ubik priced?",
+          "a": [
+            "Per workflow, not per person, with no user or token limit. The first workflow is free for 30 days."
+          ]
+        },
+        {
+          "q": "Where does the information about other tools come from?",
+          "a": [
+            "Only from each company's own public site, checked on 21 Dec 2026 and named under each row. If a company does not show a price or a detail, we say so and do not guess. Products change, so check the vendor's site before you decide."
+          ]
+        }
+      ]
+    },
+    "trademark": "All product names and logos are trademarks of their owners, used only to identify them. Details checked 21 Dec 2026. ubik is not affiliated with, endorsed by or partnered with any company named on this page."
   }
 }

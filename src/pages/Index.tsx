@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/locale-link";
 import { useTranslation } from "react-i18next";
 import { ArrowRightIcon, CheckIcon } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";

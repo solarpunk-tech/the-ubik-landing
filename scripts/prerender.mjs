@@ -50,6 +50,14 @@ function applyHead(template, head) {
     html = setMeta(html, tag("property", "og:image:alt"), head.imageAlt);
     html = setMeta(html, tag("name", "twitter:image:alt"), head.imageAlt);
   }
+  html = html.replace(/<html lang="[^"]*"/, `<html lang="${escapeAttr(head.lang)}"`);
+  html = setMeta(html, tag("property", "og:locale"), head.ogLocale);
+  if (head.alternates?.length) {
+    const links = head.alternates
+      .map((alt) => `  <link rel="alternate" hreflang="${escapeAttr(alt.hreflang)}" href="${escapeAttr(alt.href)}" />`)
+      .join("\n");
+    html = html.replace("</head>", `${links}\n  </head>`);
+  }
   if (head.noindex) html = html.replace("</head>", '  <meta name="robots" content="noindex" />\n  </head>');
   if (!head.canonical) return html.replace(/\s*<link\s+rel="canonical"[^>]*>/, "");
   return setMeta(html, /(<link\s+rel="canonical"\s+href=")([^"]*)(")/, head.canonical);

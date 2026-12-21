@@ -21,3 +21,11 @@ regex = '''(?:^|[\\'"\x60\s>=:(,)])([a-zA-Z0-9_~.-]{3}\dQ~[a-zA-Z0-9_~.-]{31,34}
 secretGroup = 1
 entropy = 3
 keywords = ["q~"]
+
+# src/locales/translation-lock.json holds sha256 fingerprints (16 hex chars) of
+# each English UI string and its translation, used by scripts/translate-locales.mjs to tell which
+# translations are stale. They are hashes of public website copy, not secrets.
+# generic-api-key fires where the string key contains a word like "access".
+[allowlist]
+description = "Translation lock fingerprints are hashes of public copy"
+paths = ['''^src/locales/translation-lock\.json$''']

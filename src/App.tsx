@@ -1,6 +1,9 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { DotLoader } from "@/components/landing/DotLoader";
+import { useTranslation } from "react-i18next";
+import { activateLanguage } from "@/lib/i18n";
+import { PREFIXED_LANGUAGES, splitLocale } from "@/lib/locale-routing";
 import { trackEvent } from "@/lib/posthog";
 
 const Index = lazy(() => import("@/pages/Index"));
@@ -20,6 +23,26 @@ const Workflows = lazy(() => import("@/pages/Workflows"));
 const WorkflowPage = lazy(() => import("@/pages/WorkflowPage"));
 const Demo = lazy(() => import("@/pages/Demo"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
+
+const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+/**
+ * The URL decides the language. The first render is already in the right one
+ * (main.tsx and the prerender load it first); this follows later navigation,
+ * such as the back button between /es/ and the English root.
+ */
+function LocaleSync() {
+  const { pathname } = useLocation();
+  const { lang } = splitLocale(pathname);
+  const { i18n } = useTranslation();
+
+  useIsomorphicLayoutEffect(() => {
+    document.documentElement.lang = lang;
+    if (i18n.language.split("-")[0] !== lang) void activateLanguage(lang);
+  }, [lang, i18n]);
+
+  return null;
+}
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -60,6 +83,7 @@ function RouteChangeTracker() {
 export default function App() {
   return (
     <>
+      <LocaleSync />
       <ScrollToTop />
       <RouteChangeTracker />
       <Suspense
@@ -70,20 +94,24 @@ export default function App() {
         }
       >
         <Routes>
-          <Route path="/" element={<Index />} />
+          {/* Translated pages: the root is English, /es/, /nl/ and /pt/ serve the same paths. */}
+          {["", ...PREFIXED_LANGUAGES.map((lang) => `/${lang}`)].flatMap((prefix) => [
+            <Route key={`${prefix}/`} path={prefix || "/"} element={<Index />} />,
+            <Route key={`${prefix}/platform`} path={`${prefix}/platform`} element={<HowItWorks />} />,
+            <Route key={`${prefix}/pricing`} path={`${prefix}/pricing`} element={<Pricing />} />,
+            <Route key={`${prefix}/compare`} path={`${prefix}/compare`} element={<Compare />} />,
+            <Route key={`${prefix}/workflows`} path={`${prefix}/workflows`} element={<Workflows />} />,
+            <Route key={`${prefix}/workflows/:slug`} path={`${prefix}/workflows/:slug`} element={<WorkflowPage />} />,
+            <Route key={`${prefix}/demo`} path={`${prefix}/demo`} element={<Demo />} />,
+            <Route key={`${prefix}/download`} path={`${prefix}/download`} element={<Download />} />
+          ])}
+          {/* English-only pages: root URLs, no /xx/ variants. */}
           <Route path="/try" element={<Try />} />
           <Route path="/legal/privacy" element={<Privacy />} />
           <Route path="/legal/subprocessors" element={<Subprocessors />} />
           <Route path="/legal/cookies" element={<Cookies />} />
           <Route path="/terms-of-service" element={<Terms />} />
           <Route path="/security" element={<SecurityMemo />} />
-          <Route path="/platform" element={<HowItWorks />} />
-          <Route path="/pricing" element={<Pricing />} />
-          <Route path="/compare" element={<Compare />} />
-          <Route path="/workflows" element={<Workflows />} />
-          <Route path="/workflows/:slug" element={<WorkflowPage />} />
-          <Route path="/demo" element={<Demo />} />
-          <Route path="/download" element={<Download />} />
           <Route path="/google-workspace-admin-guide" element={<GoogleWorkspaceAdminGuide />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<Blog />} />

@@ -6,7 +6,7 @@ import {
   LockKeyIcon,
   ShieldCheckIcon
 } from "@phosphor-icons/react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/locale-link";
 import { toast } from "sonner";
 import { Google } from "@/components/ui/svgs/google";
 import { Microsoft } from "@/components/ui/svgs/microsoft";

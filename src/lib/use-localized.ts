@@ -54,7 +54,24 @@ function useDict(loaders: DictLoaders): Dict | null {
     };
   }, [loader]);
 
-  return loader ? dict : null;
+  // Read the cache first so a language switch never renders one frame with the previous language's dictionary.
+  return loader ? (loaded.get(loader) ?? dict) : null;
+}
+
+/** Fetches every dictionary for a language ahead of render, so the first paint (and the prerender) is already translated. */
+export async function preloadDicts(language: string, sets: DictLoaders[]) {
+  const lang = currentLang(language);
+  await Promise.all(
+    sets.map(async (set) => {
+      const loader = set[lang];
+      if (!loader || loaded.has(loader)) return;
+      try {
+        loaded.set(loader, (await loader()).default);
+      } catch {
+        // Network hiccup on a chunk: that block stays English.
+      }
+    })
+  );
 }
 
 function interpolate(text: string, vars?: Record<string, string>) {

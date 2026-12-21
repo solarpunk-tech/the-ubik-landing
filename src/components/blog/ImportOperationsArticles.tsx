@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/locale-link";
 import { motion, useReducedMotion } from "motion/react";
 import { AppMark } from "@/components/landing/AppMark";
 import { DiscussButton } from "@/components/landing/DiscussButton";

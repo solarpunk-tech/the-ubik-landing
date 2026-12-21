@@ -1,8 +1,9 @@
 import i18n from "i18next";
-import LanguageDetector from "i18next-browser-languagedetector";
 import { initReactI18next } from "react-i18next";
 
 import en from "../locales/en/common.json";
+import { pageLoaders, workflowRunLoaders } from "./i18n-data";
+import { preloadDicts } from "./use-localized";
 
 /**
  * Locales are loaded on demand.
@@ -27,12 +28,14 @@ const localeByLang = Object.entries(localeLoaders).reduce<
 }, {});
 
 /**
- * Off until the translated pages ship with their own URLs. While it is off the
- * site renders English for everyone: the switcher is hidden and the browser
- * language is not consulted, so a Spanish or Dutch browser cannot land on a
- * half-translated page. The translation job keeps es/pt/nl current either way.
+ * On: the translated pages have their own URLs (/es/, /nl/, /pt/; English stays
+ * at the root), so the header shows the language switcher. The URL alone picks
+ * the language. The browser language is never consulted and nothing redirects,
+ * so crawlers and visitors at the root always get English. The switcher moves
+ * between equivalent URLs and remembers the choice (see locale-routing.ts).
+ * The translation job keeps es/pt/nl current.
  */
-export const LANGUAGE_SWITCHER_ENABLED = false;
+export const LANGUAGE_SWITCHER_ENABLED = true;
 
 export const LANGUAGE_STORAGE_KEY = "ubik-lang";
 export const LANGUAGE_EXPLICIT_STORAGE_KEY = "ubik-lang-explicit";
@@ -63,17 +66,6 @@ function clearStoredLanguage() {
   document.cookie = `${LANGUAGE_STORAGE_KEY}=; Max-Age=0; path=/; SameSite=Lax`;
 }
 
-function migrateStoredLanguage() {
-  if (typeof window === "undefined" || !LANGUAGE_SWITCHER_ENABLED) return;
-
-  const explicitLanguage = localStorage.getItem(LANGUAGE_EXPLICIT_STORAGE_KEY);
-  const storedLanguage = localStorage.getItem(LANGUAGE_STORAGE_KEY)?.split("-")[0];
-
-  if (!explicitLanguage || !storedLanguage || !supportedLanguages.includes(storedLanguage)) {
-    clearStoredLanguage();
-  }
-}
-
 export function persistExplicitLanguage(language: string) {
   if (typeof window === "undefined") return;
 
@@ -88,14 +80,11 @@ export function persistExplicitLanguage(language: string) {
   document.cookie = `${LANGUAGE_STORAGE_KEY}=${encodeURIComponent(normalizedLanguage)}; Max-Age=31536000; path=/; SameSite=Lax`;
 }
 
-migrateStoredLanguage();
-
-if (LANGUAGE_SWITCHER_ENABLED) i18n.use(LanguageDetector);
-
 i18n
   .use(initReactI18next)
   .init({
-    ...(LANGUAGE_SWITCHER_ENABLED ? {} : { lng: "en" }),
+    // The URL decides the language (see activateLanguage); everything starts as English.
+    lng: "en",
     resources: { en: { common: en } },
     partialBundledLanguages: true,
     supportedLngs: supportedLanguages,
@@ -104,19 +93,24 @@ i18n
     fallbackLng: "en",
     defaultNS: "common",
     interpolation: { escapeValue: false },
-    showSupportNotice: false,
-    detection: {
-      order: ["localStorage", "cookie", "navigator"],
-      caches: [],
-      lookupCookie: "ubik-lang",
-      lookupLocalStorage: "ubik-lang"
-    }
+    showSupportNotice: false
   });
 
-// The detector may land on a non-English locale on first paint; fetch its
-// bundle straight away so the page doesn't sit in English fallback.
-// Use the detected language, not the resolved one: until its bundle loads,
-// resolvedLanguage falls back to "en" and the bundle would never be fetched.
-void ensureLanguage(i18n.language ?? "en");
+/** Loads everything a language needs (UI strings plus the in-code dictionaries) without switching to it. */
+export async function loadLanguage(language: string) {
+  const lang = language.split("-")[0];
+  await Promise.all([ensureLanguage(lang), preloadDicts(lang, [workflowRunLoaders, pageLoaders])]);
+}
+
+/**
+ * Makes `language` the active one, loading its bundles first. Awaited before the
+ * first client render and before every prerendered page, so there is no English
+ * flash and the static HTML is already in the right language.
+ */
+export async function activateLanguage(language: string) {
+  const lang = language.split("-")[0];
+  await loadLanguage(lang);
+  if (i18n.language !== lang) await i18n.changeLanguage(lang);
+}
 
 export default i18n;

@@ -5,10 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "pnpm lint:design && tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs && node scripts/seo-check.mjs",
+    "build": "pnpm i18n:check && pnpm lint:design && tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs && node scripts/seo-check.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "lint": "eslint .",
-    "lint:design": "node scripts/design-lint.mjs src"
+    "lint:design": "node scripts/design-lint.mjs src",
+    "i18n:check": "node scripts/translate-locales.mjs --check",
+    "i18n:todo": "node scripts/translate-locales.mjs --todo",
+    "i18n:lock": "node scripts/translate-locales.mjs --lock"
   },
   "dependencies": {
     "@fontsource-variable/montserrat": "^5.2.8",
@@ -52,7 +55,6 @@
     "zod": "^3.25.76"
   },
   "devDependencies": {
-    "@anthropic-ai/sdk": "^1.3.0",
     "@eslint/js": "^9.39.2",
     "@playwright/test": "^1.57.0",
     "@tailwindcss/vite": "^4.2.2",

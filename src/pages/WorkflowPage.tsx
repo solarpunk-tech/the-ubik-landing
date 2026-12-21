@@ -1,4 +1,5 @@
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
+import { Link } from "@/lib/locale-link";
 import { useTranslation } from "react-i18next";
 import { ArrowRightIcon, CheckIcon } from "@phosphor-icons/react";
 import { DiscussButton } from "@/components/landing/DiscussButton";

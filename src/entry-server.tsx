@@ -4,7 +4,8 @@ import { StaticRouter } from "react-router-dom/server";
 import { I18nextProvider } from "react-i18next";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import App from "./App";
-import i18n from "./lib/i18n";
+import i18n, { activateLanguage } from "./lib/i18n";
+import { splitLocale } from "./lib/locale-routing";
 import { takeSsrHead, type SsrHead } from "./components/seo/Seo";
 
 /**
@@ -13,7 +14,10 @@ import { takeSsrHead, type SsrHead } from "./components/seo/Seo";
  * the Suspense loader. Effects never run here, so anything browser-only must
  * stay inside useEffect.
  */
-export function render(url: string): Promise<{ html: string; head: SsrHead | null }> {
+export async function render(url: string): Promise<{ html: string; head: SsrHead | null }> {
+  // One shared i18n instance, and prerender.mjs renders routes one after another:
+  // switch it to this URL's language (loading its bundles) before rendering.
+  await activateLanguage(splitLocale(url.split(/[?#]/)[0]).lang);
   return new Promise((resolve, reject) => {
     let html = "";
     const sink = new Writable({

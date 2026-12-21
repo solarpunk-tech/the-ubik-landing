@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/locale-link";
 import { CheckCircleIcon, CheckIcon, EnvelopeSimpleIcon, FactoryIcon, FilesIcon, PackageIcon, WarningIcon } from "@phosphor-icons/react";
 import { BrandLogo } from "@/components/landing/BrandLogo";
 import { LiveSquare } from "@/components/landing/SupplierExampleCard";

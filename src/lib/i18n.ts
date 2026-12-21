@@ -115,6 +115,8 @@ i18n
 
 // The detector may land on a non-English locale on first paint; fetch its
 // bundle straight away so the page doesn't sit in English fallback.
-void ensureLanguage(i18n.resolvedLanguage ?? i18n.language ?? "en");
+// Use the detected language, not the resolved one: until its bundle loads,
+// resolvedLanguage falls back to "en" and the bundle would never be fetched.
+void ensureLanguage(i18n.language ?? "en");
 
 export default i18n;

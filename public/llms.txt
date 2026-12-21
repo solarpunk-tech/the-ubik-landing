@@ -1,6 +1,6 @@
 # ubik
 
-> ubik is a self-improving operating system for food trade. It reads your email, WhatsApp, ERP and documents, works order changes and supplier, shipment and document exceptions through under your rules, drafts the next action for your team to approve, and learns from every decision. Nothing is sent or written back without a named person approving it.
+> ubik is a self-improving operating system for food trade. It reads your email, WhatsApp, ERP and documents, works order changes and supplier, shipment and document exceptions under your rules, and takes the next action itself within limits your team sets. ubik shows your team the decisions that need a person, proposes improvements to the loop, and logs every action. People stay on the loop: they set outcomes, goals and limits, and improve the loop.
 
 Last updated: December 2026.
 
@@ -16,15 +16,15 @@ Trade context arrives as email, WhatsApp threads, spreadsheets, PDFs, meetings a
 
 ## Workflows
 
-Each workflow has a trigger, the evidence behind it, a reviewed action and a recorded outcome. Coverage for a customer's systems is confirmed during scoping.
+Each workflow has a trigger, the evidence behind it, an action within the team's limits and a recorded outcome. Coverage for a customer's systems is confirmed during scoping.
 
 - Supplier updates (/workflows/supplier-followups/): sends each supplier their open POs as a weekly sheet, chases the reply, and reads it back as ETD, ETA, container and B/L changes.
 - Document verification (/workflows/shipment-documents/): files each supplier document to its PO, checks invoice, packing list, bill of lading and certificates against each other and the order, and drafts the email that fixes what disagrees.
-- Export shipments (/workflows/export-shipments/): reads booking, SI, VGM and draft B/L mail, moves each export shipment through 15 stages on evidence alone, and drafts the next email for approval.
-- Replenishment (/workflows/replenishment/): reads ERP stock, open POs, the forecast and supplier ETAs, and queues one reorder call per item for a person to approve.
+- Export shipments (/workflows/export-shipments/): reads booking, SI, VGM and draft B/L mail, moves each export shipment through 15 stages on evidence alone, and sends the next email within limits the team sets.
+- Replenishment (/workflows/replenishment/): reads ERP stock, open POs, the forecast and supplier ETAs, and makes one reorder call per item within limits the team sets.
 - Production planning (/workflows/production-planning/): tracks each load in the monthly plan against daily production, flags loads at risk and sends the plant report.
 - Production reconciliation (/workflows/production-reconciliation/): reads each plant's grading, value addition and soaking reports cell by cell, tests every yield against policy and drafts the question for each gap.
-- Production sheets (/workflows/production-sheets/): operators photograph handwritten floor sheets; two OCR engines read them, arithmetic checks them, a manager approves them, and the figures land in the data warehouse.
+- Production sheets (/workflows/production-sheets/): operators photograph handwritten floor sheets; two OCR engines read them, arithmetic checks them, doubtful cells go back to the operator, and the figures land in the data warehouse.
 - Customer planning (/workflows/customer-planning/): joins production status with open sales orders customer by customer, flags what is late and sends a weekly order-book brief.
 - Packaging tracker (/workflows/packaging-quality/): turns artwork, dieline, label and carton emails into tasks with an owner and a deadline, and follows them across customer, printer and vendor until closed on evidence.
 - Packaging specifications (/workflows/packaging-specs/): one register of packaging from country to supplier to SKU to each layer, with the photo that proves it and a check that names what is missing.

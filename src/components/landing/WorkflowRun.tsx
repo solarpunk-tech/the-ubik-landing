@@ -289,19 +289,10 @@ function Screen({ screen, phase, mail }: { screen: RunScreen; phase: number; mai
 /** The mail app this workflow reads and sends from, as its mark. */
 const mailFor = (slug: WorkflowSlug) => (workflowApps[slug].core.includes("Gmail") ? appIcons.Gmail : appIcons.Outlook);
 
-/** What ubik is doing on each kind of screen, then what it finished. */
-const statusLine: Record<RunScreen["kind"], [string, string]> = {
-  list: ["Working through the list", "Up to date"],
-  compare: ["Checking field by field", "Checked"],
-  draft: ["Drafted for you to send", "Sent from your mailbox"],
-  approve: ["Ready for sign-off", "Signed off and logged"]
-};
-
-/** The product window: app name, the record, its status, which step is showing and what ubik is doing. */
-function Frame({ run, children, className, step, phase, kind }: { run: WorkflowRunData; children: React.ReactNode; className?: string; step?: number; phase?: number; kind?: RunScreen["kind"] }) {
-  const done = (phase ?? 0) >= 2;
+/** The product window: app name, the record, its status. Used for stills on cards. */
+function Frame({ run, children, className }: { run: WorkflowRunData; children: React.ReactNode; className?: string }) {
   return (
-    <div className={cn("overflow-hidden rounded-2xl border border-border bg-card text-foreground shadow-[0_1px_2px_hsl(var(--foreground)/0.04),0_12px_32px_-12px_hsl(var(--foreground)/0.12)]", className)}>
+    <div className={cn("overflow-hidden rounded-2xl border border-border bg-card text-foreground shadow-sm", className)}>
       <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-2.5">
         <p className="flex min-w-0 items-center gap-2 text-[12.5px] text-muted-foreground">
           <span aria-hidden className="size-2.5 shrink-0 bg-primary" />
@@ -310,34 +301,14 @@ function Frame({ run, children, className, step, phase, kind }: { run: WorkflowR
         </p>
         <span className="flex shrink-0 items-center gap-3 text-[12px] font-medium">
           {run.badges.map((badge, index) => (
-            <span key={badge} className={cn("inline-flex items-center gap-1.5", index > 0 && "hidden text-muted-foreground sm:inline-flex")}>
-              {index === 0 ? (
-                <span aria-hidden className="relative flex size-1.5">
-                  <span className="absolute inset-0 animate-ping rounded-full bg-support opacity-75 motion-reduce:hidden" />
-                  <span className="relative size-1.5 rounded-full bg-support" />
-                </span>
-              ) : null}
+            <span key={badge} className={cn("inline-flex items-center gap-1.5", index > 0 && "text-muted-foreground")}>
+              {index === 0 ? <span aria-hidden className="size-1.5 rounded-full bg-support" /> : null}
               {badge}
             </span>
           ))}
-          {step !== undefined ? (
-            <span aria-hidden className="flex items-center gap-1">
-              {run.screens.map((_, index) => (
-                <span key={index} className={cn("h-1 rounded-full transition-all duration-500", index === step ? "w-4 bg-primary" : index < step ? "w-1.5 bg-primary/50" : "w-1.5 bg-border")} />
-              ))}
-            </span>
-          ) : null}
         </span>
       </div>
       {children}
-      {kind ? (
-        <div className="flex items-center justify-between gap-3 border-t border-border px-4 py-2 text-[11.5px] text-muted-foreground">
-          <span key={`${kind}-${done}`} className="run-pop inline-flex items-center gap-1.5">
-            {done ? <CheckIcon aria-hidden weight="bold" className="text-ok-text" /> : <CircleNotchIcon aria-hidden weight="bold" className="animate-spin text-primary-text" />}
-            {statusLine[kind][done ? 1 : 0]}
-          </span>
-        </div>
-      ) : null}
     </div>
   );
 }
@@ -412,13 +383,12 @@ export function WorkflowRun({ slug, steps, title }: { slug: WorkflowSlug; steps:
         </ol>
       </div>
       <div className="min-w-0" role="tabpanel">
-        <Frame run={run} step={active} phase={shown} kind={run.screens[active].kind}>
-          <div className="min-h-[23rem] bg-muted/40 p-3 sm:p-4">
-            <div key={active} className="run-screen">
-              <Screen screen={run.screens[active]} phase={shown} mail={mailFor(slug)} />
-            </div>
+        {/* No window chrome: the screen itself is the picture. */}
+        <div className="min-h-[22rem] rounded-2xl border border-border bg-muted/40 p-3 shadow-sm sm:p-4">
+          <div key={active} className="run-screen">
+            <Screen screen={run.screens[active]} phase={shown} mail={mailFor(slug)} />
           </div>
-        </Frame>
+        </div>
       </div>
     </div>
   );

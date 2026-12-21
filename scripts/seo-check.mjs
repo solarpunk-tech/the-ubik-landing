@@ -38,11 +38,35 @@ function walk(dir) {
 
 // ---------------------------------------------------------------- inputs
 const sitemap = read(path.join(root, "public/sitemap.xml"));
+const sitemapAlternates = new Map();
 const entries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, body]) => ({
   loc: body.match(/<loc>([^<]+)<\/loc>/)?.[1],
   lastmod: body.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1]
 }));
+for (const [, body] of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+  const loc = body.match(/<loc>([^<]+)<\/loc>/)?.[1];
+  sitemapAlternates.set(
+    loc,
+    [...body.matchAll(/<xhtml:link\s+([^>]*)\/?>/g)].map(([, attrs]) => ({
+      hreflang: attrs.match(/hreflang="([^"]*)"/)?.[1],
+      href: attrs.match(/href="([^"]*)"/)?.[1]
+    }))
+  );
+}
 const sitemapPaths = new Set();
+
+// Per-language URLs: English at the root, /es/ /nl/ /pt/ with the same paths.
+// Keep in step with src/lib/locale-routing.ts.
+const LANGS = ["en", "es", "nl", "pt"];
+const OG_LOCALES = { en: "en_US", es: "es_ES", nl: "nl_NL", pt: "pt_PT" };
+const TRANSLATED_PATH = /^\/(?:(?:workflows(?:\/[^/]+)?|platform|pricing|demo|download)\/?)?$/;
+const splitLocale = (p) => {
+  const m = /^\/(es|nl|pt)(?=\/|$)/.exec(p);
+  return m ? { lang: m[1], path: p.slice(m[0].length) || "/" } : { lang: "en", path: p };
+};
+const urlFor = (englishPath, lang) => `${ORIGIN}${lang === "en" ? "" : `/${lang}`}${englishPath}`;
+/** Parsed head of every sitemap page, for the cross-page language checks. */
+const pages = new Map();
 
 const toml = read(path.join(root, "netlify.toml"));
 const redirects = [...toml.matchAll(/\[\[redirects\]\]([\s\S]*?)(?=\[\[|\[[a-z]|$)/g)].map(([, block]) => ({
@@ -100,6 +124,18 @@ for (const { loc, lastmod } of entries) {
   if (descriptions.length !== 1) fail("page", `${loc} has ${descriptions.length} meta descriptions (want 1)`);
   else if (!descriptions[0][1].trim()) fail("page", `${loc} has an empty meta description`);
 
+  // ---- language: <html lang>, og:locale, hreflang
+  const { lang, path: englishPath } = splitLocale(route);
+  const htmlLang = html.match(/<html[^>]*\slang="([^"]*)"/)?.[1];
+  if (htmlLang !== lang) fail("lang", `${loc} has <html lang="${htmlLang}"> (want ${lang})`);
+  const ogLocale = html.match(/<meta\s+property="og:locale"\s+content="([^"]*)"/)?.[1];
+  if (ogLocale !== OG_LOCALES[lang]) fail("lang", `${loc} has og:locale ${ogLocale} (want ${OG_LOCALES[lang]})`);
+  const alternates = [...html.matchAll(/<link\s+[^>]*rel="alternate"[^>]*hreflang="[^"]*"[^>]*>/g)].map(([tag]) => ({
+    hreflang: tag.match(/hreflang="([^"]*)"/)[1],
+    href: decode(tag.match(/href="([^"]*)"/)?.[1] ?? "")
+  }));
+  pages.set(route, { loc, lang, englishPath, alternates, title: html.match(/<title>([^<]*)<\/title>/)?.[1] });
+
   const h1s = countMatches(html, /<h1[\s>]/g);
   if (h1s !== 1) warn("page", `${loc} has ${h1s} <h1> elements (want 1)`);
 
@@ -109,6 +145,52 @@ for (const { loc, lastmod } of entries) {
     } catch (error) {
       fail("page", `${loc} has invalid JSON-LD: ${error.message}`);
     }
+  }
+}
+
+// ---------------------------------------------------------------- 1b. languages
+{
+  const translated = (p) => TRANSLATED_PATH.test(p);
+  for (const [route, page] of pages) {
+    const { loc, lang, englishPath, alternates } = page;
+    if (!translated(englishPath)) {
+      // English-only pages (legal, security, admin guide, blog): root URL only, no alternates.
+      if (lang !== "en") fail("lang", `${loc} is a ${lang} URL for a page that is English-only`);
+      if (alternates.length) fail("hreflang", `${loc} is English-only but declares hreflang alternates`);
+      continue;
+    }
+    const want = [...LANGS.map((l) => ({ hreflang: l, href: urlFor(englishPath, l) })), { hreflang: "x-default", href: urlFor(englishPath, "en") }];
+    if (alternates.length !== want.length) fail("hreflang", `${loc} has ${alternates.length} hreflang links (want ${want.length})`);
+    for (const { hreflang, href } of want) {
+      const found = alternates.filter((a) => a.hreflang === hreflang);
+      if (found.length !== 1) fail("hreflang", `${loc} has ${found.length} hreflang="${hreflang}" links (want 1)`);
+      else if (found[0].href !== href) fail("hreflang", `${loc} hreflang="${hreflang}" is ${found[0].href} (want ${href})`);
+      // Every alternate must be a real, indexable page that points back.
+      const target = pages.get(new URL(href).pathname);
+      if (!target) {
+        fail("hreflang", `${loc} points hreflang="${hreflang}" at ${href}, which is not a sitemap page`);
+        continue;
+      }
+      const back = target.alternates.find((a) => a.hreflang === page.lang);
+      if (!back || back.href !== loc) fail("hreflang", `${href} does not link back to ${loc} (hreflang="${page.lang}")`);
+    }
+    // Self-reference: the page's own language points at itself.
+    if (alternates.find((a) => a.hreflang === lang)?.href !== loc) fail("hreflang", `${loc} lacks a self-referencing hreflang="${lang}"`);
+    // A translated page must really be translated, not the English page under another URL.
+    if (lang !== "en") {
+      const en = pages.get(englishPath);
+      if (en && en.title === page.title) fail("lang", `${loc} has the same <title> as its English page (untranslated)`);
+    }
+    // The sitemap carries the same alternates.
+    const entry = sitemapAlternates.get(loc) ?? [];
+    for (const { hreflang, href } of want) {
+      if (!entry.some((a) => a.hreflang === hreflang && a.href === href)) fail("sitemap", `${loc} lacks xhtml:link hreflang="${hreflang}" -> ${href}`);
+    }
+  }
+  // Every translated English page needs all three variants in the sitemap.
+  for (const [route, page] of pages) {
+    if (page.lang !== "en" || !translated(page.englishPath)) continue;
+    for (const l of LANGS) if (!pages.has(new URL(urlFor(page.englishPath, l)).pathname)) fail("sitemap", `${urlFor(page.englishPath, l)} is missing from the sitemap`);
   }
 }
 
@@ -161,6 +243,10 @@ for (const file of htmlFiles) {
       problem = `${href} is not slash-terminated`;
     } else if (!sitemapPaths.has(p) && !distHas(p) && !fromKey.has(stripSlash(p))) {
       problem = `${href} is not a sitemap URL, a dist page or a redirect source`;
+    }
+    // On a /xx/ page, a link to a translated page must stay under /xx/.
+    if (!problem && /^\/(es|nl|pt)\//.test(page.replace(/index\.html$/, "")) && TRANSLATED_PATH.test(p) && !/^\/(es|nl|pt)(\/|$)/.test(p)) {
+      problem = `${href} leaves the language of the page it is on`;
     }
     if (problem) (bad.get(problem) ?? bad.set(problem, new Set()).get(problem)).add(page);
   }

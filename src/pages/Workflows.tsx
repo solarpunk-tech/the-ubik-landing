@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useLocalizedPath } from "@/lib/locale-link";
 import { useTranslation } from "react-i18next";
 import { ArrowRightIcon } from "@phosphor-icons/react";
 import { DiscussButton } from "@/components/landing/DiscussButton";
@@ -13,6 +13,7 @@ import { workflowPath, workflowSlugs, type WorkflowCopy } from "@/lib/workflows"
 
 export default function Workflows() {
   const { t } = useTranslation();
+  const localize = useLocalizedPath();
   const items = workflowSlugs.map((slug) => ({ slug, ...(t(`workflows.items.${slug}`, { returnObjects: true }) as WorkflowCopy) }));
 
   return (
@@ -27,7 +28,7 @@ export default function Workflows() {
             "@type": "ListItem",
             position: index + 1,
             name: item.name,
-            url: `https://theubik.com${workflowPath(item.slug)}`
+            url: `https://theubik.com${localize(workflowPath(item.slug))}`
           }))
         }}
       />

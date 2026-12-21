@@ -7,6 +7,9 @@
 //
 //   node scripts/translate-locales.mjs           translate what is stale
 //   node scripts/translate-locales.mjs --check   list stale strings, exit 1 if any
+//   node scripts/translate-locales.mjs --dry-run print the keys that would be sent, send nothing
+//   node scripts/translate-locales.mjs --seed    record the current translations as up to date
+//                                                (one-off, writes only the lock file)
 //
 // Without ANTHROPIC_API_KEY it reports what is stale and exits 0, so the job
 // skips cleanly on a fork or before the secret is set.
@@ -24,9 +27,17 @@ const MODEL = process.env.TRANSLATION_MODEL ?? "claude-opus-5-5";
 const BATCH_SIZE = 60;
 
 const LANGUAGES = {
-  es: "Latin American Spanish, as written for B2B buyers in Ecuador, Mexico and Spain. Address the reader as usted.",
-  pt: "Brazilian Portuguese. Address the reader as você.",
+  es: "Neutral international Spanish for food-trade B2B buyers in Latin America and Spain. Address the reader informally as tú (never usted, never vos).",
+  pt: "European Portuguese (pt-PT), not Brazilian: use \"equipa\", \"separador\", \"encomenda\", \"ecrã\", \"contentor\". Address the reader in the polite third person as the existing pt file does (\"a sua equipa\", \"pode\"), never with tu and never with você.",
   nl: "Dutch, in the plain, direct register Dutch B2B software uses. Address the reader as je."
+};
+
+// Leaves whose last non-numeric key segment is one of these hold code values
+// (routes, ids, icon names, CSS tones), never display text. Copied verbatim.
+const CODE_KEYS = new Set(["href", "slug", "icon", "kind", "tone", "state", "logo", "risk"]);
+const isCodeValue = (key, text) => {
+  const last = key.split(".").filter((part) => !/^\d+$/.test(part)).pop();
+  return CODE_KEYS.has(last) || text.startsWith("/") || text.startsWith("http");
 };
 
 const SYSTEM = `You translate the website of ubik, an AI-native platform for cross-border trade. Readers are operations, procurement and sales leaders at trading companies, so use the vocabulary their trade actually uses (lots, cartons, health certificates, landed cost, MOQ) rather than literal word-for-word renderings.
@@ -34,13 +45,20 @@ const SYSTEM = `You translate the website of ubik, an AI-native platform for cro
 Rules:
 - "ubik" is the brand. Keep it exactly as written, lowercase when the source is lowercase. Never translate or capitalise it.
 - Keep product and plan names in English: Teammate, Enterprise, Workspace, Trade Notes, ubik Meetings.
+- On keys ending in ".app" the string starts with a product name (for example "Gmail · transitario"): keep that leading product name exactly, translate only what follows it.
 - Keep company, product and system names unchanged: Gmail, Outlook, WhatsApp, Zoho, Dynamics 365, Business Central, SAP, Maersk, Hapag-Lloyd, LinkedIn and so on.
 - Keep identifiers, codes, units, numbers and currency exactly: SO-29481, LOT-87, Lot 87, 12.4 MT, $1,000, $25M+, 100+, 18.4%, +90 bps.
 - Keep standard trade abbreviations as abbreviations: ERP, CRM, ETA, MOQ, FX, BI, FDA, BAP, SOC 2, GDPR, DPDP, LLM, AI.
 - A source string in ALL CAPS stays in ALL CAPS. Keep symbols such as →, ·, /, + and curly quotes where they appear.
 - Keep any {{placeholder}} and any HTML tag exactly as written.
 - Match the length and tone of the source: short labels stay short, headlines stay punchy. Do not add or drop claims.
+- Voice: ubik is a human-on-the-loop system. It acts within limits the team sets and flags decisions for people. Write plain, short and without hype. No full stop at the end of headings or short labels.
 - People's names, job-history company names and quotes from named people: translate the quote, keep names unchanged.
+
+Glossary, so new strings match what is already on the site:
+- Spanish: workflow = flujo de trabajo; supplier = proveedor; PO = PO (orden de compra); shipment = embarque; container = contenedor; limits = límites; flagged = señalado; cycle = ciclo; agents = agentes.
+- European Portuguese: workflow = fluxo de trabalho; supplier = fornecedor; PO = PO (encomenda de compra); shipment = expedição; container = contentor; limits = limites; flagged = sinalizado; cycle = ciclo; agents = agentes; team = equipa.
+- Dutch: workflow = workflow; supplier = leverancier; PO = inkooporder (PO); shipment = zending; limits = grenzen; flagged = gemarkeerd; agent = agent.
 
 Each item has a key (for context only: it tells you where the string appears on the page) and the English text. Return a translation for every key you were given, and only those keys.`;
 
@@ -78,7 +96,7 @@ async function readJson(file, fallback) {
 /** { a: { b: ["x"] } } -> { "a.b.0": "x" } */
 function flatten(value, prefix = "", out = {}) {
   if (typeof value === "string") {
-    out[prefix] = value;
+    if (!isCodeValue(prefix, value)) out[prefix] = value;
   } else if (value && typeof value === "object") {
     for (const [key, child] of Object.entries(value)) flatten(child, prefix ? `${prefix}.${key}` : key, out);
   }
@@ -87,7 +105,9 @@ function flatten(value, prefix = "", out = {}) {
 
 /** Rebuilds the English shape, filling each leaf from `pick(path, englishText)`. */
 function rebuild(value, pick, prefix = "") {
-  if (typeof value === "string") return pick(prefix, value);
+  if (typeof value === "string") return isCodeValue(prefix, value) ? value : pick(prefix, value);
+  // Numbers, booleans and null are not translatable: keep them as they are.
+  if (value === null || typeof value !== "object") return value;
   if (Array.isArray(value)) return value.map((child, i) => rebuild(child, pick, prefix ? `${prefix}.${i}` : `${i}`));
   return Object.fromEntries(
     Object.entries(value).map(([key, child]) => [key, rebuild(child, pick, prefix ? `${prefix}.${key}` : key)])
@@ -140,9 +160,28 @@ async function translateBatch(client, language, items) {
 }
 
 const checkOnly = process.argv.includes("--check");
+const dryRun = process.argv.includes("--dry-run");
+const seed = process.argv.includes("--seed");
 const english = await readJson(path.join(localesDir, "en/common.json"));
 const englishFlat = flatten(english);
 const lock = await readJson(lockPath, {});
+
+if (seed) {
+  // Trust the translations already in the locale files: record the hash of the
+  // current English for every string that has one. Writes only the lock file.
+  for (const language of Object.keys(LANGUAGES)) {
+    const existing = flatten(await readJson(path.join(localesDir, language, "common.json"), {}));
+    lock[language] = Object.fromEntries(
+      Object.entries(englishFlat)
+        .filter(([key]) => existing[key] !== undefined)
+        .map(([key, text]) => [key, hash(text)])
+        .sort(([a], [b]) => (a < b ? -1 : 1))
+    );
+    console.log(`${language}: seeded ${Object.keys(lock[language]).length} strings`);
+  }
+  await writeFile(lockPath, `${JSON.stringify(lock, null, 2)}\n`);
+  process.exit(0);
+}
 
 const stale = {};
 for (const language of Object.keys(LANGUAGES)) {
@@ -155,6 +194,10 @@ for (const language of Object.keys(LANGUAGES)) {
 }
 
 const totalStale = Object.values(stale).reduce((sum, items) => sum + items.length, 0);
+if (dryRun) {
+  for (const [language, items] of Object.entries(stale)) for (const [key] of items) console.log(`  ${language}: would send ${key}`);
+  process.exit(0);
+}
 if (checkOnly) process.exit(totalStale ? 1 : 0);
 if (!totalStale) process.exit(0);
 if (!process.env.ANTHROPIC_API_KEY) {

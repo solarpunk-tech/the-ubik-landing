@@ -1,5 +1,6 @@
 import { DiscoverCta } from "@/components/landing/DiscussButton";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
+import { Link, NavLink } from "@/lib/locale-link";
 import { PlusIcon, XIcon } from "@phosphor-icons/react";
 import { useReducedMotion } from "motion/react";
 import { useDetectedOS } from "@/lib/use-detected-os";
@@ -15,7 +16,9 @@ import { SolarpunkCredit } from "./SolarpunkCredit";
 import { PortIsland } from "./PortIsland";
 import { DotWordmark } from "./DotWordmark";
 import { SocBadge } from "./SocBadge";
-import { ensureLanguage, LANGUAGE_SWITCHER_ENABLED, persistExplicitLanguage, supportedLanguages } from "@/lib/i18n";
+import { LANGUAGE_SWITCHER_ENABLED } from "@/lib/i18n";
+import { splitLocale } from "@/lib/locale-routing";
+import { LanguageList, LanguageSelect } from "./LanguageSwitcher";
 import { externalLinks } from "@/lib/links";
 import { trackEvent } from "@/lib/posthog";
 import { cn } from "@/lib/utils";
@@ -50,17 +53,13 @@ function PlatformMark() {
 }
 
 export function PageShell({ children }: { children: React.ReactNode }) {
-  const { i18n, t } = useTranslation();
+  const { t } = useTranslation();
   const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [hasScrolled, setHasScrolled] = useState(false);
   const detectedOS = useDetectedOS();
   const downloadHref = `/download/?os=${detectedOS}`;
   const downloadAriaLabel = "Download the ubik app for Mac, Windows, iPhone or Android";
-  const resolvedLanguage = (i18n.resolvedLanguage ?? i18n.language ?? "en").split("-")[0];
-  const selectedLanguage = supportedLanguages.includes(resolvedLanguage)
-    ? resolvedLanguage
-    : "en";
   const navItems = [
     { to: "/workflows/", label: t("nav.workflows") },
     { to: "/platform/", label: t("nav.platform") },
@@ -70,16 +69,6 @@ export function PageShell({ children }: { children: React.ReactNode }) {
     { to: downloadHref, label: "ubik app", download: true }
   ];
 
-  function handleLanguageChange(language: string) {
-    persistExplicitLanguage(language);
-    // Locale bundles are code-split, so fetch before switching.
-    void ensureLanguage(language).then(() => i18n.changeLanguage(language));
-  }
-
-  useEffect(() => {
-    document.documentElement.lang = selectedLanguage;
-  }, [selectedLanguage]);
-
   useEffect(() => {
     const onScroll = () => setHasScrolled(window.scrollY > 24);
     onScroll();
@@ -88,7 +77,7 @@ export function PageShell({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <div className={cn("site-shell min-h-dvh bg-background text-foreground", pathname === "/" ? "home-route" : "secondary-route")}>
+    <div className={cn("site-shell min-h-dvh bg-background text-foreground", splitLocale(pathname).path === "/" ? "home-route" : "secondary-route")}>
       <header className={cn("header-matrix site-header sticky top-0 z-40", hasScrolled && "is-scrolled")}>
         <div className="container-page flex h-16 items-center justify-between gap-4">
           <Link to="/" aria-label="ubik home" className="hidden min-[430px]:inline-flex">
@@ -115,20 +104,7 @@ export function PageShell({ children }: { children: React.ReactNode }) {
           </nav>
           <div className="flex items-center gap-2">
             <ThemeToggle />
-            {LANGUAGE_SWITCHER_ENABLED && (
-            <select
-              aria-label="Select language"
-              value={selectedLanguage}
-              onChange={(event) => handleLanguageChange(event.target.value)}
-              className="site-language hidden h-8 border px-2 text-xs sm:block"
-            >
-              {supportedLanguages.map((lang) => (
-                <option key={lang} value={lang}>
-                  {lang.toUpperCase()}
-                </option>
-              ))}
-            </select>
-            )}
+            {LANGUAGE_SWITCHER_ENABLED && <LanguageSelect className="hidden sm:block" />}
             <DiscoverCta
               size="sm"
               label={t("nav.cta")}
@@ -164,6 +140,7 @@ export function PageShell({ children }: { children: React.ReactNode }) {
                       {t("nav.cta")}
                     </Link>
                   </Button>
+                  {LANGUAGE_SWITCHER_ENABLED && <LanguageList onDone={() => setMenuOpen(false)} />}
                 </div>
               </SheetContent>
             </Sheet>

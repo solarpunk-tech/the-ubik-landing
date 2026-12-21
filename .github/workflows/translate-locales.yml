@@ -1,3 +1,7 @@
+# One-time setup: add the ANTHROPIC_API_KEY repository secret in GitHub:
+# repo -> Settings -> Secrets and variables -> Actions -> New repository secret
+# (Name: ANTHROPIC_API_KEY, Secret: the key). Until it exists the job runs,
+# reports what is stale and exits cleanly without translating or opening a PR.
 name: Translate locales
 
 # English copy lands on main -> es/pt/nl are refreshed and proposed as a PR.
@@ -54,7 +58,9 @@ jobs:
         with:
           branch: chore/translations
           delete-branch: true
-          add-paths: src/locales/**
+          add-paths: |
+            src/locales/**
+            src/locales/translation-lock.json
           commit-message: "chore(i18n): refresh es, pt and nl translations"
           title: "chore(i18n): refresh es, pt and nl translations"
           body: |

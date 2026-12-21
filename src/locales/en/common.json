@@ -2841,24 +2841,28 @@
             {
               "id": "Load 12",
               "progress": 100,
-              "risk": "Finished"
+              "risk": "Finished",
+              "riskLabel": "Finished"
             },
             {
               "id": "Load 13",
               "progress": 92,
               "risk": "Watch",
+              "riskLabel": "Watch",
               "note": "92% produced, no container for 5 days"
             },
             {
               "id": "Load 14",
               "progress": 48,
               "risk": "At risk",
+              "riskLabel": "At risk",
               "note": "Short 3.2 MT of raw material"
             },
             {
               "id": "Load 15",
               "progress": 20,
-              "risk": "Safe"
+              "risk": "Safe",
+              "riskLabel": "Safe"
             }
           ]
         }

@@ -1,6 +1,6 @@
 import { type ReactNode, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/locale-link";
 import {
   AppStoreLogoIcon,
   AppleLogoIcon,

@@ -92,5 +92,11 @@
   to = "/workflows/production-planning/"
   status = 301
 
+# Translated pages are prerendered static files: dist/es/<path>/index.html,
+# dist/nl/..., dist/pt/... (the same paths as English), so Netlify serves them
+# as they are. Legal, security and blog pages are English-only, so /es/legal/...
+# and any other unknown /xx/... path (including unsupported languages) finds no
+# file and falls through to the 404 below.
+#
 # Unknown paths fall through to dist/404.html, which Netlify serves with a 404
 # status. There is deliberately no /* fallback: every real route is prerendered.

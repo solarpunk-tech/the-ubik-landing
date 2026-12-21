@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/locale-link";
 import { ArrowLeftIcon, CheckCircleIcon } from "@phosphor-icons/react";
 import { toast } from "sonner";
 import { z } from "zod";

@@ -1,6 +1,15 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { useLocation } from "react-router-dom";
 import { JsonLd } from "./JsonLd";
+import {
+  hreflangAlternates,
+  isTranslatedPath,
+  localizePath,
+  OG_LOCALES,
+  splitLocale,
+  withTrailingSlash,
+  type SiteLanguage
+} from "@/lib/locale-routing";
 
 type SeoProps = {
   title: string;
@@ -55,7 +64,20 @@ const ORGANIZATION_JSON_LD = {
     "Ubik, the software product for importers and exporters in cross-border trade at theubik.com. Not the 1969 Philip K. Dick novel, and not any other unrelated product or company also named Ubik."
 };
 
-export type SsrHead = { title: string; description: string; canonical: string | null; type: string; noindex?: boolean; image?: string; imageAlt?: string };
+export type SsrHead = {
+  title: string;
+  description: string;
+  canonical: string | null;
+  type: string;
+  noindex?: boolean;
+  image?: string;
+  imageAlt?: string;
+  /** Page language, for <html lang>. */
+  lang: SiteLanguage;
+  ogLocale: string;
+  /** hreflang alternates (translated pages only; includes the page itself and x-default). */
+  alternates: { hreflang: string; href: string }[];
+};
 
 // Effects do not run during the build-time render, so the prerender reads the
 // page's head from here instead. Only ever written when there is no window.
@@ -73,13 +95,34 @@ export function Seo({ title, description, canonical: canonicalProp, image, image
   // (Learn, Download) declare itself a duplicate of "/".
   const { pathname } = useLocation();
   // Every URL is served with a trailing slash (Netlify 301s the slashless form).
-  const canonical = noindex ? null : (canonicalProp ?? `${SITE_ORIGIN}${pathname.endsWith("/") ? pathname : `${pathname}/`}`);
+  // On a /xx/ page the canonical is that page itself, in its own language, even
+  // when the page passes the English URL.
+  const { lang, path } = splitLocale(pathname);
+  const translated = isTranslatedPath(path);
+  const baseCanonical = canonicalProp ?? `${SITE_ORIGIN}${withTrailingSlash(pathname)}`;
+  const canonical = noindex
+    ? null
+    : translated && lang !== "en"
+      ? `${SITE_ORIGIN}${localizePath(splitLocale(new URL(baseCanonical).pathname).path, lang)}`
+      : baseCanonical;
+  const alternates = useMemo(() => (noindex || !translated ? [] : hreflangAlternates(path)), [noindex, translated, path]);
+  const ogLocale = OG_LOCALES[lang];
   if (typeof window === "undefined") {
-    ssrHeads.push({ title, description, canonical, type, noindex, image: image && absoluteUrl(image), imageAlt });
+    ssrHeads.push({ title, description, canonical, type, noindex, image: image && absoluteUrl(image), imageAlt, lang, ogLocale, alternates });
   }
 
   useEffect(() => {
     document.title = title;
+    document.documentElement.lang = lang;
+    setMeta('meta[property="og:locale"]', "content", ogLocale);
+    document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
+    for (const { hreflang, href } of alternates) {
+      const link = document.createElement("link");
+      link.setAttribute("rel", "alternate");
+      link.setAttribute("hreflang", hreflang);
+      link.setAttribute("href", href);
+      document.head.appendChild(link);
+    }
     setMeta('meta[name="description"]', "content", description);
     setMeta('meta[property="og:title"]', "content", title);
     setMeta('meta[property="og:description"]', "content", description);
@@ -112,7 +155,7 @@ export function Seo({ title, description, canonical: canonicalProp, image, image
     robots.content = "noindex";
     document.head.appendChild(robots);
     return () => robots.remove();
-  }, [canonical, description, image, imageAlt, noindex, title, type]);
+  }, [alternates, canonical, description, image, imageAlt, lang, noindex, ogLocale, title, type]);
 
   return <JsonLd data={ORGANIZATION_JSON_LD} />;
 }

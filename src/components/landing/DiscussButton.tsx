@@ -1,5 +1,5 @@
 import { useRef, useState, type MouseEvent } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocalizedNavigate } from "@/lib/locale-link";
 import { useTranslation } from "react-i18next";
 import { ArrowRightIcon } from "@phosphor-icons/react";
 import { trackEvent } from "@/lib/posthog";
@@ -25,7 +25,7 @@ export function DiscoverCta({
   className?: string;
   onNavigate?: () => void;
 }) {
-  const navigate = useNavigate();
+  const navigate = useLocalizedNavigate();
   const [playing, setPlaying] = useState(false);
   const pointerType = useRef<string>("mouse");
 

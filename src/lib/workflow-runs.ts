@@ -378,7 +378,7 @@ export const workflowRuns: Record<WorkflowSlug, WorkflowRunData> = {
           { title: "Row 14 · W240 count", meta: "Operator: 376, from the sheet", pill: ok("Fixed") },
           { title: "Row 15 · W320 count", meta: "Operator: no kernels in this grade today", pill: ok("Fixed") }
         ],
-        side: { title: "Order", items: [{ label: "Failed arithmetic", before: bad("1"), after: ok("0") }, { label: "Engines disagree", before: warn("1"), after: ok("0") }, { label: "Empty cell", before: warn("1"), after: ok("0") }] }
+        side: { title: "Issues", items: [{ label: "Failed arithmetic", before: bad("1"), after: ok("0") }, { label: "Engines disagree", before: warn("1"), after: ok("0") }, { label: "Empty cell", before: warn("1"), after: ok("0") }] }
       },
       {
         kind: "approve",

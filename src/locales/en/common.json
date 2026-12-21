@@ -2916,22 +2916,26 @@
             {
               "from": "Customer",
               "text": "New allergen line on the 2 kg master carton.",
-              "file": ""
+              "file": "",
+              "ours": false
             },
             {
               "from": "You",
               "text": "Artwork attached for approval.",
-              "file": "MC-label-2kg_v2.psd"
+              "file": "MC-label-2kg_v2.psd",
+              "ours": true
             },
             {
               "from": "Customer",
               "text": "Move the lot code above the barcode.",
-              "file": ""
+              "file": "",
+              "ours": false
             },
             {
               "from": "You",
               "text": "Revised artwork attached.",
-              "file": "MC-label-2kg_v3.psd"
+              "file": "MC-label-2kg_v3.psd",
+              "ours": true
             }
           ],
           "status": "Waiting on customer",

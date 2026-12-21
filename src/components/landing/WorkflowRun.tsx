@@ -4,7 +4,9 @@ import { useReducedMotion } from "motion/react";
 import { Badge } from "@/components/ui/badge";
 import { AppMark, fileLogo } from "@/components/landing/AppMark";
 import { appIcons, workflowApps } from "@/lib/apps";
+import { workflowRunLoaders } from "@/lib/i18n-data";
 import { useInView } from "@/lib/use-in-view";
+import { useLocalized, useStrings } from "@/lib/use-localized";
 import { cn } from "@/lib/utils";
 import {
   workflowRuns,
@@ -40,11 +42,12 @@ function PillTag({ pill, className }: { pill: Pill; className?: string }) {
 
 /* While ubik works a row, the chip spins; then the verdict pops in. */
 function Working({ on, pill, className, delay = 0 }: { on: boolean; pill: Pill; className?: string; delay?: number }) {
+  const tr = useStrings(workflowRunLoaders);
   return on ? (
     <PillTag pill={pill} className={cn("run-pop", className)} />
   ) : (
     <span className={cn("inline-flex items-center gap-1 rounded-md border border-dashed border-border px-1.5 py-0.5 text-[11px] font-medium leading-4 text-muted-foreground", className)} style={{ animationDelay: `${delay}ms` }}>
-      <CircleNotchIcon aria-hidden weight="bold" className="animate-spin" /> Working
+      <CircleNotchIcon aria-hidden weight="bold" className="animate-spin" /> {tr("Working")}
     </span>
   );
 }
@@ -116,11 +119,10 @@ function ListPanel({ s, phase }: { s: ListScreen; phase: number }) {
   );
 }
 
-function ComparePanel({ s, phase }: { s: CompareScreen; phase: number }) {
+function ComparePanel({ s, phase, diff }: { s: CompareScreen; phase: number; diff: boolean }) {
   const afterCol = s.columns.length - 1;
   const beforeCol = s.columns.length - 2;
-  /* Only a true before/after table strikes the old value through. */
-  const diff = s.columns[beforeCol] === "Before" && s.columns[afterCol] === "After";
+  /* Only a true before/after table strikes the old value through (`diff`, decided on the English columns). */
   return (
     <div>
       <p className={label}>{s.title}</p>
@@ -176,11 +178,12 @@ function ComparePanel({ s, phase }: { s: CompareScreen; phase: number }) {
 }
 
 function DraftPanel({ s, phase, mail }: { s: DraftScreen; phase: number; mail?: string }) {
+  const tr = useStrings(workflowRunLoaders);
   return (
     <div className="overflow-hidden rounded-xl border border-border bg-background">
       <div className="grid gap-1.5 border-b border-border bg-card px-3.5 py-2.5 text-[12.5px]">
-        <p className="flex items-center gap-2"><span className="w-[3.25rem] text-muted-foreground">To</span><AppMark src={mail} className="size-3.5" /> {s.to}</p>
-        <p className="flex items-center gap-2"><span className="w-[3.25rem] shrink-0 text-muted-foreground">Subject</span> <span className="font-medium">{s.subject}</span></p>
+        <p className="flex items-center gap-2"><span className="w-[3.25rem] text-muted-foreground">{tr("To")}</span><AppMark src={mail} className="size-3.5" /> {s.to}</p>
+        <p className="flex items-center gap-2"><span className="w-[3.25rem] shrink-0 text-muted-foreground">{tr("Subject")}</span> <span className="font-medium">{s.subject}</span></p>
       </div>
       <div className="grid gap-2 px-3.5 py-3 text-[13px] leading-6">
         {s.body.map((line, index) => (
@@ -200,7 +203,7 @@ function DraftPanel({ s, phase, mail }: { s: DraftScreen; phase: number; mail?: 
         {phase >= 2 ? (
           <span className="run-pop inline-flex items-center gap-1.5 text-[12.5px] font-medium text-primary-text"><CheckIcon aria-hidden weight="bold" /> {s.sent}</span>
         ) : (
-          <Doing text={phase === 1 ? "Sending" : "Writing"} />
+          <Doing text={tr(phase === 1 ? "Sending" : "Writing")} />
         )}
       </div>
     </div>
@@ -208,6 +211,7 @@ function DraftPanel({ s, phase, mail }: { s: DraftScreen; phase: number; mail?: 
 }
 
 function ApprovePanel({ s, phase }: { s: ApproveScreen; phase: number }) {
+  const tr = useStrings(workflowRunLoaders);
   const passed = phase >= 1 ? s.checks.length : 1;
   return (
     <div className={cn("grid gap-4", s.side && "lg:grid-cols-2 lg:gap-4")}>
@@ -219,7 +223,7 @@ function ApprovePanel({ s, phase }: { s: ApproveScreen; phase: number }) {
           <span className="h-1 flex-1 overflow-hidden rounded-full bg-border">
             <span className="block h-full rounded-full bg-primary transition-[width] duration-700 ease-out" style={{ width: `${(passed / s.checks.length) * 100}%` }} />
           </span>
-          <span className="tabular-nums">{passed}/{s.checks.length} checks</span>
+          <span className="tabular-nums">{passed}/{s.checks.length} {tr("checks")}</span>
         </div>
         <ul className="mt-3 grid gap-1.5 text-[12.5px]">
           {s.checks.map((line, index) => {
@@ -239,10 +243,10 @@ function ApprovePanel({ s, phase }: { s: ApproveScreen; phase: number }) {
             {phase >= 2 ? (
               <>
                 <p className="run-pop flex items-center gap-1.5 text-[12.5px] font-medium text-primary-text"><CheckIcon aria-hidden weight="bold" /> {s.done}</p>
-                <span className="run-pop inline-flex items-center rounded-md border border-border bg-background px-1.5 py-0.5 text-[11px] font-medium leading-4 text-muted-foreground">Logged</span>
+                <span className="run-pop inline-flex items-center rounded-md border border-border bg-background px-1.5 py-0.5 text-[11px] font-medium leading-4 text-muted-foreground">{tr("Logged")}</span>
               </>
             ) : (
-              <Doing text={phase === 1 ? "Working" : "Checking"} />
+              <Doing text={tr(phase === 1 ? "Working" : "Checking")} />
             )}
           </div>
           {s.flag ? (
@@ -266,7 +270,7 @@ function ApprovePanel({ s, phase }: { s: ApproveScreen; phase: number }) {
             {phase >= 2 ? (
               <p className="run-pop flex items-center gap-1.5 text-[12.5px] font-medium text-primary-text"><CheckIcon aria-hidden weight="bold" /> {s.side.done}</p>
             ) : (
-              <Doing text="Working" />
+              <Doing text={tr("Working")} />
             )}
           </div>
         </div>
@@ -275,18 +279,21 @@ function ApprovePanel({ s, phase }: { s: ApproveScreen; phase: number }) {
   );
 }
 
-function Screen({ screen, phase, mail }: { screen: RunScreen; phase: number; mail?: string }) {
+/** `en` is the same screen in English: structure decisions (like the before/after table) never depend on translated text. */
+function Screen({ screen, en, phase, mail }: { screen: RunScreen; en: RunScreen; phase: number; mail?: string }) {
   switch (screen.kind) {
     case "list":
       return <ListPanel s={screen} phase={phase} />;
     case "compare":
-      return <ComparePanel s={screen} phase={phase} />;
+      return <ComparePanel s={screen} phase={phase} diff={en.kind === "compare" && isBeforeAfter(en.columns)} />;
     case "draft":
       return <DraftPanel s={screen} phase={phase} mail={mail} />;
     case "approve":
       return <ApprovePanel s={screen} phase={phase} />;
   }
 }
+
+const isBeforeAfter = (columns: string[]) => columns[columns.length - 2] === "Before" && columns[columns.length - 1] === "After";
 
 /** The mail app this workflow reads and sends from, as its mark. */
 const mailFor = (slug: WorkflowSlug) => (workflowApps[slug].core.includes("Gmail") ? appIcons.Gmail : appIcons.Outlook);
@@ -317,11 +324,11 @@ function Frame({ run, children, className }: { run: WorkflowRunData; children: R
 
 /** A still of the workflow's first screen, for cards and heroes that have no picture of their own. */
 export function RunPreview({ slug, className }: { slug: WorkflowSlug; className?: string }) {
-  const run = workflowRuns[slug];
+  const run = useLocalized(workflowRuns[slug], workflowRunLoaders);
   return (
     <Frame run={run} className={cn("text-left", className)}>
       <div className="bg-muted/40 p-3 sm:p-4">
-        <Screen screen={run.screens[0]} phase={2} mail={mailFor(slug)} />
+        <Screen screen={run.screens[0]} en={workflowRuns[slug].screens[0]} phase={2} mail={mailFor(slug)} />
       </div>
     </Frame>
   );
@@ -329,7 +336,7 @@ export function RunPreview({ slug, className }: { slug: WorkflowSlug; className?
 
 /** How it runs, as the product shows it: the steps on the left drive the screen on the right. */
 export function WorkflowRun({ slug, steps, title }: { slug: WorkflowSlug; steps: WorkflowStep[]; title: string }) {
-  const run = workflowRuns[slug];
+  const run = useLocalized(workflowRuns[slug], workflowRunLoaders);
   const reducedMotion = Boolean(useReducedMotion());
   const { ref, inView } = useInView<HTMLDivElement>({ threshold: 0.3, once: false });
   const [active, setActive] = useState(0);
@@ -388,7 +395,7 @@ export function WorkflowRun({ slug, steps, title }: { slug: WorkflowSlug; steps:
         {/* No window chrome: the screen itself is the picture. */}
         <div className="min-h-[22rem] rounded-2xl border border-border bg-muted/40 p-3 shadow-sm sm:p-4">
           <div key={active} className="run-screen">
-            <Screen screen={run.screens[active]} phase={shown} mail={mailFor(slug)} />
+            <Screen screen={run.screens[active]} en={workflowRuns[slug].screens[active]} phase={shown} mail={mailFor(slug)} />
           </div>
         </div>
       </div>

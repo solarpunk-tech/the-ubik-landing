@@ -57,5 +57,3730 @@
   "cto.lede": "Ubik starts as a guided try-now flow for teams choosing the first workflow to pilot.",
   "cto.cta.primary": "Try now",
   "cto.cta.secondary": "Book demo call",
-  "footer.try": "Try now"
+  "footer.try": "Try now",
+  "nav": {
+    "learn": "Aprender",
+    "guide": "Guía",
+    "pricing": "Precios",
+    "journal": "Trade Notes",
+    "trust": "Seguridad",
+    "privacy": "Privacidad",
+    "terms": "Términos",
+    "cta": "Solicitar demo",
+    "signIn": "Iniciar sesión",
+    "workflows": "Flujos de trabajo",
+    "platform": "Plataforma"
+  },
+  "footer": {
+    "contact": "Habla con los fundadores",
+    "workflows": "Flujos de trabajo",
+    "platform": "Plataforma",
+    "pricing": "Precios",
+    "notes": "Trade Notes",
+    "tagline": "Sistema operativo que se mejora solo para el comercio de alimentos.",
+    "product": "Producto",
+    "resources": "Recursos",
+    "legal": "Legal",
+    "backedBy": "Con el respaldo de",
+    "socTitle": "SOC 2 Type II",
+    "socStatus": "Auditoría en curso, aún sin certificar",
+    "socBadge": "En curso",
+    "socLink": "Seguridad y cumplimiento",
+    "company": "Solarpunk Tech Inc., un laboratorio de IA aplicada",
+    "compare": "Comparar",
+    "compareAlt": "Compara software para el comercio de alimentos"
+  },
+  "cta": {
+    "discuss": "Solicitar demo",
+    "pricing": "Ver precios",
+    "openApp": "¿Ya eres cliente? Abre la app",
+    "seeWorkflows": "Ver todos los flujos de trabajo",
+    "bookTime": "Elige un horario"
+  },
+  "home": {
+    "seo": {
+      "title": "ubik | Sistema operativo que se mejora solo para el comercio de alimentos",
+      "description": "ubik es un sistema operativo que se mejora solo para el comercio de alimentos. Gestiona pedidos, documentos y pagos en un solo sistema, lee correo, WhatsApp, el ERP y los documentos, y actúa dentro de los límites que fija tu equipo."
+    },
+    "hero": {
+      "eyebrow": "Sistema operativo que se mejora solo para el comercio de alimentos",
+      "titleLead": "El sistema operativo que se mejora solo para el",
+      "titleEmphasis": "comercio de alimentos",
+      "lede": "Pedidos, documentos y pagos en un solo sistema. Actúa dentro de los límites que fija tu equipo.",
+      "definition": "ubik es un sistema operativo que se mejora solo para el comercio de alimentos. Lee tu correo, WhatsApp, ERP y documentos, atiende los cambios de pedidos y las excepciones de proveedores, embarques y documentos según tus reglas, da el siguiente paso por sí mismo, muestra a tu equipo las decisiones que requieren a una persona y aprende de cada una.",
+      "example": "Ver los flujos de trabajo",
+      "scaleLabel": "Pensado para equipos que mueven",
+      "scale": [
+        {
+          "label": "Volumen gestionado",
+          "value": "5,000+",
+          "note": "contenedores al año"
+        },
+        {
+          "label": "Flujo comercial gestionado",
+          "value": "$700M+",
+          "note": "en comercio al año"
+        }
+      ],
+      "card": {
+        "breadcrumb": [
+          "Mesa de ventas",
+          "SO-1182"
+        ],
+        "illustrative": "Ejemplo",
+        "entity": "SO-1182 · Northbay Foods",
+        "status": "Falta un contenedor",
+        "columns": [
+          "Campo",
+          "Pedido del comprador",
+          "ERP y planta"
+        ],
+        "rows": [
+          {
+            "field": "Cantidad",
+            "po": "3 contenedores",
+            "supplier": "2 contenedores",
+            "match": false
+          },
+          {
+            "field": "Fecha de embarque",
+            "po": "28 nov",
+            "supplier": "28 nov",
+            "match": true
+          },
+          {
+            "field": "Precio",
+            "po": "$41.50 / caja",
+            "supplier": "$41.50 / caja",
+            "match": true
+          }
+        ],
+        "sourcesLabel": "Leído de",
+        "sources": [
+          {
+            "kind": "whatsapp",
+            "label": "Comprador en WhatsApp, 09:42"
+          },
+          {
+            "kind": "erp",
+            "label": "SO-1182 en el ERP"
+          },
+          {
+            "kind": "email",
+            "label": "Correo de la planta, 08:15"
+          }
+        ],
+        "agent": "Verificando la solicitud del comprador por WhatsApp contra SO-1182 y el inventario de la planta",
+        "draftLabel": "Respuesta enviada por ubik",
+        "draftTo": "Para: Northbay Foods, por WhatsApp",
+        "draftBody": "Podemos embarcar 2 contenedores el 28 nov a $41.50. El tercero puede seguir el 5 dic. SO-1182 está actualizado.",
+        "owner": "Ventas puede intervenir",
+        "acted": "Actuó dentro de tus límites"
+      },
+      "journey": {
+        "origin": {
+          "shrimp": {
+            "team": "Equipo de compras",
+            "action": "Lote 0412 trazado, PO del proveedor conciliada"
+          },
+          "farm": {
+            "team": "Equipo de compras",
+            "action": "Lote de grano 2291 clasificado, precio fijado"
+          },
+          "pharma": {
+            "team": "Equipo de compras",
+            "action": "Lote API 7731 con CoA verificado, PO liberada"
+          },
+          "packaging": {
+            "team": "Equipo de compras",
+            "action": "Lote de resina 5520 recibido, PO cerrada"
+          }
+        },
+        "line": {
+          "team": "Equipo de calidad",
+          "action": "Empaque verificado contra la PO del comprador"
+        },
+        "booking": {
+          "team": "Equipo de logística",
+          "action": "Reserva, B/L y factura conciliados, PO cerrada"
+        },
+        "ship": {
+          "team": "Equipo de ventas",
+          "action": "El comprador ve el ETA en el mismo registro"
+        },
+        "customs": {
+          "team": "Equipo de cumplimiento",
+          "action": "Arancel pagado, liberación confirmada"
+        },
+        "delivered": {
+          "team": "Equipo de almacén",
+          "action": "Mercancía recibida, factura cerrada"
+        }
+      }
+    },
+    "buyers": {
+      "title": "Optimiza tus flujos de trabajo sobrecargados",
+      "lede": "ubik ya gestiona más de $1B en embarques y más de 10,000 contenedores en todo el mundo.",
+      "items": [
+        {
+          "id": "importers",
+          "title": "Importadores",
+          "workflows": [
+            "supplier-followups",
+            "shipment-documents"
+          ],
+          "lane": [
+            "Ho Chi Minh City",
+            "Los Angeles"
+          ],
+          "signals": [
+            {
+              "source": "whatsapp",
+              "title": "El empaque pasa al jueves",
+              "meta": "Proveedor · PO-1182",
+              "status": "ETA 14 → 17 nov",
+              "tone": "warn"
+            },
+            {
+              "source": "gmail",
+              "title": "La factura indica 400 cajas",
+              "meta": "INV-2207 frente a PO-1182 (480)",
+              "status": "No coincide",
+              "tone": "flag"
+            },
+            {
+              "source": "erp",
+              "title": "PO-1182 actualizada",
+              "meta": "ETA y cantidad, escritos de vuelta",
+              "status": "Hecho",
+              "tone": "info"
+            }
+          ]
+        },
+        {
+          "id": "exporters",
+          "title": "Exportadores",
+          "workflows": [
+            "production-planning",
+            "packaging-quality"
+          ],
+          "lane": [
+            "Planta 2",
+            "6 compradores"
+          ],
+          "signals": [
+            {
+              "source": "sheet",
+              "title": "Carga 7 al 62% con 9 días restantes",
+              "meta": "Plan mensual · Planta 2",
+              "status": "En riesgo",
+              "tone": "flag"
+            },
+            {
+              "source": "outlook",
+              "title": "Nuevo panel de alérgenos en la etiqueta de 2 kg",
+              "meta": "Solicitud de arte del comprador",
+              "status": "v3 enviada",
+              "tone": "info",
+              "file": "photoshop"
+            },
+            {
+              "source": "whatsapp",
+              "title": "Fotos de palés de la carga 5",
+              "meta": "Control de calidad · Planta 2",
+              "status": "Aprobado",
+              "tone": "ok"
+            }
+          ]
+        }
+      ],
+      "live": "Esta semana"
+    },
+    "workflows": {
+      "title": "Lo que importadores y exportadores ya ejecutan en ubik",
+      "lede": "Cuatro flujos de trabajo que hoy corren en equipos reales, cada uno a partir del correo, la hoja o el registro del ERP que ya recibes",
+      "spineLabel": "Cómo funciona ubik en todos tus equipos",
+      "rail": "ubik está trabajando",
+      "railFlow": "evidencia → memoria → acción",
+      "sources": "01 / Sistemas existentes",
+      "linkedContext": "Contexto vinculado",
+      "output": "03 / Resultado",
+      "live": "En vivo",
+      "reviewed": "Dentro de tus límites",
+      "written": "Escrito de vuelta en la memoria",
+      "restOfStack": "Y el resto de tu stack",
+      "more": "+100 más",
+      "items": {
+        "promise": {
+          "team": "Operaciones de ventas",
+          "shortTeam": "Ops de ventas",
+          "sourceLine": "Bandeja, chat y CRM",
+          "apps": [
+            {
+              "label": "Correo del comprador",
+              "status": "Conciliado"
+            },
+            {
+              "label": "Chat del comprador",
+              "status": "En vivo"
+            },
+            {
+              "label": "Promesa en el CRM",
+              "status": "Actualizado"
+            }
+          ],
+          "memoryLabel": "Historial de promesas",
+          "links": [
+            "Comprador",
+            "SKU",
+            "Ruta",
+            "Margen"
+          ],
+          "resultLabel": "Control de promesas",
+          "outcomeTitle": "Novedad al comprador",
+          "resultTitle": "3 promesas recalculadas",
+          "resultDetail": "Las respuestas a los compradores minoristas están listas con el ETA revisado adjunto.",
+          "stats": [
+            "Listo",
+            "En riesgo",
+            "Enviado"
+          ],
+          "run": {
+            "steps": [
+              {
+                "icon": "read",
+                "text": "Leyó 6 correos de compradores y 2 chats",
+                "time": "1.8s"
+              },
+              {
+                "icon": "link",
+                "text": "Vinculó SO-29481 con el comprador, el SKU y la ruta",
+                "time": "1.2s"
+              },
+              {
+                "icon": "search",
+                "text": "Encontró un retraso de 3 días en el ETA en la novedad de la naviera",
+                "time": "1.6s"
+              },
+              {
+                "icon": "calc",
+                "text": "Recalculó 3 promesas a compradores",
+                "time": "2.1s"
+              },
+              {
+                "icon": "draft",
+                "text": "Redactó 3 respuestas a compradores con el nuevo ETA",
+                "time": "2.4s"
+              }
+            ],
+            "result": "3 promesas recalculadas · respuestas listas"
+          }
+        },
+        "inventory": {
+          "team": "Almacén e inventario",
+          "shortTeam": "Almacén e inventario",
+          "sourceLine": "ERP, almacén y BI",
+          "apps": [
+            {
+              "label": "Inventario del ERP",
+              "status": "Sincronizado"
+            },
+            {
+              "label": "Almacén",
+              "status": "Verificado"
+            },
+            {
+              "label": "Panel de BI",
+              "status": "Leído"
+            }
+          ],
+          "memoryLabel": "Memoria de asignación",
+          "links": [
+            "Lote 87",
+            "Almacén",
+            "Vencimiento",
+            "Pedido"
+          ],
+          "resultLabel": "Disponibilidad de lotes",
+          "outcomeTitle": "Plan de asignación",
+          "resultTitle": "12.4 MT listas",
+          "resultDetail": "Cuatro lotes congelados en dos almacenes pueden cubrir el pedido.",
+          "stats": [
+            "Lotes",
+            "Almacenes",
+            "Faltante"
+          ],
+          "run": {
+            "steps": [
+              {
+                "icon": "read",
+                "text": "Leyó el inventario del ERP y de 2 almacenes",
+                "time": "1.9s"
+              },
+              {
+                "icon": "link",
+                "text": "Vinculó LOT-87 con el pedido y su vencimiento",
+                "time": "1.1s"
+              },
+              {
+                "icon": "search",
+                "text": "Verificó 4 lotes congelados contra el pedido",
+                "time": "1.7s"
+              },
+              {
+                "icon": "calc",
+                "text": "Asignó 12.4 MT entre dos almacenes",
+                "time": "2.0s"
+              },
+              {
+                "icon": "draft",
+                "text": "Redactó el plan de asignación",
+                "time": "1.5s"
+              }
+            ],
+            "result": "12.4 MT listas · plan archivado"
+          }
+        },
+        "traceability": {
+          "team": "Cumplimiento y calidad",
+          "shortTeam": "Cumplimiento y calidad",
+          "sourceLine": "Fuentes de reguladores + certificados",
+          "apps": [
+            {
+              "label": "Alertas de importación",
+              "status": "Vigilado"
+            },
+            {
+              "label": "Certificación",
+              "status": "Vigente"
+            },
+            {
+              "label": "Certificado sanitario",
+              "status": "Extraído"
+            }
+          ],
+          "memoryLabel": "Inteligencia documental",
+          "links": [
+            "Lote 87",
+            "Proveedor",
+            "Destino",
+            "Certificado"
+          ],
+          "resultLabel": "Trazabilidad de lotes",
+          "outcomeTitle": "Liberación de calidad",
+          "resultTitle": "12 lotes aprobados",
+          "resultDetail": "El certificado sanitario, la prueba BAP y la evidencia de la ruta FDA coinciden antes de la liberación.",
+          "stats": [
+            "Aprobados",
+            "Señalados",
+            "Bloqueados"
+          ],
+          "run": {
+            "steps": [
+              {
+                "icon": "read",
+                "text": "Leyó 12 certificados sanitarios y alertas de importación",
+                "time": "2.2s"
+              },
+              {
+                "icon": "link",
+                "text": "Vinculó el Lote 87 con proveedor y destino",
+                "time": "1.0s"
+              },
+              {
+                "icon": "search",
+                "text": "Asoció los certificados con los registros BAP y FDA",
+                "time": "1.9s"
+              },
+              {
+                "icon": "flag",
+                "text": "Señaló 2 lotes para una persona",
+                "time": "0.8s"
+              },
+              {
+                "icon": "draft",
+                "text": "Redactó la liberación de calidad",
+                "time": "1.4s"
+              }
+            ],
+            "result": "12 lotes aprobados · 2 señalados para una persona"
+          }
+        },
+        "override": {
+          "team": "Empaque",
+          "shortTeam": "Empaque",
+          "sourceLine": "Artes, especificaciones y política",
+          "apps": [
+            {
+              "label": "Archivos de arte",
+              "status": "Extraído"
+            },
+            {
+              "label": "Especificación del comprador",
+              "status": "Comparado"
+            },
+            {
+              "label": "Política de empaque",
+              "status": "Aplicada"
+            }
+          ],
+          "memoryLabel": "Control de revisiones",
+          "links": [
+            "Comprador",
+            "Caja",
+            "Lotes",
+            "Regla"
+          ],
+          "resultLabel": "Regla de materiales",
+          "outcomeTitle": "Excepción de empaque",
+          "resultTitle": "18 lotes afectados",
+          "resultDetail": "La especificación de caja aprobada mantiene en marcha la producción conforme.",
+          "stats": [
+            "Detectado",
+            "Verificado",
+            "Aprobado"
+          ],
+          "run": {
+            "steps": [
+              {
+                "icon": "read",
+                "text": "Leyó la especificación del comprador y artwork_v3.psd",
+                "time": "1.6s"
+              },
+              {
+                "icon": "search",
+                "text": "La comparó con la especificación de caja aprobada",
+                "time": "1.8s"
+              },
+              {
+                "icon": "flag",
+                "text": "Encontró 18 lotes en la caja anterior",
+                "time": "0.9s"
+              },
+              {
+                "icon": "link",
+                "text": "Derivó el cambio a empaque y control de calidad",
+                "time": "1.1s"
+              },
+              {
+                "icon": "draft",
+                "text": "Redactó la excepción de empaque",
+                "time": "1.3s"
+              }
+            ],
+            "result": "18 lotes afectados · excepción aplicada"
+          }
+        },
+        "vendors": {
+          "team": "Compras",
+          "shortTeam": "Compras",
+          "sourceLine": "Correo de proveedores y abastecimiento",
+          "apps": [
+            {
+              "label": "Correo del proveedor",
+              "status": "Procesado"
+            },
+            {
+              "label": "Abastecimiento",
+              "status": "Comparado"
+            },
+            {
+              "label": "Certificados de proveedores",
+              "status": "Verificado"
+            }
+          ],
+          "memoryLabel": "Proyecto de proveedor",
+          "links": [
+            "Proveedor",
+            "MOQ",
+            "Material",
+            "Plan"
+          ],
+          "resultLabel": "Comparación de proveedores",
+          "outcomeTitle": "Elección de proveedor",
+          "resultTitle": "4 respuestas conciliadas",
+          "resultDetail": "Costo, MOQ, certificación y plazo de entrega se resuelven en una sola elección.",
+          "stats": [
+            "Respuestas",
+            "Calificados",
+            "Recomendado"
+          ],
+          "run": {
+            "steps": [
+              {
+                "icon": "read",
+                "text": "Leyó 4 respuestas de proveedores",
+                "time": "1.5s"
+              },
+              {
+                "icon": "search",
+                "text": "Comparó costo, MOQ y plazo de entrega",
+                "time": "1.7s"
+              },
+              {
+                "icon": "search",
+                "text": "Verificó los certificados de proveedores",
+                "time": "1.2s"
+              },
+              {
+                "icon": "calc",
+                "text": "Clasificó a 3 proveedores calificados",
+                "time": "1.4s"
+              },
+              {
+                "icon": "draft",
+                "text": "Redactó la recomendación de proveedor",
+                "time": "1.6s"
+              }
+            ],
+            "result": "4 respuestas conciliadas · 1 recomendado"
+          }
+        },
+        "margin": {
+          "team": "Finanzas y logística",
+          "shortTeam": "Finanzas y logística",
+          "sourceLine": "Gasto, flete y divisas",
+          "apps": [
+            {
+              "label": "Gasto",
+              "status": "Costos"
+            },
+            {
+              "label": "Tarifas de flete",
+              "status": "Comparado"
+            },
+            {
+              "label": "Tipos de cambio",
+              "status": "Leído"
+            }
+          ],
+          "memoryLabel": "Memoria de margen",
+          "links": [
+            "Cotización",
+            "Flete",
+            "Divisas",
+            "Costo puesto en destino"
+          ],
+          "resultLabel": "Control de margen",
+          "outcomeTitle": "Verificación de margen",
+          "resultTitle": "Margen de 18.4%",
+          "resultDetail": "Flete, aranceles y divisas dejan el envío urgente por encima del piso aprobado de 17.5%.",
+          "stats": [
+            "Actual",
+            "Piso",
+            "Holgura"
+          ],
+          "run": {
+            "steps": [
+              {
+                "icon": "read",
+                "text": "Leyó gasto, flete y tipos de cambio",
+                "time": "1.7s"
+              },
+              {
+                "icon": "calc",
+                "text": "Reconstruyó el costo puesto en destino para SH-29481",
+                "time": "1.9s"
+              },
+              {
+                "icon": "search",
+                "text": "Verificó el margen contra el piso de 17.5%",
+                "time": "1.1s"
+              },
+              {
+                "icon": "doc",
+                "text": "Generó el PDF de la factura",
+                "time": "1.3s"
+              },
+              {
+                "icon": "draft",
+                "text": "Archivó la verificación de margen",
+                "time": "1.4s"
+              }
+            ],
+            "result": "Margen de 18.4% · por encima del piso"
+          }
+        }
+      },
+      "examplesTitle": "ubik se hace cargo de cada falla en tus datos, inteligencia y decisiones",
+      "examplesLede": "Sin inteligencia subcontratada, y sin un muro de alertas que parecen urgentes y sacan a tu equipo del trabajo real.",
+      "status": {
+        "read": "Leyendo {{count}} fuentes",
+        "link": "Vinculando {{links}}",
+        "draft": "Redactando {{output}}",
+        "ready": "{{output}} listo"
+      },
+      "run": {
+        "step": "Paso {{n}} de {{total}}",
+        "agent": "Agente de ubik",
+        "reads": "Lee de",
+        "review": "Revisar",
+        "approve": "Intervenir",
+        "open": "Abrir en ubik",
+        "memory": "Memoria",
+        "links": "{{n}} vínculos escritos",
+        "subagents": "{{n}} subagentes"
+      }
+    },
+    "outcomes": {
+      "title": "De la evidencia dispersa a la acción",
+      "lede": "Cada acción conserva su fuente y su resultado, así que la dirección audita decisiones, no datos.",
+      "ledgerLabel": "Trabajo que produce ubik tras una decisión comercial",
+      "memoryLabel": "Vinculado en la memoria",
+      "indexLabel": "Trabajo producido",
+      "items": [
+        {
+          "label": "Respuestas de proveedores",
+          "status": "4 respondieron",
+          "title": "Los proveedores de empaque respondieron",
+          "copy": "Una actualización llegó a cada proveedor de materia prima. Las respuestas se registran en el mismo programa.",
+          "system": "Gmail"
+        },
+        {
+          "label": "Seguimiento de embarques",
+          "status": "Ruta encontrada",
+          "title": "Apareció una ruta más rápida",
+          "copy": "La ruta reservada con Maersk sigue visible mientras ubik cotiza una alternativa más económica entre los mismos dos puntos.",
+          "system": "Naviera + seguimiento de embarques"
+        },
+        {
+          "label": "Límites",
+          "status": "Fijados",
+          "title": "Los límites de los gerentes están fijados",
+          "copy": "La dirección ve qué se delegó, quién fijó los límites en su ubik y la concesión que aceptó cada gerente.",
+          "system": "Vista de la dirección"
+        },
+        {
+          "label": "Control de ETA",
+          "status": "Vigilando",
+          "title": "Las excepciones de ETA siguen cubiertas",
+          "copy": "El control en vivo separa las promesas sanas de los embarques que necesitan a una persona antes de la próxima novedad al comprador.",
+          "system": "Cumplimiento de pedidos · en vivo"
+        }
+      ]
+    },
+    "platform": {
+      "eyebrow": "Plataforma",
+      "title": "Tus sistemas guardan los registros, ubik conecta el contexto",
+      "caption": "Entiende las entradas, los límites y la responsabilidad detrás de cada acción.",
+      "flowLabel": "Cómo se produce una acción",
+      "flow": [
+        "Fuentes conectadas",
+        "Contexto + memoria",
+        "Acción dentro de límites",
+        "Resultado registrado"
+      ],
+      "gridLabel": "Las tres capas del ciclo operativo de ubik",
+      "layers": [
+        {
+          "verb": "Recordar",
+          "title": "Memoria de la organización",
+          "copy": "Los mensajes, documentos y decisiones siguen vinculados al pedido al que pertenecen."
+        },
+        {
+          "verb": "Razonar",
+          "title": "Inteligencia operativa",
+          "copy": "Los registros se comparan y las discrepancias se señalan, con la evidencia a la vista."
+        },
+        {
+          "verb": "Actuar",
+          "title": "Acción dentro de límites",
+          "copy": "ubik da el siguiente paso dentro de los límites que fija tu equipo y señala lo que necesita a una persona."
+        }
+      ],
+      "link": "Ver cómo funciona ubik",
+      "map": {
+        "label": "Cómo se conecta una discrepancia de proveedor entre tus sistemas",
+        "illustrative": "Ejemplo",
+        "systems": [
+          "Correo",
+          "WhatsApp",
+          "ERP",
+          "Unidad compartida",
+          "Informes de planta",
+          "Notas del equipo"
+        ],
+        "records": [
+          "PO-2481",
+          "Confirmación del proveedor",
+          "Conocimiento de embarque",
+          "Certificado sanitario",
+          "Producción 70%",
+          "ETA 18 nov"
+        ],
+        "discrepancy": "480 vs 400 cajas",
+        "draft": "Seguimiento enviado",
+        "review": "Señalado a compras"
+      }
+    },
+    "controls": {
+      "eyebrow": "Despliegue",
+      "title": "Sé dueño de tus datos y tu inteligencia",
+      "lede": "Ejecuta ubik donde ya viven tus datos. La memoria que construye y los modelos que usa se quedan en tu entorno.",
+      "options": [
+        {
+          "id": "premises",
+          "label": "En tus instalaciones",
+          "title": "En tu centro de datos",
+          "copy": "Autoalójalo en servidores físicos o en tu propio Kubernetes.",
+          "boundary": "Tu centro de datos",
+          "out": "Sin salida de datos"
+        },
+        {
+          "id": "cloud",
+          "label": "Tu nube",
+          "title": "En tu VPC",
+          "copy": "Despliega en AWS, GCP o Azure dentro de tu propia cuenta.",
+          "boundary": "Tu VPC",
+          "out": "Se queda en tu cuenta"
+        },
+        {
+          "id": "local",
+          "label": "Local",
+          "title": "En tu portátil",
+          "copy": "Todo el stack en una sola estación de trabajo, para trabajo sin conexión o sensible.",
+          "boundary": "Tu estación de trabajo",
+          "out": "Funciona sin conexión"
+        }
+      ],
+      "stack": [
+        "Agentes",
+        "Memoria",
+        "Modelos"
+      ],
+      "systems": [
+        "Correo",
+        "WhatsApp",
+        "ERP",
+        "Documentos"
+      ],
+      "team": "Tu equipo",
+      "complianceLabel": "Cumplimiento en curso",
+      "securityLink": "Revisa el acceso y la seguridad"
+    },
+    "pilot": {
+      "title": "Décadas de secretos del oficio comercial al alcance de tu mano",
+      "widget": {
+        "keys": {
+          "people": "Personas",
+          "process": "Proceso",
+          "tech": "Tecnología"
+        },
+        "ourTeam": "ubik",
+        "mapped": "5 pasos mapeados",
+        "connected": "Conectado",
+        "signsOff": "Fija los límites",
+        "rules": "Límites acordados",
+        "access": [
+          {
+            "app": "outlook",
+            "label": "Leer"
+          },
+          {
+            "app": "excel",
+            "label": "Redactar"
+          },
+          {
+            "app": "sap",
+            "label": "Preguntar"
+          }
+        ],
+        "approved": "Cada escritura registrada",
+        "drafts": "Los agentes actúan",
+        "people": {
+          "before": "12",
+          "after": "2"
+        },
+        "time": {
+          "before": "7 días",
+          "after": "3 horas",
+          "label": "a la PO"
+        },
+        "next": "Añade el siguiente flujo de trabajo"
+      },
+      "steps": [
+        {
+          "title": "Mapea un flujo de trabajo",
+          "when": "Días 1–15"
+        },
+        {
+          "title": "Acuerda qué puede tocar",
+          "when": "Antes del lanzamiento"
+        },
+        {
+          "title": "Piloto con pedidos reales",
+          "when": "Días 16–45"
+        },
+        {
+          "title": "Ejecuta el ciclo completo",
+          "when": "Días 46–60"
+        }
+      ]
+    },
+    "team": {
+      "companiesLabel": "La experiencia del equipo, antes de ubik",
+      "companiesAria": "Empresas donde trabajó nuestro equipo antes de ubik",
+      "quote": "“Lo difícil no es encontrar otro panel. Es saber qué decisión es segura cuando los documentos, los mensajes y las cifras no coinciden.”",
+      "founder": "Hemanth Rao · Fundador",
+      "founderPhotoAlt": "Hemanth Rao, fundador de ubik",
+      "profiles": [
+        {
+          "role": "Diseño de producto, operaciones y GTM",
+          "bio": "Operador fraccional y creador de empresas. Levantó más de $10M y entregó otro tanto en ARR, palés y estantes en sostenibilidad, comercio y D2C."
+        },
+        {
+          "role": "IA/ML e ingeniería de producto",
+          "bio": "Escaló ingeniería en unicornios de movilidad, comercio y finanzas. Luego exploró organizaciones nativas de IA y construyó modelos fundacionales para salud."
+        }
+      ]
+    },
+    "faq": {
+      "title": "Preguntas frecuentes",
+      "items": [
+        {
+          "q": "¿Qué es ubik?",
+          "a": "ubik es un sistema operativo que se mejora solo para el comercio de alimentos. Gestiona pedidos, embarques, documentos y novedades de proveedores en el correo, WhatsApp y tu ERP, con un solo registro por embarque."
+        },
+        {
+          "q": "¿Para quién es ubik?",
+          "a": "Importadores, exportadores y comerciantes de alimentos perecederos."
+        },
+        {
+          "q": "¿ubik reemplaza mi ERP?",
+          "a": "No, tu ERP sigue siendo el sistema de registro y ubik trabaja a su alrededor, incluso con ERP sin API."
+        },
+        {
+          "q": "¿Puede ubik enviar correos o cambiar registros por su cuenta?",
+          "a": "Sí, dentro de los límites que fija tu equipo. ubik actúa por sí mismo, muestra a tu equipo las decisiones que necesitan a una persona y registra cada cambio para poder revisarlo."
+        },
+        {
+          "q": "¿ubik entrena modelos de IA con mis datos?",
+          "a": "No, tus datos comerciales nunca se venden ni se usan para entrenar modelos de terceros."
+        },
+        {
+          "q": "¿Con qué herramientas se conecta ubik?",
+          "a": "Gmail, Outlook, WhatsApp, Zoho, Dynamics 365 Business Central y otros CRM mediante conectores."
+        },
+        {
+          "q": "¿Cómo se cobra ubik?",
+          "a": "Por flujo de trabajo, sin límites de usuarios ni de tokens."
+        },
+        {
+          "q": "¿ubik tiene certificación SOC 2?",
+          "a": "Aún no: hay una auditoría SOC 2 Type II en curso."
+        },
+        {
+          "q": "¿ubik tiene app de escritorio?",
+          "a": "Sí, para Mac y Windows, y captura reuniones de forma local sin añadir un bot a la llamada."
+        }
+      ]
+    },
+    "journal": {
+      "title": "Trade Notes",
+      "readLatest": "Leer lo último"
+    },
+    "evidence": {
+      "label": "Creado por personas que dirigieron operaciones, mesas de trading y software comercial en"
+    },
+    "closing": {
+      "title": "Encuentra primero el cuello de botella que vale la pena automatizar",
+      "copy": "Recorre con nuestro equipo un proceso real. Te llevas un esquema del primer flujo de trabajo y la información que necesita.",
+      "pricing": "Se cobra por flujo de trabajo, sin límite de usuarios ni de tokens."
+    },
+    "stack": {
+      "viewAll": "Ver todos los flujos de trabajo",
+      "learned": "Aprendido",
+      "items": {
+        "quotes": {
+          "title": "Consultas y cotizaciones",
+          "href": "/demo/",
+          "stage": "sales",
+          "headline": "Cada consulta cotizada con inventario libre y con seguimiento",
+          "viz": {
+            "kind": "bars",
+            "max": 10,
+            "unit": "{v}%",
+            "rows": [
+              {
+                "label": "Margen",
+                "before": 6.8,
+                "after": 9.2
+              },
+              {
+                "label": "Piso",
+                "before": 8,
+                "after": 8
+              }
+            ]
+          },
+          "outcome": {
+            "label": "Margen en esta cotización",
+            "before": "6.8%",
+            "after": "9.2%",
+            "worse": "6.8%"
+          },
+          "steps": [
+            {
+              "name": "Consulta recibida",
+              "by": {
+                "name": "Agente de bandeja",
+                "agent": true
+              },
+              "app": "outlook"
+            },
+            {
+              "name": "Costo verificado",
+              "by": {
+                "name": "Agente de precios",
+                "agent": true
+              },
+              "app": "sap"
+            },
+            {
+              "name": "Contraoferta enviada",
+              "by": {
+                "name": "Agente de precios",
+                "agent": true
+              },
+              "app": "excel"
+            },
+            {
+              "name": "Regla sugerida",
+              "by": {
+                "name": "Hannah Cole",
+                "role": "Líder comercial"
+              },
+              "app": "outlook"
+            },
+            {
+              "name": "Aprendido",
+              "by": {
+                "name": "Agente de memoria",
+                "agent": true
+              },
+              "app": "sap"
+            }
+          ],
+          "app": "outlook",
+          "from": {
+            "name": "Karen Liu",
+            "role": "Gerente de compras, Coastal Kitchen"
+          },
+          "signal": "PUD 31/40 a $3.85/lb para igualar a un competidor",
+          "question": "¿Igualamos $3.85 o contraofertamos?",
+          "options": [
+            {
+              "label": "Igualar $3.85",
+              "note": "Por debajo del piso de 8%",
+              "good": false
+            },
+            {
+              "label": "Contraofertar a $3.95",
+              "note": "9.2%, por encima del piso",
+              "good": true
+            }
+          ],
+          "decider": {
+            "name": "Hannah Cole",
+            "role": "Líder comercial"
+          },
+          "learned": "Coastal Kitchen acepta una contraoferta dentro del 3%. Contraoferta antes de igualar.",
+          "rule": "Contraofertar primero en las cotizaciones de Coastal Kitchen e igualar solo por encima del piso de 8%",
+          "action": "Enviar",
+          "done": "Contraoferta a $3.95/lb, enviada",
+          "panel": {
+            "kind": "mail",
+            "subject": "PUD 31/40, 1,200 cajas",
+            "body": "Tenemos $3.85/lb de otro empacador. ¿Pueden igualarlo para el viernes?",
+            "to": "Responder a Karen Liu",
+            "reply": "Hola Karen, podemos hacer {price} en las 1,200 cajas en inventario, con carga esta semana.",
+            "prices": [
+              "$3.85/lb",
+              "$3.95/lb"
+            ],
+            "ruler": {
+              "min": 3.5,
+              "max": 4.1,
+              "cost": 3.59,
+              "floor": 3.9,
+              "ask": 3.85,
+              "last": 4.05,
+              "prices": [
+                3.85,
+                3.95
+              ],
+              "labels": {
+                "cost": "Costo",
+                "floor": "Piso de 8%",
+                "ask": "Su oferta",
+                "last": "Última cotización",
+                "ours": "Nuestro"
+              }
+            }
+          }
+        },
+        "credit-collections": {
+          "title": "Crédito y cobranza",
+          "href": "/demo/",
+          "stage": "sales",
+          "headline": "Ningún pedido liberado por encima del límite",
+          "viz": {
+            "kind": "bars",
+            "max": 160000,
+            "unit": "${v}",
+            "rows": [
+              {
+                "label": "Por encima del límite",
+                "before": 151300,
+                "after": 0
+              },
+              {
+                "label": "Pagado antes de liberar",
+                "before": 0,
+                "after": 151300
+              }
+            ]
+          },
+          "outcome": {
+            "label": "Exposición en Pacific Rim",
+            "before": "$371K",
+            "after": "$220K",
+            "worse": "$371K"
+          },
+          "steps": [
+            {
+              "name": "Liberación solicitada",
+              "by": {
+                "name": "Agente de bandeja",
+                "agent": true
+              },
+              "app": "slack"
+            },
+            {
+              "name": "Libro mayor leído",
+              "by": {
+                "name": "Agente de crédito",
+                "agent": true
+              },
+              "app": "bc"
+            },
+            {
+              "name": "Pago solicitado",
+              "by": {
+                "name": "Agente de crédito",
+                "agent": true
+              },
+              "app": "excel"
+            },
+            {
+              "name": "Regla sugerida",
+              "by": {
+                "name": "Ruth Kaplan",
+                "role": "Líder de finanzas"
+              },
+              "app": "outlook"
+            },
+            {
+              "name": "Aprendido",
+              "by": {
+                "name": "Agente de memoria",
+                "agent": true
+              },
+              "app": "powerbi"
+            }
+          ],
+          "app": "slack",
+          "from": {
+            "name": "Tom Becker",
+            "role": "Coordinador de ventas"
+          },
+          "signal": "SO-5231 llevaría a Pacific Rim por encima de su límite",
+          "question": "¿Liberamos el pedido o pedimos el pago primero?",
+          "options": [
+            {
+              "label": "Liberar completo",
+              "note": "$151K por encima del límite",
+              "good": false
+            },
+            {
+              "label": "Pedir $151,300 primero",
+              "note": "De nuevo dentro del límite",
+              "good": true
+            }
+          ],
+          "decider": {
+            "name": "Ruth Kaplan",
+            "role": "Líder de finanzas"
+          },
+          "learned": "Pacific Rim paga más tarde cada mes. Pide el pago primero cuando supere el límite.",
+          "rule": "Pedir primero el pago a Pacific Rim cuando un pedido supere el límite",
+          "action": "Confirmar",
+          "done": "Pago solicitado, pedido retenido",
+          "panel": {
+            "kind": "ledger",
+            "account": "Pacific Rim Foods",
+            "limitLabel": "Límite $220K",
+            "scale": 400000,
+            "limit": 220000,
+            "open": 219700,
+            "order": 151300,
+            "orderLabel": "SO-5231",
+            "paidLabel": "Dentro del límite una vez pagado",
+            "aging": [
+              {
+                "label": "Vigente",
+                "amount": 96400
+              },
+              {
+                "label": "1–30 días",
+                "amount": 71800
+              },
+              {
+                "label": "31–60 días",
+                "amount": 51500,
+                "late": true
+              }
+            ],
+            "lateLabel": "INV-8810, prometida el 13 nov"
+          }
+        },
+        "supplier-orders": {
+          "title": "Pedidos a proveedores",
+          "href": "/workflows/supplier-followups/",
+          "stage": "raw",
+          "headline": "Retrasos resueltos antes de incumplir la fecha de un cliente",
+          "viz": {
+            "kind": "people",
+            "total": 8,
+            "after": 2,
+            "before": "8 personas persiguen esta ronda por correo",
+            "afterLabel": "Una persona envía, una decide"
+          },
+          "outcome": {
+            "label": "Días del retraso a la decisión",
+            "before": "7",
+            "after": "1",
+            "worse": "7"
+          },
+          "steps": [
+            {
+              "name": "Retraso leído",
+              "by": {
+                "name": "Agente de proveedores",
+                "agent": true
+              },
+              "app": "whatsapp"
+            },
+            {
+              "name": "Fecha del cliente encontrada",
+              "by": {
+                "name": "Agente de memoria",
+                "agent": true
+              },
+              "app": "odoo"
+            },
+            {
+              "name": "Planta presionada",
+              "by": {
+                "name": "Agente de proveedores",
+                "agent": true
+              },
+              "app": "sheets"
+            },
+            {
+              "name": "Regla sugerida",
+              "by": {
+                "name": "Tomás Reyes",
+                "role": "Líder de control de proveedores"
+              },
+              "app": "whatsapp"
+            },
+            {
+              "name": "Aprendido",
+              "by": {
+                "name": "Agente de memoria",
+                "agent": true
+              },
+              "app": "odoo"
+            }
+          ],
+          "app": "whatsapp",
+          "from": {
+            "name": "Tran Van Hieu",
+            "role": "Gerente de exportación, Mekong Delta Seafood"
+          },
+          "signal": "La fecha de embarque pasa del 28 nov al 9 dic",
+          "question": "¿Cómo respondemos al retraso?",
+          "options": [
+            {
+              "label": "Cambiar a Guayas Pacific",
+              "note": "$8,400, margen 7.4%",
+              "good": false
+            },
+            {
+              "label": "Presionar a la planta",
+              "note": "$2,160, embarca el 4 dic",
+              "good": true
+            }
+          ],
+          "decider": {
+            "name": "Tomás Reyes",
+            "role": "Líder de control de proveedores"
+          },
+          "learned": "Mekong mantuvo una fecha adelantada en 3 de sus últimos 4 pedidos.",
+          "rule": "Presionar a Mekong antes de ofrecer cambiar de proveedor",
+          "action": "Confirmar",
+          "done": "Planta presionada, nueva fecha solicitada",
+          "panel": {
+            "kind": "sheet",
+            "file": "Mekong open POs, week 47.xlsx",
+            "columns": [
+              "PO",
+              "Artículo",
+              "Cajas",
+              "Embarca"
+            ],
+            "customerColumn": "Fecha del cliente",
+            "was": "28 nov",
+            "dates": [
+              "2 dic",
+              "4 dic"
+            ],
+            "rows": [
+              {
+                "cells": [
+                  "PO-24128",
+                  "PUD 31/40",
+                  "1,800"
+                ],
+                "date": "21 nov",
+                "customer": "18 dic"
+              },
+              {
+                "cells": [
+                  "PO-24131",
+                  "PUD 26/30",
+                  "2,400"
+                ],
+                "date": "9 dic",
+                "customer": "Harborline, 30 dic",
+                "changed": true
+              },
+              {
+                "cells": [
+                  "PO-24135",
+                  "HOSO 16/20",
+                  "900"
+                ],
+                "date": "12 dic",
+                "customer": "9 ene"
+              }
+            ]
+          }
+        },
+        "container-tracking": {
+          "title": "Seguimiento de contenedores",
+          "href": "/demo/",
+          "stage": "logistics",
+          "headline": "Cada contenedor seguido hasta su llegada",
+          "outcome": {
+            "label": "Días antes de que Ventas se entere de un retraso",
+            "before": "4",
+            "after": "0",
+            "worse": "4"
+          },
+          "steps": [
+            {
+              "name": "Naviera leída",
+              "by": {
+                "name": "Agente de seguimiento",
+                "agent": true
+              },
+              "app": "cma"
+            },
+            {
+              "name": "Pedido encontrado",
+              "by": {
+                "name": "Agente de memoria",
+                "agent": true
+              },
+              "app": "sap"
+            },
+            {
+              "name": "Comprador avisado",
+              "by": {
+                "name": "Agente de seguimiento",
+                "agent": true
+              },
+              "app": "outlook"
+            },
+            {
+              "name": "Regla sugerida",
+              "by": {
+                "name": "Priya Nair",
+                "role": "Líder de logística"
+              },
+              "app": "outlook"
+            },
+            {
+              "name": "Aprendido",
+              "by": {
+                "name": "Agente de memoria",
+                "agent": true
+              },
+              "app": "powerbi"
+            }
+          ],
+          "app": "cma",
+          "from": {
+            "name": "CMA CGM",
+            "role": "Naviera"
+          },
+          "signal": "ETA 6 días más tarde: previsto 9 dic, ahora 15 dic",
+          "question": "¿Avisamos a Harborline ya o esperamos a la naviera?",
+          "options": [
+            {
+              "label": "Esperar a la naviera",
+              "note": "Ventas se entera en 4 días",
+              "good": false
+            },
+            {
+              "label": "Enviar a Karen Liu la nueva fecha",
+              "note": "Ventas se entera hoy",
+              "good": true
+            }
+          ],
+          "decider": {
+            "name": "Priya Nair",
+            "role": "Líder de logística"
+          },
+          "learned": "Las conexiones en Colombo en esta ruta se retrasan en noviembre. Avisar al cargar.",
+          "rule": "Avisar a Ventas al cargar en las conexiones de Colombo en noviembre",
+          "viz": {
+            "kind": "journey",
+            "carrier": "CMA CGM",
+            "logo": "/logos/cma-cgm.png",
+            "ref": "AMCU9339472",
+            "day": 19,
+            "days": 52,
+            "here": 1,
+            "stops": [
+              {
+                "port": "Visakhapatnam",
+                "code": "INVTZ",
+                "time": "Zarpó el 3 nov",
+                "vessel": "SM MANALI"
+              },
+              {
+                "port": "Colombo",
+                "code": "LKCMB",
+                "time": "Llegó el 7 nov",
+                "vessel": "CMA CGM MAUPASSANT"
+              },
+              {
+                "port": "New York",
+                "code": "USNYC",
+                "time": "Llega el 15 dic"
+              }
+            ],
+            "slip": "ETA 6 días más tarde: previsto 9 dic, ahora 15 dic",
+            "fixed": "Karen Liu tiene la fecha del 15 dic"
+          },
+          "action": "Confirmar",
+          "done": "Se informó la nueva fecha a Karen Liu",
+          "panel": {
+            "kind": "feed",
+            "ref": "AMCU9339472",
+            "carrier": "CMA CGM",
+            "ports": [
+              {
+                "name": "Visakhapatnam",
+                "note": "Cargado el 3 nov",
+                "at": [
+                  83.3,
+                  17.7
+                ],
+                "state": "done"
+              },
+              {
+                "name": "Colombo",
+                "note": "Desde el 7 nov",
+                "at": [
+                  79.86,
+                  6.93
+                ],
+                "state": "here"
+              },
+              {
+                "name": "New York",
+                "note": "ETA 15 dic",
+                "at": [
+                  -74.0,
+                  40.7
+                ],
+                "state": "ahead"
+              }
+            ],
+            "path": [
+              [
+                83.3,
+                17.7
+              ],
+              [
+                82.2,
+                12.5
+              ],
+              [
+                79.86,
+                6.93
+              ],
+              [
+                72,
+                8
+              ],
+              [
+                58,
+                12.8
+              ],
+              [
+                45,
+                12.2
+              ],
+              [
+                43.4,
+                12.6
+              ],
+              [
+                38.5,
+                19.5
+              ],
+              [
+                34,
+                27
+              ],
+              [
+                32.55,
+                29.95
+              ],
+              [
+                32.3,
+                31.3
+              ],
+              [
+                25,
+                34
+              ],
+              [
+                15,
+                36.5
+              ],
+              [
+                5,
+                37.5
+              ],
+              [
+                -5.6,
+                35.95
+              ],
+              [
+                -20,
+                37
+              ],
+              [
+                -45,
+                40
+              ],
+              [
+                -74.0,
+                40.7
+              ]
+            ],
+            "sailed": 2,
+            "alert": {
+              "date": "Hoy",
+              "text": "CMA CGM MAUPASSANT zarpa el 13 nov. ETA Nueva York 15 dic, antes 9 dic"
+            },
+            "order": {
+              "id": "SO-5240",
+              "note": "Harborline, vence el 12 dic",
+              "late": "3 días de retraso",
+              "told": "Karen tiene el 15 dic"
+            },
+            "to": "Para Karen Liu, Harborline",
+            "draft": "Karen, AMCU9339472 ahora llega a Nueva York el 15 dic, no el 9 dic. Está esperando su conexión en Colombo. Confirmaremos cuando zarpe.",
+            "quiet": "Sin mensaje. La próxima novedad de la naviera es en 4 días."
+          }
+        },
+        "document-packs": {
+          "title": "Paquetes de documentos",
+          "href": "/workflows/shipment-documents/",
+          "stage": "exports",
+          "headline": "Los documentos de cada contenedor, en regla antes de llegar al agente aduanal",
+          "viz": {
+            "kind": "checks",
+            "items": [
+              {
+                "label": "Factura",
+                "state": "diff",
+                "fixed": true
+              },
+              {
+                "label": "Lista de empaque",
+                "state": "diff",
+                "fixed": true
+              },
+              {
+                "label": "Conocimiento de embarque",
+                "state": "ok"
+              },
+              {
+                "label": "Certificado sanitario",
+                "state": "diff",
+                "fixed": true
+              },
+              {
+                "label": "Certificado de origen",
+                "state": "ok"
+              },
+              {
+                "label": "Hoja de trabajo ISF",
+                "state": "miss",
+                "fixed": true
+              },
+              {
+                "label": "Seguro",
+                "state": "ok"
+              },
+              {
+                "label": "Aviso de llegada",
+                "state": "miss"
+              }
+            ]
+          },
+          "outcome": {
+            "label": "Contenedores retenidos por documentos este mes",
+            "before": "1",
+            "after": "0",
+            "worse": "1"
+          },
+          "steps": [
+            {
+              "name": "Paquete recibido",
+              "by": {
+                "name": "Agente de bandeja",
+                "agent": true
+              },
+              "app": "outlook"
+            },
+            {
+              "name": "Verificado contra la PO",
+              "by": {
+                "name": "Agente de documentos",
+                "agent": true
+              },
+              "app": "pdf"
+            },
+            {
+              "name": "Corrección solicitada",
+              "by": {
+                "name": "Agente de documentos",
+                "agent": true
+              },
+              "app": "outlook"
+            },
+            {
+              "name": "Regla sugerida",
+              "by": {
+                "name": "Daniel Ortiz",
+                "role": "Líder de documentación"
+              },
+              "app": "pdf"
+            },
+            {
+              "name": "Aprendido",
+              "by": {
+                "name": "Agente de memoria",
+                "agent": true
+              },
+              "app": "sap"
+            }
+          ],
+          "app": "outlook",
+          "from": {
+            "name": "Nguyen Thi Lan",
+            "role": "Documentos de exportación, Mekong Delta Seafood"
+          },
+          "signal": "Factura a $7.95/kg, el pedido dice $7.85/kg",
+          "question": "¿Aceptamos la factura o nos atenemos al precio del pedido?",
+          "options": [
+            {
+              "label": "Aceptar tal cual",
+              "note": "$1,920 por encima del pedido",
+              "good": false
+            },
+            {
+              "label": "Usar el precio del pedido",
+              "note": "El proveedor la reemite hoy",
+              "good": true
+            }
+          ],
+          "decider": {
+            "name": "Daniel Ortiz",
+            "role": "Líder de documentación"
+          },
+          "learned": "Las listas de empaque de Mekong salen cortas de cajas. Cuéntalas antes de liberar.",
+          "rule": "Contar las cajas de Mekong contra la lista de empaque antes de liberar",
+          "action": "Confirmar",
+          "done": "Se pidió al proveedor reemitir al precio del pedido",
+          "panel": {
+            "kind": "compare",
+            "docs": [
+              "Factura INV-7731",
+              "PO-24117"
+            ],
+            "icons": [
+              "pdf",
+              "sap"
+            ],
+            "rows": [
+              {
+                "field": "Producto",
+                "a": "PUD 26/30",
+                "b": "PUD 26/30"
+              },
+              {
+                "field": "Peso neto",
+                "a": "19,200 kg",
+                "b": "19,200 kg"
+              },
+              {
+                "field": "Cajas",
+                "a": "1,920",
+                "b": "1,920"
+              },
+              {
+                "field": "Precio unitario",
+                "a": "$7.95/kg",
+                "b": "$7.85/kg",
+                "fixed": "$7.85/kg"
+              },
+              {
+                "field": "Total",
+                "a": "$152,640",
+                "b": "$150,720",
+                "fixed": "$150,720"
+              }
+            ]
+          }
+        },
+        "customs-release": {
+          "title": "Liberación aduanal",
+          "href": "/demo/",
+          "stage": "destination",
+          "headline": "Cada contenedor despachado, arancel verificado",
+          "viz": {
+            "kind": "stages",
+            "stages": [
+              "Llegó",
+              "Expediente del agente",
+              "Arancel verificado",
+              "Liberado"
+            ],
+            "before": 2,
+            "after": 3,
+            "late": 2
+          },
+          "outcome": {
+            "label": "Depósito de aranceles en esta declaración",
+            "before": "$41,200",
+            "after": "$7,330",
+            "worse": "$41,200"
+          },
+          "steps": [
+            {
+              "name": "Declaración presentada",
+              "by": {
+                "name": "Agente de bandeja",
+                "agent": true
+              },
+              "app": "outlook"
+            },
+            {
+              "name": "Tabla de aranceles verificada",
+              "by": {
+                "name": "Agente de aranceles",
+                "agent": true
+              },
+              "app": "pdf"
+            },
+            {
+              "name": "Consulta enviada",
+              "by": {
+                "name": "Agente de aranceles",
+                "agent": true
+              },
+              "app": "excel"
+            },
+            {
+              "name": "Regla sugerida",
+              "by": {
+                "name": "Ruth Kaplan",
+                "role": "Líder de finanzas"
+              },
+              "app": "outlook"
+            },
+            {
+              "name": "Aprendido",
+              "by": {
+                "name": "Agente de memoria",
+                "agent": true
+              },
+              "app": "bc"
+            }
+          ],
+          "app": "outlook",
+          "from": {
+            "name": "Greg Sato",
+            "role": "Redactor de declaraciones, Pacific Crest Customs Brokers"
+          },
+          "signal": "Depósito antidumping presentado al 25.76%",
+          "question": "¿Aceptamos el depósito o consultamos al agente aduanal?",
+          "options": [
+            {
+              "label": "Aceptar 25.76%",
+              "note": "$33,870 más de lo presupuestado",
+              "good": false
+            },
+            {
+              "label": "Consultar al agente aduanal",
+              "note": "La tasa de Mekong es 4.58%",
+              "good": true
+            }
+          ],
+          "decider": {
+            "name": "Ruth Kaplan",
+            "role": "Líder de finanzas"
+          },
+          "learned": "Mekong tiene su propia tasa. Verifica cada declaración de Mekong contra 4.58%.",
+          "rule": "Verificar cada declaración de Mekong contra la tasa de 4.58%",
+          "action": "Enviar consulta",
+          "done": "Consulta enviada al agente aduanal",
+          "panel": {
+            "kind": "entry",
+            "title": "Resumen de la declaración, CBP 7501",
+            "fields": [
+              {
+                "label": "Contenedor",
+                "value": "MSKU7745301"
+              },
+              {
+                "label": "Puerto",
+                "value": "Long Beach"
+              },
+              {
+                "label": "HTS",
+                "value": "0306.17.0041"
+              },
+              {
+                "label": "Valor declarado",
+                "value": "$160,000"
+              }
+            ],
+            "rateLabel": "Tasa antidumping",
+            "rates": [
+              "25.76%",
+              "4.58%"
+            ],
+            "depositLabel": "Depósito",
+            "deposits": [
+              "$41,200",
+              "$7,330"
+            ],
+            "reference": "Mekong Delta Seafood tiene su propia tasa, 4.58%.",
+            "referenceNote": "El agente aduanal presentó la tasa de los demás."
+          }
+        },
+        "free-days": {
+          "title": "Días libres",
+          "href": "/demo/",
+          "stage": "destination",
+          "headline": "Contenedores retirados dentro de sus días libres",
+          "viz": {
+            "kind": "bars",
+            "max": 1000,
+            "unit": "${v}",
+            "rows": [
+              {
+                "label": "Sobreestadía",
+                "before": 1000,
+                "after": 0
+              },
+              {
+                "label": "Camión prioritario",
+                "before": 0,
+                "after": 350
+              }
+            ]
+          },
+          "outcome": {
+            "label": "Sobreestadía en este contenedor",
+            "before": "$1,000",
+            "after": "$0",
+            "worse": "$1,000"
+          },
+          "steps": [
+            {
+              "name": "Liberado",
+              "by": {
+                "name": "Agente de bandeja",
+                "agent": true
+              },
+              "app": "outlook"
+            },
+            {
+              "name": "Días libres contados",
+              "by": {
+                "name": "Agente de patio",
+                "agent": true
+              },
+              "app": "excel"
+            },
+            {
+              "name": "Camión reservado",
+              "by": {
+                "name": "Agente de patio",
+                "agent": true
+              },
+              "app": "whatsapp"
+            },
+            {
+              "name": "Regla sugerida",
+              "by": {
+                "name": "Priya Nair",
+                "role": "Líder de logística"
+              },
+              "app": "whatsapp"
+            },
+            {
+              "name": "Aprendido",
+              "by": {
+                "name": "Agente de memoria",
+                "agent": true
+              },
+              "app": "powerbi"
+            }
+          ],
+          "app": "outlook",
+          "from": {
+            "name": "Pier 400",
+            "role": "Terminal"
+          },
+          "signal": "Hoy es el último día libre",
+          "question": "¿Mantenemos el turno habitual o pagamos la prioridad?",
+          "options": [
+            {
+              "label": "Turno habitual, 19 nov",
+              "note": "2 días tarde, $1,000",
+              "good": false
+            },
+            {
+              "label": "Prioridad hoy 15:00",
+              "note": "$350 adicionales",
+              "good": true
+            }
+          ],
+          "decider": {
+            "name": "Priya Nair",
+            "role": "Líder de logística"
+          },
+          "learned": "Los conteos de la terminal y del contrato difieren. Aplica la fecha más temprana.",
+          "rule": "Contar los días libres desde la más temprana entre el conteo de la terminal y el del contrato",
+          "action": "Reservar",
+          "done": "Camión prioritario reservado, 15:00 de hoy",
+          "panel": {
+            "kind": "slots",
+            "box": "TCLU9920155",
+            "terminal": "Pier 400, Los Ángeles",
+            "status": "Liberado 12:40",
+            "clock": "6h 20m",
+            "clockLabel": "de tiempo libre restante",
+            "slots": [
+              {
+                "carrier": "Priority Drayage",
+                "time": "Hoy 15:00",
+                "day": 5,
+                "option": 1
+              },
+              {
+                "carrier": "Harbor Reefer",
+                "time": "19 nov 08:00",
+                "day": 6,
+                "option": 0
+              }
+            ],
+            "days": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20"
+            ],
+            "month": "nov",
+            "free": 5,
+            "today": 5,
+            "freeLabel": "Libre",
+            "chargeLabel": "$500 al día"
+          }
+        },
+        "payments": {
+          "title": "Pagos y deducciones",
+          "href": "/demo/",
+          "stage": "finance",
+          "headline": "Cada pago conciliado, cada pago corto resuelto",
+          "viz": {
+            "kind": "bars",
+            "max": 1840,
+            "unit": "${v}",
+            "rows": [
+              {
+                "label": "Cajas faltantes",
+                "before": 1060,
+                "after": 0
+              },
+              {
+                "label": "Cargo por temperatura",
+                "before": 780,
+                "after": 780
+              }
+            ]
+          },
+          "outcome": {
+            "label": "Recuperado de este pago corto",
+            "before": "$0",
+            "after": "$1,060",
+            "worse": "$0"
+          },
+          "steps": [
+            {
+              "name": "Pago recibido",
+              "by": {
+                "name": "Agente de caja",
+                "agent": true
+              },
+              "app": "bc"
+            },
+            {
+              "name": "Comprobante encontrado",
+              "by": {
+                "name": "Agente de memoria",
+                "agent": true
+              },
+              "app": "pdf"
+            },
+            {
+              "name": "Respuesta enviada",
+              "by": {
+                "name": "Agente de caja",
+                "agent": true
+              },
+              "app": "outlook"
+            },
+            {
+              "name": "Regla sugerida",
+              "by": {
+                "name": "Ruth Kaplan",
+                "role": "Líder de finanzas"
+              },
+              "app": "bc"
+            },
+            {
+              "name": "Aprendido",
+              "by": {
+                "name": "Agente de memoria",
+                "agent": true
+              },
+              "app": "powerbi"
+            }
+          ],
+          "app": "outlook",
+          "from": {
+            "name": "Harborline Foods",
+            "role": "Cuentas por pagar"
+          },
+          "signal": "Pagó $1,840 de menos: 20 cajas y un cargo por temperatura",
+          "question": "¿Aceptamos la deducción o la resolvemos línea por línea?",
+          "options": [
+            {
+              "label": "Aceptar los $1,840 completos",
+              "note": "El receptor firmó sin observaciones",
+              "good": false
+            },
+            {
+              "label": "Rechazar el faltante, aceptar el cargo",
+              "note": "$1,060 recuperados",
+              "good": true
+            }
+          ],
+          "decider": {
+            "name": "Ruth Kaplan",
+            "role": "Líder de finanzas"
+          },
+          "learned": "Los receptores de Harborline firman sin observaciones y luego reclaman faltantes. Verifica primero el conteo firmado.",
+          "rule": "Verificar primero el conteo firmado en las deducciones de Harborline",
+          "action": "Enviar respuesta",
+          "done": "Respuesta enviada: faltante rechazado, cargo aceptado",
+          "panel": {
+            "kind": "remit",
+            "header": "Aviso de remesa, Harborline Foods",
+            "billedLabel": "Facturado, INV-9012",
+            "billed": "$43,800",
+            "paidLabel": "Pagado",
+            "paid": "$41,960",
+            "lines": [
+              {
+                "label": "Faltan 20 cajas",
+                "amount": "−$1,060",
+                "proof": "POD firmado: 380 de 380",
+                "holds": false
+              },
+              {
+                "label": "Cargo por temperatura",
+                "amount": "−$780",
+                "proof": "Registro de temp.: 2h por encima de −18°C",
+                "holds": true
+              }
+            ],
+            "results": [
+              "$1,840 cancelados",
+              "$1,060 reclamados, $780 aceptados"
+            ]
+          }
+        }
+      },
+      "ctaDemo": "Míralo en una demo",
+      "spine": {
+        "sales": "Ventas",
+        "raw": "Materia prima",
+        "packaging": "Empaque",
+        "production": "Producción",
+        "qa": "Aseguramiento y control de calidad",
+        "cold": "Cámara frigorífica",
+        "logistics": "Logística",
+        "exports": "Exportaciones",
+        "destination": "Destino",
+        "finance": "Finanzas"
+      },
+      "stepsAria": "Pasos de este flujo de trabajo. Elige uno para verlo.",
+      "replay": "Reproducir los pasos de nuevo",
+      "acted": "Hecho por ubik, dentro de tus límites",
+      "flagged": "Señalado a",
+      "rule": "Regla sugerida",
+      "accept": "Aceptar",
+      "dismiss": "Descartar",
+      "accepted": "Regla añadida",
+      "dismissed": "Descartado",
+      "agents": "agentes en paralelo"
+    }
+  },
+  "pricing": {
+    "seo": {
+      "title": "Precios | ubik",
+      "description": "ubik se cobra por flujo de trabajo, no por persona, sin límite de usuarios ni de tokens. El primer flujo funciona con tu equipo durante 30 días, gratis."
+    },
+    "badge": "Precios",
+    "titleLead": "Los mejores modelos,",
+    "titleEmphasis": "sin el contador corriendo",
+    "lede": "Enviamos cada paso al modelo de frontera que puede resolverlo y pagamos los tokens, así que tu factura es igual en una semana tranquila que en una intensa.",
+    "teammate": {
+      "connectors": "Conectores",
+      "connectorsMore": "y más de 100 · MCP, API y CLI próximamente"
+    },
+    "enterprise": {
+      "name": "Enterprise",
+      "price": "A medida",
+      "summary": "Plataforma más flujos de trabajo, cada uno con su precio. Resúmenes de decisión para quienes firman.",
+      "features": [
+        "Varios flujos de trabajo",
+        "Lógica de decisión a medida sobre tu propio grafo de contexto: cada decisión, excepción y precedente, reutilizados",
+        "Motor de políticas y registro de auditoría",
+        "Un experto en comercio y un ingeniero de producto en tu cuenta"
+      ],
+      "cta": "Habla con nosotros"
+    },
+    "apps": {
+      "title": "ubik vive donde está tu trabajo",
+      "soon": "Pronto",
+      "privacy": [
+        "Grabadora local",
+        "Puente de contexto de escritorio",
+        "Archivos cifrados",
+        "Credenciales en el dispositivo"
+      ]
+    },
+    "faq": {
+      "title": "Preguntas sobre precios",
+      "items": [
+        {
+          "q": "¿Cuánto cuesta ubik?",
+          "a": [
+            "Por flujo de trabajo, no por persona, sin límites de uso, tokens ni usuarios. Cada flujo se cotiza una vez definido su alcance con tu equipo."
+          ]
+        },
+        {
+          "q": "¿Hay prueba gratuita?",
+          "a": [
+            "Sí. Tu primer flujo de trabajo funciona 30 días, gratis, con tus propios pedidos, documentos y proveedores."
+          ]
+        },
+        {
+          "q": "¿Qué cuenta como flujo de trabajo?",
+          "a": [
+            "Una tarea repetible con una entrada, una verificación y los límites que fija tu equipo: seguimiento a proveedores, documentos de exportación, seguimiento de embalajes o conciliación de rendimientos."
+          ]
+        },
+        {
+          "q": "¿Qué incluye un flujo de trabajo?",
+          "a": [
+            "El espacio de trabajo completo para todo tu equipo: la app móvil para la planta, entrada por correo y WhatsApp, memoria de la organización, conectores para tu ERP, CRM y más de 100 apps, y un registro de auditoría de cada cambio."
+          ]
+        },
+        {
+          "q": "¿Cobran por el uso de IA?",
+          "a": [
+            "No. ubik elige el modelo para cada paso y paga los tokens, así que tu factura es igual en una semana tranquila que en una ocupada."
+          ]
+        },
+        {
+          "q": "¿Por qué no por usuario?",
+          "a": [
+            "Porque la planta debería usarlo. Un supervisor de empaque sin correo electrónico entra con su número de teléfono, sin costo adicional."
+          ]
+        },
+        {
+          "q": "¿Necesito consultores para ponerlo en marcha?",
+          "a": [
+            "No. Un experto en comercio y un ingeniero de producto trabajan en tu cuenta, incluidos, y el flujo se adapta al ERP y a los buzones que ya usas."
+          ]
+        },
+        {
+          "q": "¿Qué pasa después del primer flujo de trabajo?",
+          "a": [
+            "Añades más, cada uno con su propio precio. Comparten un solo registro de las decisiones, excepciones y precedentes de tu equipo."
+          ]
+        },
+        {
+          "q": "¿Qué datos llegan a los modelos de IA?",
+          "a": [
+            "Solo lo que un paso necesita para planificar o redactar. Precios de proveedores, márgenes, nombres de clientes y credenciales se quedan en la capa de contexto propia de ubik, y tus datos nunca entrenan modelos de terceros."
+          ]
+        },
+        {
+          "q": "¿Cómo se protegen las credenciales y los archivos?",
+          "a": [
+            "Las credenciales se quedan en tu dispositivo y los archivos van cifrados. Cada cambio queda registrado y hay una auditoría SOC 2 Type II en curso."
+          ]
+        }
+      ]
+    },
+    "start": {
+      "name": "Haz de ubik tu empleado favorito",
+      "price": "Gratis durante 30 días",
+      "summary": "ubik no tiene límites de uso, tokens ni usuarios, porque trabajar 24x7 no debería traer letra chica",
+      "cta": "Solicitar demo",
+      "features": [
+        "Define los resultados, metas y métricas de los que se encarga ubik",
+        "Corre en nuestra nube, en tus servidores o con inferencia local, o una mezcla de ellos",
+        "Tus mejores personas gobiernan los ciclos de los agentes, no los construyen, operan ni mantienen",
+        "Sin precios abusivos ni dependencia del proveedor: migra con un clic"
+      ]
+    }
+  },
+  "learn": {
+    "documents": {
+      "eyebrow": "Verificación de documentos",
+      "title": "Cada documento, en cada versión, verificado",
+      "lede": "Los proveedores reenvían el mismo documento como PDF, fotos, hojas de cálculo y archivos ZIP. ubik lee cada versión, conserva la última y la contrasta con el pedido.",
+      "grid": {
+        "documents": [
+          "Orden de compra",
+          "Factura proforma",
+          "Contrato de venta",
+          "Carta de crédito",
+          "Factura comercial",
+          "Lista de empaque",
+          "Conocimiento de embarque",
+          "Sea waybill",
+          "Reserva",
+          "Instrucciones de embarque",
+          "VGM",
+          "Certificado de origen",
+          "Certificado sanitario",
+          "Certificado de captura",
+          "Certificado fitosanitario",
+          "Fumigación",
+          "Seguro",
+          "Informe de inspección",
+          "Informe de laboratorio",
+          "Certificado de peso",
+          "Declaración de exportación",
+          "Declaración de importación",
+          "Declaración ISF",
+          "Aviso de llegada",
+          "Orden de entrega",
+          "Factura de flete",
+          "Nota de débito",
+          "Nota de crédito",
+          "Giro bancario",
+          "Aviso de pago",
+          "Reclamo de calidad",
+          "Registro de temperatura",
+          "Liberación de contenedor",
+          "Pase de salida",
+          "Recibo de almacén",
+          "Certificado de análisis"
+        ],
+        "flags": [
+          {
+            "index": 5,
+            "text": "Lista de empaque: el peso neto difiere de la factura comercial"
+          },
+          {
+            "index": 12,
+            "text": "Certificado sanitario: falta el número de lote en el conocimiento de embarque"
+          }
+        ],
+        "count": "{{docs}} documentos · {{versions}} versiones",
+        "review": "{{flags}} enviados a revisión",
+        "reading": "Leyendo {{name}}",
+        "kept": "Conservado {{name}} · versión anterior enlazada como evidencia",
+        "done": "Los {{docs}} documentos verificados contra PO-2481"
+      }
+    },
+    "apps": {
+      "eyebrow": "Apps conectadas",
+      "title": "Un solo registro, venga del sistema que venga",
+      "lede": "ubik se conecta al correo, el chat, el ERP y los archivos que tu equipo ya usa. Cuando no coinciden, elige un registro según una regla que tú defines y conserva el resto como evidencia.",
+      "groups": [
+        "Correo y chat",
+        "ERP y contabilidad",
+        "Archivos y hojas",
+        "Navieras y portales"
+      ],
+      "commonLabel": "La memoria que todo equipo comercial acaba necesitando",
+      "nodeLabel": "Memoria",
+      "ruleLabel": "Regla",
+      "selected": "Elegido",
+      "evidence": "Evidencia",
+      "linkedLabel": "Vinculado a",
+      "nodes": [
+        {
+          "id": "bl",
+          "name": "Conocimiento de embarque",
+          "ref": "PO-2481",
+          "rule": "La última copia del transitario prevalece sobre las entradas manuales.",
+          "sources": [
+            {
+              "app": "Zoho Books",
+              "value": "MSK-2841 · borrador",
+              "time": "Mar 09:12"
+            },
+            {
+              "app": "Gmail · transitario",
+              "value": "MSK-2841 · OBL v3",
+              "time": "Mar 11:40"
+            },
+            {
+              "app": "Google Sheets",
+              "value": "MSK-2814",
+              "time": "Lun 18:05"
+            }
+          ],
+          "pick": 1,
+          "note": "La hoja tiene MSK-2814. Se avisó al responsable de la hoja.",
+          "links": [
+            "PO-2481",
+            "SO-1182",
+            "INV-2481"
+          ]
+        },
+        {
+          "id": "eta",
+          "name": "Fecha de llegada",
+          "ref": "MSK-2841",
+          "rule": "El último aviso de la naviera prevalece sobre la reserva.",
+          "sources": [
+            {
+              "app": "Gmail · reserva",
+              "value": "9 nov",
+              "time": "Vie 16:20"
+            },
+            {
+              "app": "WhatsApp · agente",
+              "value": "“10 u 11 nov”",
+              "time": "Mar 08:02"
+            },
+            {
+              "app": "Maersk",
+              "value": "12 nov",
+              "time": "Mié 07:30"
+            }
+          ],
+          "pick": 2,
+          "note": "El comprador esperaba el 10 nov. Se envió la fecha revisada.",
+          "links": [
+            "MSK-2841",
+            "SO-1182",
+            "Comprador B-204"
+          ]
+        },
+        {
+          "id": "price",
+          "name": "Precio acordado",
+          "ref": "SO-1182",
+          "rule": "El contrato firmado prevalece sobre el chat.",
+          "sources": [
+            {
+              "app": "WhatsApp · comprador",
+              "value": "¿USD 7.60/kg ok?",
+              "time": "Lun 21:14"
+            },
+            {
+              "app": "DocuSign",
+              "value": "USD 7.80/kg",
+              "time": "Mar 10:05"
+            },
+            {
+              "app": "Zoho Books",
+              "value": "USD 7.80/kg",
+              "time": "Mar 10:31"
+            }
+          ],
+          "pick": 1,
+          "note": "La contraoferta por chat nunca se confirmó. Se dejó fuera de la factura.",
+          "links": [
+            "SO-1182",
+            "INV-2481",
+            "Contrato C-77"
+          ]
+        }
+      ],
+      "common": [
+        "Conocimiento de embarque",
+        "Fecha de llegada",
+        "Precio acordado",
+        "Arte aprobado",
+        "Especificación del comprador",
+        "Certificado de lote",
+        "Condiciones de pago",
+        "Número de contenedor"
+      ]
+    },
+    "seo": {
+      "title": "Cómo funciona ubik | Sistema operativo que se mejora solo para el comercio de alimentos",
+      "description": "Cómo ubik lee tu correo, WhatsApp, ERP y documentos, señala lo que cambió y da el siguiente paso dentro de los límites que fija tu equipo."
+    },
+    "eyebrow": "Plataforma",
+    "title": "Cómo funciona ubik",
+    "lede": "Tus sistemas guardan los registros. ubik los lee en conjunto, señala lo que cambió y da el siguiente paso. Tu equipo fija los límites y ubik muestra lo que necesita a una persona.",
+    "pace": {
+      "title": "Cinco tareas, tal como corren en el producto",
+      "lede": "Elige una para verla."
+    },
+    "access": {
+      "eyebrow": "Acceso y responsabilidad",
+      "title": "Qué lee, redacta y escribe ubik",
+      "items": [
+        {
+          "label": "Lee",
+          "copy": "Buzones aprobados, WhatsApp, carpetas, archivos y registros del ERP o CRM, limitados al flujo de trabajo."
+        },
+        {
+          "label": "Redacta",
+          "copy": "Respuestas, solicitudes, resúmenes, tareas y asientos listos para el ERP, cada uno con los registros que lo sustentan."
+        },
+        {
+          "label": "Escribe",
+          "copy": "Dentro de los límites que fija tu equipo. Cada escritura queda registrada con su origen, responsable y hora."
+        }
+      ],
+      "failTitle": "Cuando faltan datos o están desactualizados",
+      "fail": [
+        "ubik se detiene y pregunta cuando falta un dato.",
+        "Si cambia su fuente antes de que ubik actúe, el borrador se actualiza.",
+        "Si falla un envío, el borrador se conserva para reintentarlo."
+      ]
+    },
+    "workflowsTitle": "Míralo en un trabajo real",
+    "cta": "Revisa tu primer flujo de trabajo",
+    "layers": {
+      "title": "Una fecha que se retrasa, a través de cada capa",
+      "case": "PO-2481 · el proveedor mueve el ETD del 14 nov al 18 nov",
+      "aria": "Capas de ubik",
+      "items": {
+        "workspace": {
+          "name": "Espacio de trabajo",
+          "line": "Donde las personas fijan los límites"
+        },
+        "teammates": {
+          "name": "Compañeros",
+          "line": "Un agente por flujo de trabajo"
+        },
+        "apps": {
+          "name": "Apps",
+          "line": "Las herramientas que ya usas"
+        },
+        "harness": {
+          "name": "Harness",
+          "line": "Siempre activo, con memoria"
+        },
+        "models": {
+          "name": "Modelos",
+          "line": "El adecuado para cada paso"
+        }
+      },
+      "workspace": {
+        "title": "Promesa al comprador en riesgo",
+        "detail": "A Harbour Foods se le prometió el 20 nov. El contenedor ahora llega el 18 nov y se despacha en 2 a 3 días.",
+        "draft": "Nota a Harbour Foods",
+        "decides": "Señalado a",
+        "decider": "Líder de planificación",
+        "copied": "En copia",
+        "copiedWho": "Ventas",
+        "sent": "Enviado por ubik",
+        "flag": "Te lo señaló a ti"
+      },
+      "teammates": {
+        "steps": [
+          "Leyó la respuesta del proveedor",
+          "La asoció con PO-2481",
+          "Verificó MSK-2841 con la naviera",
+          "La comparó con la promesa al comprador",
+          "Redactó la nota al comprador"
+        ]
+      },
+      "apps": {
+        "rows": [
+          {
+            "logo": "gmail",
+            "label": "Gmail",
+            "what": "Respuesta del proveedor leída"
+          },
+          {
+            "logo": "excel",
+            "label": "Excel",
+            "what": "Hoja de trabajo en curso leída"
+          },
+          {
+            "logo": "zoho",
+            "label": "Zoho",
+            "what": "PO-2481 y el pedido del comprador"
+          },
+          {
+            "logo": "outlook",
+            "label": "Outlook",
+            "what": "Nota al comprador, enviada"
+          }
+        ]
+      },
+      "harness": {
+        "chain": [
+          "PO-2481",
+          "MSK-2841",
+          "ETA 18 nov",
+          "Promesa al comprador 20 nov"
+        ],
+        "was": "ETD 14 nov",
+        "wasWhen": "registrado el 2 nov",
+        "now": "ETD 18 nov",
+        "nowWhen": "registrado el 9 nov",
+        "next": "Próxima verificación con la naviera",
+        "nextTime": "18:00"
+      },
+      "models": {
+        "rows": [
+          {
+            "step": "¿De qué correo se trata?",
+            "by": "Modelo pequeño"
+          },
+          {
+            "step": "Leer la hoja del proveedor",
+            "by": "Modelo de visión"
+          },
+          {
+            "step": "Verificación de fechas y cantidades",
+            "by": "Reglas, no un modelo"
+          },
+          {
+            "step": "La nota al comprador",
+            "by": "Modelo de lenguaje, dentro de tus límites"
+          }
+        ]
+      },
+      "loop": {
+        "label": "Cada corrección vuelve",
+        "copy": "La última vez, tu planificador le permitió a Harbour Foods 2 días. Este retraso es de 4, así que ubik te lo señala."
+      }
+    },
+    "compareLink": "Cómo se compara ubik con otro software para el comercio de alimentos"
+  },
+  "workflows": {
+    "seo": {
+      "title": "Flujos de trabajo | ubik, el sistema operativo para el comercio de alimentos",
+      "description": "Novedades de proveedores, verificación de documentos, embarques de exportación, reposición, producción y empaque: los flujos de trabajo que ubik ejecuta hoy para importadores y exportadores de alimentos."
+    },
+    "eyebrow": "Flujos de trabajo",
+    "title": "Flujos de trabajo que ya corren en el producto",
+    "lede": "Cada uno parte del correo, la hoja o el registro del ERP que tu equipo ya recibe, y termina con el siguiente paso hecho, o señalado a una persona cuando hace falta una.",
+    "labels": {
+      "all": "Todos los flujos de trabajo",
+      "steps": "Cómo funciona",
+      "outputs": "Qué recibe tu equipo",
+      "related": "Otros flujos de trabajo",
+      "open": "Abrir flujo de trabajo",
+      "seeWorkflow": "Ver el flujo de trabajo",
+      "connects": "Se conecta con",
+      "more": "+{{n}} más",
+      "moreNote": "también están al alcance, desde el mismo chat.",
+      "faq": "Preguntas que hacen los equipos"
+    },
+    "items": {
+      "supplier-followups": {
+        "name": "Novedades de proveedores",
+        "audience": "Compras y operaciones de importación",
+        "seoTitle": "Seguimiento a proveedores para importadores: actualizaciones semanales de ETD y ETA | ubik",
+        "seoDescription": "ubik envía a cada proveedor sus PO abiertas en una hoja semanal, da seguimiento a las respuestas y muestra solo lo que cambió: ETD, ETA, contenedor y B/L.",
+        "summary": "Una hoja semanal para cada proveedor. Las respuestas se leen como cambios.",
+        "lede": "Cada proveedor recibe sus PO abiertas en una hoja cada semana. ubik persigue la respuesta, la lee y te muestra solo lo que cambió.",
+        "steps": [
+          {
+            "title": "Enviar",
+            "copy": "Cada proveedor recibe cada semana, en una hoja, sus PO abiertas del ERP."
+          },
+          {
+            "title": "Dar seguimiento",
+            "copy": "¿Sin respuesta? Los recordatorios y escalamientos salen según tu calendario."
+          },
+          {
+            "title": "Leer",
+            "copy": "Se lee la respuesta. Los cambios de ETD, ETA, contenedor y B/L aparecen como antes y después."
+          },
+          {
+            "title": "Preguntar",
+            "copy": "Selecciona las PO poco claras y pregunta al proveedor en un solo correo."
+          }
+        ],
+        "outputs": [
+          "Un informe semanal de cambios para tu equipo",
+          "Cada respuesta de proveedor queda registrada",
+          "Aclaraciones enviadas desde tu propio buzón"
+        ],
+        "stats": [
+          {
+            "value": "1 hoja",
+            "label": "Por proveedor cada semana, solo con sus PO abiertas"
+          },
+          {
+            "value": "2 niveles",
+            "label": "De escalamiento tras el recordatorio, en el horario que defines"
+          },
+          {
+            "value": "4 campos",
+            "label": "ETD, ETA, contenedor y B/L, informados solo cuando cambian"
+          }
+        ],
+        "cta": "Solicitar demo",
+        "visual": {
+          "subject": "Programación semanal · Trabajo en curso",
+          "to": "Para: 6 proveedores",
+          "attachment": "Harbour-Foods-WIP.xlsx",
+          "repliesLabel": "Respuestas leídas",
+          "status": "Recibido",
+          "changes": [
+            {
+              "po": "PO-2481",
+              "field": "ETD",
+              "from": "14 nov",
+              "to": "18 nov"
+            },
+            {
+              "po": "PO-2486",
+              "field": "Producción",
+              "from": "50%",
+              "to": "70%"
+            },
+            {
+              "po": "PO-2490",
+              "field": "Contenedor",
+              "from": "—",
+              "to": "MSKU 4821930"
+            }
+          ]
+        },
+        "faq": [
+          {
+            "q": "¿Los proveedores tienen que entrar a un portal?",
+            "a": "No. Cada proveedor recibe un correo con una hoja solo con sus PO abiertas y responde como ya lo hace. ubik lee la respuesta."
+          },
+          {
+            "q": "¿Qué campos sigue ubik en las respuestas de proveedores?",
+            "a": "ETD, ETA, número de contenedor y conocimiento de embarque. Un cambio aparece como antes y después, y los campos que no cambiaron quedan fuera del informe."
+          },
+          {
+            "q": "¿Qué pasa cuando un proveedor no responde?",
+            "a": "Sale un recordatorio según el calendario que defines, y después dos niveles de escalamiento. Las respuestas poco claras en varias PO se pueden consultar en un solo correo, enviado desde tu propio buzón."
+          },
+          {
+            "q": "¿Con qué sistemas funciona?",
+            "a": "Hoy con Zoho, Gmail y Excel, y con Outlook, Google Sheets, NetSuite, Odoo, QuickBooks y WhatsApp a través de los conectores de ubik."
+          }
+        ]
+      },
+      "shipment-documents": {
+        "name": "Verificación de documentos",
+        "audience": "Equipo de documentos de importación",
+        "seoTitle": "Verificación de documentos de importación: factura, lista de empaque y B/L contrastados con la PO | ubik",
+        "seoDescription": "ubik archiva los documentos del proveedor en su PO, contrasta factura, lista de empaque, conocimiento de embarque y certificados entre sí y con el pedido, y envía un correo al proveedor para corregir lo que no coincide.",
+        "summary": "Cada documento de una PO, contrastado con los demás y con el pedido.",
+        "lede": "ubik archiva cada documento del proveedor en su PO, lo contrasta con los demás documentos y con el pedido, y envía el correo que corrige lo que no coincide.",
+        "steps": [
+          {
+            "title": "Archivar",
+            "copy": "Los correos de proveedores se archivan en la PO correcta a partir de los propios documentos."
+          },
+          {
+            "title": "Verificar",
+            "copy": "Factura, lista de empaque, B/L y certificados se comparan campo por campo, y contra la PO."
+          },
+          {
+            "title": "Corregir",
+            "copy": "ubik escribe al proveedor o al agente. Cada correo queda registrado."
+          },
+          {
+            "title": "Cerrar",
+            "copy": "Dentro de tus límites, la factura de compra se crea en tu ERP."
+          }
+        ],
+        "outputs": [
+          "Una lista de control en vivo de lo que llegó y lo que falta",
+          "Cada discrepancia con los documentos que la respaldan",
+          "La factura de compra en Zoho, creada a partir de la factura verificada tras una vista previa"
+        ],
+        "stats": [
+          {
+            "value": "1,169",
+            "label": "Correos a la bandeja de documentos, leídos y clasificados"
+          },
+          {
+            "value": "99",
+            "label": "Archivados en su PO sin que nadie los clasifique"
+          },
+          {
+            "value": "7",
+            "label": "Verificaciones entre documentos hechas con reglas, no con un modelo"
+          }
+        ],
+        "statsNote": "Últimos 30 días en un importador de EE. UU., hasta el 29 de octubre de 2026.",
+        "cta": "Solicitar demo",
+        "visual": {
+          "po": "PO-2481",
+          "stage": "Zarpó",
+          "labels": {
+            "received": "Recibido",
+            "missing": "Falta",
+            "partial": "Parcial"
+          },
+          "docs": [
+            {
+              "name": "Factura comercial",
+              "state": "received"
+            },
+            {
+              "name": "Lista de empaque",
+              "state": "received"
+            },
+            {
+              "name": "Conocimiento de embarque",
+              "state": "received"
+            },
+            {
+              "name": "Certificado sanitario",
+              "state": "received"
+            },
+            {
+              "name": "Hoja de trabajo ISF",
+              "state": "partial"
+            },
+            {
+              "name": "Certificado de origen",
+              "state": "missing"
+            }
+          ],
+          "finding": {
+            "severity": "Bloqueante",
+            "owner": "El proveedor debe corregir",
+            "text": "La aritmética de la factura no cuadra: 12,400 kg × $4.10 = $50,840. La factura dice $51,300."
+          },
+          "action": "Reclamar documentos faltantes",
+          "send": "Enviar correo",
+          "invoice": "Invoice-PO-2481.pdf"
+        },
+        "faq": [
+          {
+            "q": "¿Qué documentos verifica ubik?",
+            "a": "La factura comercial, la lista de empaque, el conocimiento de embarque y los certificados, comparados campo por campo entre sí y con la PO."
+          },
+          {
+            "q": "¿Cómo se asocian los documentos a la PO correcta?",
+            "a": "A partir de los propios documentos. ubik lee cada correo del proveedor y sus adjuntos y los archiva en la PO a la que pertenecen, sin que nadie clasifique la bandeja."
+          },
+          {
+            "q": "¿Un modelo de IA decide si los documentos coinciden?",
+            "a": "No. Las verificaciones entre documentos son reglas, no un modelo, y cada discrepancia se muestra con los documentos que la respaldan."
+          },
+          {
+            "q": "¿ubik escribe por sí mismo a proveedores o agentes?",
+            "a": "Sí, dentro de los límites que fija tu equipo. Cada correo queda registrado, y tu equipo puede verlo e intervenir."
+          },
+          {
+            "q": "¿Puede crear la factura de compra en mi ERP?",
+            "a": "Sí, dentro de tus límites. La factura de compra se crea en Zoho a partir de la factura verificada, y la escritura queda registrada."
+          }
+        ]
+      },
+      "production-planning": {
+        "name": "Planificación de producción",
+        "audience": "Planificación y producción",
+        "seoTitle": "Planificación de producción para procesadores de alimentos: el plan mensual frente a la producción diaria | ubik",
+        "seoDescription": "Sube el plan de producción mensual. ubik sigue cada carga frente a la producción diaria, calcula la materia prima necesaria, señala las cargas en riesgo y envía el informe semanal de planta.",
+        "summary": "El plan mensual, frente a lo que la planta realmente produjo.",
+        "lede": "Sube el plan del mes. ubik sigue cada carga frente a la producción diaria, señala las que están en riesgo y envía el informe de planta.",
+        "steps": [
+          {
+            "title": "Subir",
+            "copy": "El plan mensual se lee y se guarda como una versión que puedes restaurar."
+          },
+          {
+            "title": "Calcular",
+            "copy": "Materia prima necesaria por carga, según lo planificado y lo que queda."
+          },
+          {
+            "title": "Seguir",
+            "copy": "La producción diaria del ERP mueve cada carga: Segura, Vigilar, En riesgo, Crítica."
+          },
+          {
+            "title": "Informar",
+            "copy": "Cada planta recibe un informe semanal. Las cargas detenidas pasan a Seguimiento."
+          }
+        ],
+        "outputs": [
+          "Riesgo de las cargas de todo el mes",
+          "Materia prima requerida, en MT",
+          "Un informe semanal para cada planta"
+        ],
+        "stats": [
+          {
+            "value": "856",
+            "label": "Registros de producción verificados contra el plan del mes"
+          },
+          {
+            "value": "43",
+            "label": "Pedidos en producción que no estaban en el plan"
+          },
+          {
+            "value": "4",
+            "label": "Niveles de riesgo por carga: Safe, Watch, At risk, Critical"
+          }
+        ],
+        "statsNote": "Plan de octubre de 2026 en una planta de procesamiento.",
+        "cta": "Solicitar demo",
+        "visual": {
+          "title": "Plan de noviembre · Planta 2",
+          "reportLabel": "Informe semanal",
+          "report": "plant-2-2026-11-planning.xlsx",
+          "loads": [
+            {
+              "id": "Carga 12",
+              "progress": 100,
+              "risk": "Finished",
+              "riskLabel": "Terminado"
+            },
+            {
+              "id": "Carga 13",
+              "progress": 92,
+              "risk": "Watch",
+              "note": "92% producido, sin contenedor desde hace 5 días",
+              "riskLabel": "Vigilar"
+            },
+            {
+              "id": "Carga 14",
+              "progress": 48,
+              "risk": "At risk",
+              "note": "Faltan 3.2 MT de materia prima",
+              "riskLabel": "En riesgo"
+            },
+            {
+              "id": "Carga 15",
+              "progress": 20,
+              "risk": "Safe",
+              "riskLabel": "Seguro"
+            }
+          ]
+        }
+      },
+      "packaging-quality": {
+        "name": "Seguimiento de embalajes",
+        "audience": "Empaque y artes gráficas",
+        "seoTitle": "Seguimiento de artes y aprobación de etiquetas de empaque para importadores de alimentos | ubik",
+        "seoDescription": "ubik convierte los correos de arte, troquel, etiqueta y caja en tareas con responsable y fecha límite, les da seguimiento entre cliente, imprenta y proveedor, y las cierra con evidencia.",
+        "summary": "Cada solicitud de arte, etiqueta y caja, seguida del correo hasta el cierre.",
+        "lede": "ubik convierte los correos de empaque en tareas con responsable y fecha límite, les da seguimiento entre cliente, imprenta y proveedor, y las cierra con evidencia.",
+        "steps": [
+          {
+            "title": "Detectar",
+            "copy": "Las solicitudes de arte, troquel, etiqueta y caja se identifican en la bandeja de entrada."
+          },
+          {
+            "title": "Asignar",
+            "copy": "Cada una se convierte en una tarea con responsable, fecha límite y a quién le toca el siguiente paso."
+          },
+          {
+            "title": "Dar seguimiento",
+            "copy": "¿Esperando al cliente? Se te avisa para dar seguimiento a los 3 y 7 días hábiles."
+          },
+          {
+            "title": "Cerrar",
+            "copy": "Se cierra cuando llega el archivo final o la respuesta. Se reabre si el cliente vuelve a escribir."
+          }
+        ],
+        "outputs": [
+          "Una lista de trabajo de empaque abierto por responsable",
+          "Escalamiento antes de que se venza un plazo",
+          "Un registro de cómo se cerró cada solicitud"
+        ],
+        "stats": [
+          {
+            "value": "448",
+            "label": "Tareas de empaque seguidas desde el correo"
+          },
+          {
+            "value": "186",
+            "label": "Cerradas con evidencia o por su responsable"
+          },
+          {
+            "value": "4,028",
+            "label": "Hilos de correo leídos completos"
+          }
+        ],
+        "statsNote": "Últimos 30 días en un importador de EE. UU., hasta el 29 de octubre de 2026.",
+        "cta": "Solicitar demo",
+        "visual": {
+          "task": "Etiqueta de caja máster · bolsa de 2 kg",
+          "owner": "Responsable: Priya",
+          "thread": [
+            {
+              "from": "Cliente",
+              "text": "Nueva línea de alérgenos en la caja máster de 2 kg.",
+              "file": "",
+              "ours": false
+            },
+            {
+              "from": "Tú",
+              "text": "Arte adjunto para aprobación.",
+              "file": "MC-label-2kg_v2.psd",
+              "ours": true
+            },
+            {
+              "from": "Cliente",
+              "text": "Mueve el código de lote encima del código de barras.",
+              "file": "",
+              "ours": false
+            },
+            {
+              "from": "Tú",
+              "text": "Arte revisado adjunto.",
+              "file": "MC-label-2kg_v3.psd",
+              "ours": true
+            }
+          ],
+          "status": "Esperando al cliente",
+          "chase": "Seguimiento · día 3",
+          "sla": [
+            "En curso",
+            "L1",
+            "L2",
+            "Crítico"
+          ],
+          "slaActive": 1
+        }
+      },
+      "export-shipments": {
+        "name": "Embarques de exportación",
+        "audience": "Equipo de documentación de exportación",
+        "seoTitle": "Documentación de embarques de exportación: de la reserva al borrador de B/L en 15 etapas | ubik",
+        "seoDescription": "ubik asocia el correo de la naviera y del transitario con cada embarque de exportación, lo avanza por 15 etapas según la evidencia y envía correos de reserva, SI y borrador de B/L dentro de los límites que fijas.",
+        "summary": "Cada embarque de exportación, por etapas según lo que ha llegado.",
+        "lede": "ubik lee los correos de reserva, SI, VGM y borrador de B/L, avanza cada embarque por 15 etapas solo con evidencia y envía el siguiente correo dentro de los límites que fijas.",
+        "steps": [
+          {
+            "title": "Leer",
+            "copy": "El correo de la naviera y del transitario se asocia al embarque por número de reserva y de contenedor."
+          },
+          {
+            "title": "Verificar",
+            "copy": "El borrador de B/L se compara con la SI, campo por campo."
+          },
+          {
+            "title": "Enviar",
+            "copy": "La corrección va al transitario, registrada con la evidencia que la respalda."
+          },
+          {
+            "title": "Avanzar",
+            "copy": "Un embarque cambia de etapa cuando llega la evidencia. Nadie arrastra la tarjeta."
+          }
+        ],
+        "outputs": [
+          "Un tablero con todos los embarques, por etapa y estado",
+          "De quién espera cada embarque y la siguiente acción",
+          "Cada correo saliente registrado con su evidencia"
+        ],
+        "stats": [
+          {
+            "value": "15",
+            "label": "Etapas desde carga lista hasta cerrado"
+          },
+          {
+            "value": "0.92",
+            "label": "Nivel de confianza por debajo del cual ubik consulta a una persona"
+          },
+          {
+            "value": "6",
+            "label": "Tipos de correo redactados, desde la solicitud de reserva hasta el juego de documentos"
+          }
+        ],
+        "cta": "Solicitar demo"
+      },
+      "production-reconciliation": {
+        "name": "Conciliación de producción",
+        "audience": "Planta y finanzas",
+        "seoTitle": "Conciliación de rendimientos de producción para plantas procesadoras | ubik",
+        "seoDescription": "ubik lee los informes diarios de clasificación, valor agregado y remojo de una planta, verifica los rendimientos contra tu política, consulta a la planta por cada diferencia y envía el informe de cuadre cuando los tres pasan las verificaciones.",
+        "summary": "Tres informes de planta al día, cuadrados, con cada diferencia consultada y respondida.",
+        "lede": "Cada planta envía sus informes de clasificación, valor agregado y remojo. ubik los lee celda por celda, prueba cada rendimiento contra tu política y consulta a la planta por cada diferencia.",
+        "steps": [
+          {
+            "title": "Leer",
+            "copy": "Cada cifra se conserva junto con la celda de la que viene."
+          },
+          {
+            "title": "Verificar",
+            "copy": "Los rendimientos se prueban contra la política que defines. Un incumplimiento se convierte en un hallazgo."
+          },
+          {
+            "title": "Preguntar",
+            "copy": "ubik envía la pregunta de cada hallazgo. Se lee la respuesta de la planta."
+          },
+          {
+            "title": "Cuadrar",
+            "copy": "Cuando los tres informes pasan las verificaciones, el informe de cuadre por calibre va a la planta."
+          }
+        ],
+        "outputs": [
+          "Hallazgos con causa raíz, acción correctiva, responsable y fecha límite",
+          "Una hoja de cuadre por calibre, por planta y por día",
+          "Un registro de cada informe"
+        ],
+        "stats": [
+          {
+            "value": "3",
+            "label": "Informes por planta al día"
+          },
+          {
+            "value": "4",
+            "label": "Campos leídos de la respuesta de la planta"
+          },
+          {
+            "value": "Los 3",
+            "label": "Informes que pasan las verificaciones antes de enviar el informe de cuadre"
+          }
+        ],
+        "cta": "Solicitar demo",
+        "faq": [
+          {
+            "q": "¿Qué informes de planta lee ubik?",
+            "a": "Informes de clasificación, valor agregado y remojo: tres por planta al día. Cada cifra se conserva junto con la celda de la que viene."
+          },
+          {
+            "q": "¿Cómo detecta ubik las diferencias de rendimiento?",
+            "a": "Cada rendimiento se prueba contra la política que defines. Un rendimiento fuera de ella se convierte en un hallazgo con causa raíz, acción correctiva, responsable y fecha límite."
+          },
+          {
+            "q": "¿Quién consulta a la planta por una diferencia?",
+            "a": "ubik envía la pregunta de cada hallazgo, y la respuesta de la planta se lee frente a ella."
+          },
+          {
+            "q": "¿Cuándo va el informe de cuadre a la planta?",
+            "a": "Solo cuando los tres informes del día pasan las verificaciones. Entonces sale el informe de cuadre por calibre, con un registro de cada informe."
+          }
+        ]
+      },
+      "production-sheets": {
+        "name": "Hojas de producción",
+        "audience": "Planta y oficina",
+        "seoTitle": "Hojas de producción | ubik",
+        "seoDescription": "Los operarios fotografían las hojas de producción escritas a mano. ubik las lee con dos motores de OCR, verifica la aritmética, devuelve las celdas dudosas al operario y publica las cifras verificadas.",
+        "summary": "Entran hojas de planta escritas a mano, salen cifras verificadas.",
+        "lede": "Los operarios fotografían la hoja escrita a mano. Dos motores de OCR la leen, su propia aritmética la verifica, las celdas dudosas vuelven al operario y las cifras llegan a tu data warehouse.",
+        "steps": [
+          {
+            "title": "Fotografiar",
+            "copy": "Cada hoja se fotografía en el turno al que corresponde."
+          },
+          {
+            "title": "Leer",
+            "copy": "Dos motores leen cada celda, y las filas tienen que cuadrar."
+          },
+          {
+            "title": "Corregir",
+            "copy": "Las celdas que fallan la suma o dividen a los motores vuelven al operario, las peores primero."
+          },
+          {
+            "title": "Publicar",
+            "copy": "Las cifras se publican, y cada corrección lleva un motivo."
+          }
+        ],
+        "outputs": [
+          "Lo que debe cada turno y lo que aún está pendiente",
+          "Cada celda corregida, con quién la cambió y por qué",
+          "Cifras verificadas en tu data warehouse"
+        ],
+        "stats": [
+          {
+            "value": "2",
+            "label": "Motores de OCR leen cada hoja"
+          },
+          {
+            "value": "3",
+            "label": "Tipos de celda señalada, corregidas de peor a mejor"
+          },
+          {
+            "value": "0",
+            "label": "Puntuaciones de confianza que ven los operarios: ven la celda"
+          }
+        ],
+        "cta": "Solicitar demo"
+      },
+      "replenishment": {
+        "name": "Reposición",
+        "audience": "Compras e inventario",
+        "seoTitle": "Reposición para importadores: reordenar según inventario, pronóstico y lo que está en el mar | ubik",
+        "seoDescription": "ubik combina el inventario del ERP, las PO abiertas, tu pronóstico y los ETA de los proveedores en una decisión de reposición por artículo: reponer, no pedir, faltante, exceso o vigilar. ubik actúa dentro de los límites que fijas.",
+        "summary": "Qué reponer, según inventario, pronóstico y lo que ya está en el mar.",
+        "lede": "ubik lee el inventario del ERP y las PO abiertas, tu pronóstico y los ETA que informan los proveedores, y toma una decisión por artículo dentro de los límites que fijas.",
+        "steps": [
+          {
+            "title": "Leer",
+            "copy": "Inventario y PO abiertas del ERP, la hoja de pronóstico, los ETA de las novedades de proveedores."
+          },
+          {
+            "title": "Recomendar",
+            "copy": "Cada artículo recibe una decisión: Reponer, No pedir, Faltante, Exceso o Vigilar."
+          },
+          {
+            "title": "Ajustar",
+            "copy": "Conserva la recomendación, o cambia una cantidad y ubik usa esa."
+          },
+          {
+            "title": "Redactar",
+            "copy": "ubik redacta la acción: cuántos contenedores, cuántas cajas, para cuándo."
+          }
+        ],
+        "outputs": [
+          "Una decisión de reposición por cada artículo, con las cifras que la respaldan",
+          "Cantidades ajustadas con el motivo guardado",
+          "Acciones que ubik ejecuta, dentro de tus límites"
+        ],
+        "stats": [
+          {
+            "value": "5",
+            "label": "Decisiones por artículo, de Reponer a Vigilar"
+          },
+          {
+            "value": "3",
+            "label": "Fuentes leídas: ERP, pronóstico, ETA de proveedores"
+          },
+          {
+            "value": "0",
+            "label": "Pedidos colocados por encima de los límites que fijas"
+          }
+        ],
+        "cta": "Solicitar demo"
+      },
+      "customer-planning": {
+        "name": "Planificación por cliente",
+        "audience": "Ventas y planificación",
+        "seoTitle": "Planificación de pedidos por cliente: cada pedido abierto frente a la producción | ubik",
+        "seoDescription": "ubik une el estado de producción y los pedidos de venta sin emitir por cliente, señala los pedidos atrasados y sin emitir, y envía un resumen semanal de la cartera de pedidos cuando un administrador lo activa.",
+        "summary": "Cada pedido abierto, por cliente, frente a lo que produjo la planta.",
+        "lede": "ubik une el estado de producción con los pedidos de venta aún sin emitir, cliente por cliente, señala lo que va atrasado y envía el resumen semanal de la cartera de pedidos cuando lo activas.",
+        "steps": [
+          {
+            "title": "Unir",
+            "copy": "El estado de producción y la cartera de pedidos, por cliente."
+          },
+          {
+            "title": "Señalar",
+            "copy": "Los pedidos atrasados, los contenedores faltantes y los pedidos de venta sin emitir salen primero."
+          },
+          {
+            "title": "Resumir",
+            "copy": "El resumen semanal de la cartera de pedidos, con vista previa antes de enviar nada."
+          },
+          {
+            "title": "Activar",
+            "copy": "Apagado hasta que un administrador lo active. La vista previa nunca envía."
+          }
+        ],
+        "outputs": [
+          "Una vista por cliente de cada pedido abierto",
+          "Pedidos atrasados y sin emitir, señalados",
+          "Un resumen de los lunes para ventas y planificación"
+        ],
+        "stats": [
+          {
+            "value": "2",
+            "label": "Fuentes unidas: estado de producción y cartera de pedidos"
+          },
+          {
+            "value": "Semanal",
+            "label": "Resumen de la cartera de pedidos, cada lunes"
+          },
+          {
+            "value": "Apagado",
+            "label": "Hasta que un administrador active el resumen"
+          }
+        ],
+        "cta": "Solicitar demo"
+      },
+      "ceo-control-panel": {
+        "name": "Panel de control del CEO",
+        "audience": "Fundadores y CEO",
+        "seoTitle": "Resumen diario del CEO desde Business Central: excepciones y promesas de pago antes de las 07:00 | ubik",
+        "seoDescription": "Una instantánea nocturna de Business Central convertida en excepciones, promesas de pago y un resumen a las 07:00 en francés o inglés. Reconoce, pospón o resuelve cada una.",
+        "summary": "Los libros de anoche como excepciones y promesas, antes de las 7 am.",
+        "lede": "Cada noche ubik toma una instantánea de Business Central, enumera lo nuevo o lo que empeoró desde ayer, sigue quién prometió pagar y envía un resumen a las 07:00 en francés o inglés.",
+        "steps": [
+          {
+            "title": "Instantánea",
+            "copy": "Business Central, cada noche."
+          },
+          {
+            "title": "Comparar",
+            "copy": "Cobranza: quién prometió, quién incumplió, quién disputa, quién guarda silencio."
+          },
+          {
+            "title": "Resumir",
+            "copy": "Un correo a las 07:00 en francés o inglés, apagado hasta que lo actives."
+          },
+          {
+            "title": "Decidir",
+            "copy": "Reconoce, pospón o resuelve. Si mañana empeora, vuelve."
+          }
+        ],
+        "outputs": [
+          "Excepciones marcadas como nueva, empeorada o recordatorio",
+          "Cada promesa de pago, cumplida o incumplida",
+          "Un resumen matutino que cabe en la pantalla del teléfono"
+        ],
+        "stats": [
+          {
+            "value": "07:00",
+            "label": "Resumen, hora de París, en francés o inglés"
+          },
+          {
+            "value": "3",
+            "label": "Tipos de excepción: nueva, empeorada, recordatorio"
+          },
+          {
+            "value": "4",
+            "label": "Estados de cobranza, de prometido a disputado"
+          }
+        ],
+        "cta": "Solicitar demo"
+      },
+      "csr-monitor": {
+        "name": "Monitor de RSC",
+        "audience": "Sostenibilidad y cumplimiento",
+        "seoTitle": "Monitor de RSC, regulación y vencimiento de certificados | ubik",
+        "seoDescription": "ubik vigila la regulación, las afirmaciones de pares y el vencimiento de certificados, califica cada fuente, deja las fuentes con solo título fuera de los hechos afirmados y redacta un memo semanal de RSC.",
+        "summary": "Reguladores, pares y certificados, leídos cada semana y sin exagerar.",
+        "lede": "ubik vigila a los reguladores, pares y organismos de certificación que indicas, califica cada fuente que lee y redacta un memo semanal que nunca afirma un titular que no pudo abrir.",
+        "steps": [
+          {
+            "title": "Vigilar",
+            "copy": "Los reguladores y la prensa del sector que eliges, consultados cada semana."
+          },
+          {
+            "title": "Calificar",
+            "copy": "Una fuente leída solo por su titular nunca se afirma como hecho."
+          },
+          {
+            "title": "Seguir",
+            "copy": "Certificados por planta y proveedor, con los días que quedan."
+          },
+          {
+            "title": "Memo",
+            "copy": "Un memo semanal de lo que requiere acción, compartido por enlace."
+          }
+        ],
+        "outputs": [
+          "Cambios regulatorios con la fuente calificada",
+          "Afirmaciones de pares contrastadas con lo que publicaron",
+          "Certificados ordenados por días a vencimiento"
+        ],
+        "stats": [
+          {
+            "value": "1",
+            "label": "Llamada a un modelo por memo: la gravedad y las acciones son reglas"
+          },
+          {
+            "value": "3",
+            "label": "Monitores: regulación, pares, certificados"
+          },
+          {
+            "value": "Media",
+            "label": "Gravedad máxima que puede alcanzar una fuente con solo titular"
+          }
+        ],
+        "cta": "Solicitar demo"
+      },
+      "packaging-specs": {
+        "name": "Especificaciones de empaque",
+        "audience": "Empaque y compras",
+        "seoTitle": "Registro de especificaciones de empaque por SKU, proveedor y país | ubik",
+        "seoDescription": "Un registro de empaque de país a proveedor, a SKU, a capa, con fotos y una verificación de completitud por SKU y proveedor.",
+        "summary": "Cada capa de empaque por SKU, proveedor y país, con su foto.",
+        "lede": "Un registro de empaque, de país a proveedor, a SKU, a cada capa, con la foto que lo demuestra y una verificación de completitud que indica lo que falta.",
+        "steps": [
+          {
+            "title": "Registrar",
+            "copy": "País, proveedor, SKU, y luego cada capa de empaque."
+          },
+          {
+            "title": "Verificar",
+            "copy": "Cada capa necesita una especificación y una foto. Los vacíos se ven por capa."
+          },
+          {
+            "title": "Completar",
+            "copy": "Las fotos y especificaciones del correo del proveedor se adjuntan a la capa correcta."
+          },
+          {
+            "title": "Exportar",
+            "copy": "Una ficha técnica por SKU, completa o claramente incompleta."
+          }
+        ],
+        "outputs": [
+          "Un registro para todos los países y proveedores",
+          "Completitud por SKU y por proveedor",
+          "Una ficha técnica por SKU"
+        ],
+        "stats": [
+          {
+            "value": "4",
+            "label": "Niveles: país, proveedor, SKU, capa"
+          },
+          {
+            "value": "2",
+            "label": "Lo que necesita cada capa: una especificación y una foto"
+          },
+          {
+            "value": "1",
+            "label": "Registro para cada país al que compras"
+          }
+        ],
+        "cta": "Solicitar demo"
+      }
+    }
+  },
+  "demo": {
+    "seo": {
+      "title": "Solicitar una demo | ubik",
+      "description": "Treinta minutos con los fundadores de ubik sobre tu flujo de trabajo más difícil. Si encaja, ubik lo ejecuta con tu equipo durante un mes, gratis."
+    },
+    "eyebrow": "Solicitar una demo",
+    "title": "Entrega a ubik tu flujo de trabajo más difícil",
+    "lede": "Treinta minutos con los fundadores sobre el trabajo que se come la semana de un coordinador. Si encaja, ubik lo ejecuta con tu equipo durante un mes, gratis, sobre tu propio correo y tus archivos.",
+    "steps": [
+      {
+        "title": "La llamada",
+        "copy": "Un solo proceso, recorrido paso a paso: las entradas, las personas, los sistemas y dónde se rompe."
+      },
+      {
+        "title": "El alcance",
+        "copy": "De qué se encarga ubik, quién aprueba y cómo se mide el éxito, acordado antes del primer día."
+      },
+      {
+        "title": "El mes",
+        "copy": "ubik lo ejecuta de principio a fin en tu correo, WhatsApp y archivos. Si funcionó, te lo quedas."
+      }
+    ],
+    "proof": "Más de $1B en embarques y más de 10,000 contenedores gestionados en todo el mundo.",
+    "bookTitle": "Elige un horario",
+    "bookFallback": "¿No carga el calendario? Ábrelo en una pestaña nueva",
+    "privacy": "Al reservar, compartes tu nombre y correo con nosotros mediante Google Calendar.",
+    "privacyLink": "Aviso de privacidad",
+    "faqTitle": "Preguntas",
+    "faq": [
+      {
+        "q": "¿Qué incluye el mes gratis?",
+        "a": "Un flujo de trabajo, ejecutado de principio a fin sobre tu propio correo, archivos y sistemas, con un experto en comercio y un ingeniero de nuestro equipo en tu cuenta."
+      },
+      {
+        "q": "¿Cómo se cobra ubik después?",
+        "a": "Por flujo de trabajo, sin límite de usuarios ni de tokens. El precio se acuerda una vez definido el alcance del primer flujo, así que refleja el trabajo, no el tamaño de tu equipo."
+      },
+      {
+        "q": "¿Qué acceso necesita ubik?",
+        "a": "Solo lo que el flujo necesita: los buzones, carpetas, archivos o sistemas aprobados. Tu administrador lo concede mediante Google Workspace o Microsoft 365 y puede revocarlo en cualquier momento."
+      },
+      {
+        "q": "¿Se usan nuestros datos para entrenar modelos?",
+        "a": "No. Tus datos comerciales nunca se venden, ni se comparten para publicidad ni se usan para entrenar modelos de terceros."
+      }
+    ],
+    "bookFallbackShort": "Abrir en una pestaña nueva"
+  },
+  "compare": {
+    "seo": {
+      "title": "Software para el comercio de alimentos, lado a lado | ubik",
+      "description": "Apps de pedidos, ERP para alimentos y agentes de IA comparados en palabras sencillas: qué hace cada uno, cómo se conecta a tu ERP y cuánto tarda la puesta en marcha."
+    },
+    "title": "Software para el comercio de alimentos, lado a lado",
+    "answer": "Las apps de pedidos toman pedidos. Los ERP llevan tu inventario y tus facturas. Los agentes de IA leen mensajes y cargan pedidos. ubik es un sistema operativo que se mejora solo para el comercio de alimentos. Da seguimiento a proveedores, controla embarques y verifica documentos. No clasificamos nada.",
+    "updated": "Los datos vienen del sitio web de cada empresa, verificados el 21 dic 2026.",
+    "pick": {
+      "title": "¿Qué trabajo necesitas resolver?",
+      "items": [
+        {
+          "label": "Tus clientes te hacen pedidos",
+          "to": "Apps de pedidos",
+          "anchor": "ordering"
+        },
+        {
+          "label": "Llevar inventario y facturas en un solo lugar",
+          "to": "Un ERP",
+          "anchor": "erp"
+        },
+        {
+          "label": "Leer mensajes y cargar pedidos",
+          "to": "Agentes de IA",
+          "anchor": "agents"
+        },
+        {
+          "label": "Dar seguimiento a proveedores y verificar documentos de embarque",
+          "to": "ubik",
+          "anchor": "fit"
+        }
+      ]
+    },
+    "columns": {
+      "tool": "Herramienta",
+      "what": "Qué hace",
+      "built": "Pensado para",
+      "catch": "Peso variable y lotes",
+      "acts": "Sin pedirte permiso",
+      "erp": "Se conecta a tu ERP",
+      "setup": "Tiempo de implementación",
+      "price": "Precio"
+    },
+    "details": "Detalles",
+    "groups": [
+      {
+        "id": "ordering",
+        "title": "Apps de pedidos",
+        "intro": "Ayudan a tus clientes a pedirte. Algunas les dan un portal para entrar. Otras leen sus mensajes y cargan el pedido por ti.",
+        "columns": [
+          "tool",
+          "what",
+          "erp",
+          "setup",
+          "price"
+        ],
+        "mobileFacts": [
+          "erp",
+          "price"
+        ],
+        "rows": [
+          {
+            "key": "choco",
+            "name": "Choco",
+            "cells": [
+              "Lee pedidos de mensajes de voz, correo, texto y fotos y los carga por ti.",
+              "Dice que funciona con cualquier ERP, incluso a medida. Menciona Top Shelf y Sage.",
+              "Desde dos semanas.",
+              "No publicado."
+            ]
+          },
+          {
+            "key": "fresho",
+            "name": "Fresho",
+            "cells": [
+              "Software de pedidos, entregas y facturas para mayoristas de alimentos frescos. OrderPilot carga pedidos con IA. Tiene una página de pescados y mariscos.",
+              "Xero, MYOB, QuickBooks, Sage, NetSuite, Dynamics 365 y más.",
+              "Unas 4 semanas.",
+              "Publicado en su sitio. Varía según la región."
+            ]
+          },
+          {
+            "key": "cut-and-dry",
+            "name": "Cut+Dry",
+            "cells": [
+              "Un portal donde tus clientes piden en línea.",
+              "Dice que se conecta a tu ERP y escribe de vuelta. No menciona ninguno.",
+              "De 45 a 100 días.",
+              "No publicado."
+            ]
+          },
+          {
+            "key": "bluecart",
+            "name": "BlueCart",
+            "cells": [
+              "Una tienda y una app donde tus clientes piden, más un marketplace. Su página de pescados y mariscos menciona herramientas de peso variable.",
+              "Sincroniza pedidos y facturas con QuickBooks, Xero y NetSuite.",
+              "En cuestión de días, según dice.",
+              "No publicado."
+            ]
+          }
+        ],
+        "betterTitle": "Cuándo conviene otra herramienta",
+        "better": "Elige una app de pedidos si quieres que restaurantes y tiendas te pidan desde un portal o por mensaje."
+      },
+      {
+        "id": "erp",
+        "title": "ERP",
+        "intro": "Tu ERP es donde viven tu inventario, tus costos y tus facturas. Lo conservas cuando usas ubik.",
+        "columns": [
+          "tool",
+          "built",
+          "catch",
+          "price"
+        ],
+        "mobileFacts": [
+          "catch",
+          "price"
+        ],
+        "rows": [
+          {
+            "key": "maritech",
+            "name": "Maritech",
+            "cells": [
+              "Procesadores y distribuidores de pescados y mariscos. Cubre compras, ventas, procesamiento y rendimiento, empaque y jornadas de pesca.",
+              "No lo indica en su sitio.",
+              "No publicado."
+            ]
+          },
+          {
+            "key": "visco",
+            "name": "VISCO",
+            "cells": [
+              "Importadores y distribuidores. Los pescados y mariscos son una de las muchas industrias que lista.",
+              "Seguimiento de lotes. No indica peso variable.",
+              "No publicado."
+            ]
+          },
+          {
+            "key": "inecta",
+            "name": "inecta",
+            "cells": [
+              "Empresas de alimentos, con una página para comerciantes de pescados y mariscos. Basado en Microsoft Business Central.",
+              "Ambos.",
+              "No publicado."
+            ]
+          },
+          {
+            "key": "netyield",
+            "name": "NetYield",
+            "cells": [
+              "Empresas de pescados y mariscos: contabilidad e inventario.",
+              "Trazabilidad de lotes. No indica peso variable.",
+              "No publicado."
+            ]
+          },
+          {
+            "key": "dynamics-365",
+            "name": "Microsoft Business Central",
+            "cells": [
+              "Pequeñas y medianas empresas de cualquier industria. No está pensado para alimentos.",
+              "No lo indica en su página.",
+              "Por usuario al mes, con pago anual."
+            ]
+          },
+          {
+            "key": "aptean",
+            "name": "Aptean Food & Beverage ERP",
+            "cells": [
+              "Empresas de alimentos y bebidas. Basado en Microsoft Business Central.",
+              "Ambos.",
+              "No publicado."
+            ]
+          }
+        ],
+        "betterTitle": "Cuándo conviene otra herramienta",
+        "better": "Elige un ERP si necesitas un solo lugar para inventario, lotes y facturas. Si vendes por peso variable o debes rastrear lotes, confirma que lo hace de fábrica. inecta dice que la implementación toma de 3 a 6 meses. Aptean dice de 4 a 6."
+      },
+      {
+        "id": "agents",
+        "title": "Agentes de IA",
+        "intro": "Leen los mensajes de los clientes y hacen trabajo administrativo para distribuidores. La pregunta para cada uno es qué hace sin pedirte permiso antes. Ninguno de los tres publica precios.",
+        "columns": [
+          "tool",
+          "what",
+          "acts",
+          "erp",
+          "setup"
+        ],
+        "mobileFacts": [
+          "acts",
+          "erp"
+        ],
+        "rows": [
+          {
+            "key": "choco",
+            "name": "Choco OrderAgent",
+            "cells": [
+              "Carga en tu ERP pedidos de mensajes de voz, correo, texto y fotos.",
+              "Solo los pedidos que ha verificado, y solo si activas Autopilot. Tu equipo revisa el resto.",
+              "Dice que funciona con cualquier ERP, incluso a medida. Menciona Top Shelf y Sage.",
+              "Desde dos semanas."
+            ]
+          },
+          {
+            "key": "burnt",
+            "name": "Burnt",
+            "cells": [
+              "Administración para distribuidores de servicios de alimentación: atención al cliente, compras y cobro de facturas.",
+              "Dice que ninguna respuesta ni orden de compra sale sin la aprobación de tu equipo. Los pedidos van directo a tu ERP.",
+              "Se conecta directamente si tu ERP tiene una API; si no, crea un enlace a medida. No menciona ninguno.",
+              "De 4 a 6 semanas."
+            ]
+          },
+          {
+            "key": "stockline",
+            "name": "Stockline",
+            "cells": [
+              "Carga pedidos en tu ERP, pronostica la demanda y gestiona promociones para distribuidores de alimentos.",
+              "Carga los pedidos directo en tu ERP. Todo lo demás espera tu aprobación.",
+              "No menciona ninguno.",
+              "No indica."
+            ]
+          }
+        ],
+        "betterTitle": "Cuándo conviene otra herramienta",
+        "better": "Elige un agente si quieres que los pedidos de mensajes de voz, texto y correo entren rápido a tu ERP. Pregunta cómo maneja los pedidos de los que no está seguro."
+      }
+    ],
+    "fit": {
+      "id": "fit",
+      "title": "Dónde encaja ubik",
+      "intro": "Pensado para el lado de compras y embarques. Lee tu correo, WhatsApp y archivos, detecta lo que salió mal con un proveedor, un embarque o un documento, y da el siguiente paso dentro de los límites que fija tu equipo. Tú conservas tu ERP.",
+      "priceLine": "Se cobra por flujo de trabajo. Sin límite de usuarios ni de uso. Tu primer flujo es gratis durante 30 días.",
+      "ctaLead": "Mira cómo funciona",
+      "workflows": "Ver los flujos de trabajo",
+      "pricing": "Cómo funcionan los precios",
+      "items": [
+        {
+          "title": "Novedades de proveedores",
+          "body": "Envía a cada proveedor sus PO abiertas cada semana. Lee las respuestas como cambios de fecha, contenedor y B/L.",
+          "to": "/workflows/supplier-followups/",
+          "icon": "mail"
+        },
+        {
+          "title": "Verificación de documentos",
+          "body": "Contrasta los documentos del proveedor entre sí y con el pedido. Envía por correo la corrección de lo que no coincide.",
+          "to": "/workflows/shipment-documents/",
+          "icon": "files"
+        },
+        {
+          "title": "Planes de producción",
+          "body": "Sigue cada carga frente a la producción diaria. Señala las que están en riesgo.",
+          "to": "/workflows/production-planning/",
+          "icon": "factory"
+        },
+        {
+          "title": "Seguimiento de embalajes",
+          "body": "Convierte los correos de arte y etiquetas en tareas con responsable y fecha límite.",
+          "to": "/workflows/packaging-quality/",
+          "icon": "package"
+        }
+      ],
+      "approval": "ubik actúa dentro de los límites que fija tu equipo y registra cada acción.",
+      "example": {
+        "label": "Ejemplo",
+        "title": "Novedades de proveedores",
+        "entity": "PO 4471 · Proveedor 214",
+        "status": "Gestionado dentro de tus límites",
+        "columns": [
+          "Campo",
+          "En tu ERP",
+          "El proveedor respondió"
+        ],
+        "rows": [
+          {
+            "field": "ETD",
+            "a": "12 ene",
+            "b": "19 ene",
+            "match": false
+          },
+          {
+            "field": "Cantidad",
+            "a": "14 palés",
+            "b": "14 palés",
+            "match": true
+          }
+        ],
+        "draftLabel": "Respuesta enviada",
+        "draft": "Gracias por la novedad. ¿Puedes confirmar el nuevo ETD del 19 ene y enviar la lista de empaque antes del viernes?",
+        "edit": "Editar",
+        "approve": "Intervenir"
+      }
+    },
+    "faq": {
+      "badge": "Preguntas",
+      "title": "Preguntas frecuentes",
+      "items": [
+        {
+          "q": "¿En qué se diferencia ubik de una app de pedidos?",
+          "a": [
+            "Las apps de pedidos ayudan a tus clientes a pedirte. ubik ayuda con tus proveedores y embarques. Muchos equipos usan ambas."
+          ]
+        },
+        {
+          "q": "¿ubik reemplaza mi ERP?",
+          "a": [
+            "No. Tu ERP sigue siendo donde viven tu inventario y tus facturas. ubik lo lee, igual que tu bandeja de entrada. Escribe de vuelta dentro de los límites que fija tu equipo y registra cada escritura."
+          ]
+        },
+        {
+          "q": "¿ubik es un agente de IA como Burnt, Stockline o Choco?",
+          "a": [
+            "Esos tres trabajan sobre todo del lado de la venta: pedidos que entran, administración que sale. ubik trabaja en novedades de proveedores, documentos de embarque y planes de producción. ubik actúa dentro de los límites que fija tu equipo y registra cada acción."
+          ]
+        },
+        {
+          "q": "¿Para quién es ubik?",
+          "a": [
+            "Importadores, exportadores, procesadores y distribuidores de alimentos que llevan el día desde el correo y WhatsApp, no desde el ERP."
+          ]
+        },
+        {
+          "q": "¿Cómo se cobra ubik?",
+          "a": [
+            "Por flujo de trabajo. Sin límite de usuarios ni de uso. El primer flujo es gratis durante 30 días."
+          ]
+        }
+      ]
+    },
+    "trademark": "Los nombres de producto y los logotipos son marcas registradas de sus titulares. Los usamos solo para identificar los productos. ubik no está afiliado, respaldado ni asociado con ninguna de las empresas mencionadas aquí."
+  }
 }

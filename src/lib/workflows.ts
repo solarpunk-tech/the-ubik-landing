@@ -45,13 +45,13 @@ export type PlanningVisual = {
   title: string;
   reportLabel: string;
   report: string;
-  loads: { id: string; progress: number; risk: string; note?: string }[];
+  loads: { id: string; progress: number; risk: string; riskLabel?: string; note?: string }[];
 };
 
 export type PackagingVisual = {
   task: string;
   owner: string;
-  thread: { from: string; text: string; file: string }[];
+  thread: { from: string; ours?: boolean; text: string; file: string }[];
   status: string;
   chase: string;
   sla: string[];

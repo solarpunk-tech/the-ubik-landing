@@ -13,7 +13,9 @@ import { DotmCircular5 } from "@/components/ui/dotm-circular-5";
 import { MatrixField } from "@/components/landing/MatrixField";
 import { PageShell } from "@/components/landing/PageShell";
 import { Seo } from "@/components/seo/Seo";
-import { tryTiers } from "@/lib/landing-content";
+import { pageLoaders } from "@/lib/i18n-data";
+import { tryTiers as tryTiersEn } from "@/lib/landing-content";
+import { useLocalized, useStrings } from "@/lib/use-localized";
 import { submitTry } from "@/lib/try";
 import { trackEvent } from "@/lib/posthog";
 
@@ -25,6 +27,8 @@ const schema = z.object({
 type TryValues = z.infer<typeof schema>;
 
 export default function Try() {
+  const tr = useStrings(pageLoaders);
+  const tryTiers = useLocalized(tryTiersEn, pageLoaders);
   const [isSubmitting, setSubmitting] = useState(false);
   const [email, setEmail] = useState("");
   const [tier, setTier] = useState<TryValues["tier"]>("plus");
@@ -34,14 +38,14 @@ export default function Try() {
     event.preventDefault();
     const parsed = schema.safeParse({ email, tier });
     if (!parsed.success) {
-      setEmailError(parsed.error.flatten().fieldErrors.email?.[0] ?? "Use a valid work email");
+      setEmailError(tr(parsed.error.flatten().fieldErrors.email?.[0] ?? "Use a valid work email"));
       return;
     }
     setEmailError("");
     setSubmitting(true);
     const result = await submitTry(parsed.data);
     setSubmitting(false);
-    toast.success(result.message);
+    toast.success(tr(result.message));
     trackEvent("try_requested", { tier: parsed.data.tier });
     setEmail("");
   }
@@ -49,8 +53,8 @@ export default function Try() {
   return (
     <PageShell>
       <Seo
-        title="Try ubik Now | ubik"
-        description="Request early access to run one ubik workflow above your existing CRM, programs, ERP, inbox, and sales stack."
+        title={tr("Try ubik Now | ubik")}
+        description={tr("Request early access to run one ubik workflow above your existing CRM, programs, ERP, inbox, and sales stack.")}
         canonical="https://theubik.com/try/"
       />
       <main className="relative overflow-hidden">
@@ -59,19 +63,17 @@ export default function Try() {
           <Button asChild variant="ghost" className="mb-8">
             <Link to="/">
               <ArrowLeftIcon data-icon="inline-start" />
-              Back to landing
+              {tr("Back to landing")}
             </Link>
           </Button>
           <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr]">
           <div className="flex flex-col gap-6">
-            <Badge variant="secondary" className="w-fit">Founder-led rollout</Badge>
+            <Badge variant="secondary" className="w-fit">{tr("Founder-led rollout")}</Badge>
             <h1 className="text-5xl font-semibold leading-tight">
-              Try ubik now
+              {tr("Try ubik now")}
             </h1>
             <p className="text-lg leading-8 text-muted-foreground">
-              The v1 journey is an early-access request for teams that want to pilot a sales
-              follow-up, PO review, shipment exception, approval packet, or ERP-ready handoff
-              before expanding.
+              {tr("The v1 journey is an early-access request for teams that want to pilot a sales follow-up, PO review, shipment exception, approval packet, or ERP-ready handoff before expanding.")}
             </p>
             <div className="grid gap-px bg-border sm:grid-cols-3">
               {tryTiers.map(({ name, title, copy }) => (
@@ -88,13 +90,13 @@ export default function Try() {
 
           <Card className="bg-card">
             <CardHeader>
-              <CardTitle>Talk to founders</CardTitle>
-              <CardDescription>We will reply within one business day.</CardDescription>
+              <CardTitle>{tr("Talk to founders")}</CardTitle>
+              <CardDescription>{tr("We will reply within one business day.")}</CardDescription>
             </CardHeader>
             <CardContent>
               <form className="flex flex-col gap-5" onSubmit={onSubmit}>
                 <div className="flex flex-col gap-2">
-                  <Label htmlFor="email">Work email</Label>
+                  <Label htmlFor="email">{tr("Work email")}</Label>
                   <Input
                     id="email"
                     type="email"
@@ -115,21 +117,21 @@ export default function Try() {
                   }}
                 >
                   <TabsList className="grid w-full grid-cols-3">
-                    <TabsTrigger value="free">Free</TabsTrigger>
+                    <TabsTrigger value="free">{tr("Free")}</TabsTrigger>
                     <TabsTrigger value="plus">Plus</TabsTrigger>
                     <TabsTrigger value="enterprise">Enterprise</TabsTrigger>
                   </TabsList>
-                  <TabsContent value="free" className="text-sm text-muted-foreground">One workspace, one operator queue.</TabsContent>
+                  <TabsContent value="free" className="text-sm text-muted-foreground">{tr("One workspace, one operator queue.")}</TabsContent>
                   <TabsContent value="plus" className="text-sm text-muted-foreground">
-                    One live pilot for inquiries, purchase orders, logistics exceptions, or quality packets.
+                    {tr("One live pilot for inquiries, purchase orders, logistics exceptions, or quality packets.")}
                   </TabsContent>
                   <TabsContent value="enterprise" className="text-sm text-muted-foreground">
-                    Founder-led rollout with security review, admin approval, data boundaries, and ERP handoff.
+                    {tr("Founder-led rollout with security review, admin approval, data boundaries, and ERP handoff.")}
                   </TabsContent>
                 </Tabs>
                 <Button type="submit" size="lg" disabled={isSubmitting}>
-                  {isSubmitting ? <DotmCircular5 size={18} dotSize={3} aria-label="Submitting" /> : <CheckCircleIcon data-icon="inline-start" />}
-                  {isSubmitting ? "Submitting..." : "Request founder walkthrough"}
+                  {isSubmitting ? <DotmCircular5 size={18} dotSize={3} aria-label={tr("Submitting")} /> : <CheckCircleIcon data-icon="inline-start" />}
+                  {isSubmitting ? tr("Submitting...") : tr("Request founder walkthrough")}
                 </Button>
               </form>
             </CardContent>

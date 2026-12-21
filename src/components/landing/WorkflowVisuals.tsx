@@ -170,7 +170,7 @@ function Planning({ v, className }: { v: PlanningVisual; className?: string }) {
                   style={{ width: filled ? `${load.progress}%` : "0%" }}
                 />
               </span>
-              <span className={cn("w-16 shrink-0 text-right text-[11.5px] font-medium", riskTone[load.risk])}>{load.risk}</span>
+              <span className={cn("w-16 shrink-0 text-right text-[11.5px] font-medium", riskTone[load.risk])}>{load.riskLabel ?? load.risk}</span>
             </div>
             {load.note ? <p className={cn("truncate pl-16 text-[12px] text-muted-foreground", shown(step >= 2))}>{load.note}</p> : null}
           </li>
@@ -200,7 +200,7 @@ function Packaging({ v, className }: { v: PackagingVisual; className?: string })
       </div>
       <ol className="grid gap-1.5">
         {v.thread.map((message, index) => {
-          const ours = message.from === "You";
+          const ours = message.ours ?? message.from === "You";
           return (
             <li key={index} className={cn("flex min-w-0 items-center gap-1.5", ours && "justify-end", shown(step > index))}>
               <span className={cn("flex min-w-0 max-w-[90%] items-center gap-1.5 rounded-md px-2 py-1", ours ? "border border-primary/40" : "border border-border")}>

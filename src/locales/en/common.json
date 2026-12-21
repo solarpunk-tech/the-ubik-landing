@@ -39,14 +39,14 @@
   "home": {
     "seo": {
       "title": "ubik | Self-improving operating system for food trade",
-      "description": "ubik is a self-improving operating system for food trade. It runs orders, papers and payments in one system, reading email, WhatsApp, the ERP and documents, and learns from every decision your team approves."
+      "description": "ubik is a self-improving operating system for food trade. It runs orders, papers and payments in one system, reading email, WhatsApp, the ERP and documents, and acts within limits your team sets."
     },
     "hero": {
       "eyebrow": "Self-improving operating system for food trade",
       "titleLead": "The self-improving operating system for",
       "titleEmphasis": "food trade",
-      "lede": "Orders, papers and payments in one system. It learns from every decision your team approves.",
-      "definition": "ubik is a self-improving operating system for food trade. It reads your email, WhatsApp, ERP and documents, works order changes and supplier, shipment and document exceptions through under your rules, drafts the next action for your team to approve, and learns from every decision.",
+      "lede": "Orders, papers and payments in one system. It acts within limits your team sets.",
+      "definition": "ubik is a self-improving operating system for food trade. It reads your email, WhatsApp, ERP and documents, works order changes and supplier, shipment and document exceptions under your rules, takes the next action itself, shows your team the decisions that need a person, and learns from every one.",
       "example": "See the workflows",
       "scaleLabel": "Built for teams moving",
       "scale": [
@@ -110,12 +110,11 @@
           }
         ],
         "agent": "Checking the buyer’s WhatsApp request against SO-1182 and plant stock",
-        "draftLabel": "Reply for review",
+        "draftLabel": "Reply sent by ubik",
         "draftTo": "To: Northbay Foods, on WhatsApp",
-        "draftBody": "We can ship 2 containers on 28 Nov at $41.50. The third can follow on 5 Dec. Shall I update SO-1182?",
-        "owner": "Sales review",
-        "edit": "Edit",
-        "approve": "Send reply"
+        "draftBody": "We can ship 2 containers on 28 Nov at $41.50. The third can follow on 5 Dec. SO-1182 is updated.",
+        "owner": "Sales can step in",
+        "acted": "Acted within your limits"
       },
       "journey": {
         "origin": {
@@ -190,9 +189,9 @@
             },
             {
               "source": "erp",
-              "title": "PO-1182 update drafted",
-              "meta": "ETA and quantity, ready to write back",
-              "status": "Review",
+              "title": "PO-1182 updated",
+              "meta": "ETA and quantity, written back",
+              "status": "Done",
               "tone": "info"
             }
           ]
@@ -244,9 +243,9 @@
       "railFlow": "evidence → memory → action",
       "sources": "01 / Existing systems",
       "linkedContext": "Linked context",
-      "output": "03 / Reviewed output",
+      "output": "03 / Output",
       "live": "Live",
-      "reviewed": "Reviewed by your team",
+      "reviewed": "Within your limits",
       "written": "Written back to memory",
       "restOfStack": "And the rest of your stack",
       "more": "+100 more",
@@ -378,7 +377,7 @@
                 "time": "1.5s"
               }
             ],
-            "result": "12.4 MT ready · plan for approval"
+            "result": "12.4 MT ready · plan filed"
           }
         },
         "traceability": {
@@ -412,7 +411,7 @@
           "resultDetail": "Health certificate, BAP proof and FDA lane evidence agree before release.",
           "stats": [
             "Cleared",
-            "Review",
+            "Flagged",
             "Blocked"
           ],
           "run": {
@@ -434,7 +433,7 @@
               },
               {
                 "icon": "flag",
-                "text": "Flagged 2 lots for review",
+                "text": "Flagged 2 lots for a person",
                 "time": "0.8s"
               },
               {
@@ -443,7 +442,7 @@
                 "time": "1.4s"
               }
             ],
-            "result": "12 lots cleared · 2 sent for review"
+            "result": "12 lots cleared · 2 flagged for a person"
           }
         },
         "override": {
@@ -477,7 +476,7 @@
           "resultDetail": "The approved carton spec keeps compliant production moving.",
           "stats": [
             "Detected",
-            "Reviewed",
+            "Checked",
             "Cleared"
           ],
           "run": {
@@ -508,7 +507,7 @@
                 "time": "1.3s"
               }
             ],
-            "result": "18 lots affected · override for approval"
+            "result": "18 lots affected · override applied"
           }
         },
         "vendors": {
@@ -602,7 +601,7 @@
             "Landed cost"
           ],
           "resultLabel": "Margin watch",
-          "outcomeTitle": "Margin approval",
+          "outcomeTitle": "Margin check",
           "resultTitle": "18.4% margin",
           "resultDetail": "Freight, duty and FX land the expedite above the 17.5% approved floor.",
           "stats": [
@@ -634,7 +633,7 @@
               },
               {
                 "icon": "draft",
-                "text": "Drafted the margin approval",
+                "text": "Filed the margin check",
                 "time": "1.4s"
               }
             ],
@@ -648,14 +647,14 @@
         "read": "Reading {{count}} sources",
         "link": "Linking {{links}}",
         "draft": "Drafting the {{output}}",
-        "ready": "{{output}} ready for review"
+        "ready": "{{output}} done"
       },
       "run": {
         "step": "Step {{n}} of {{total}}",
         "agent": "ubik agent",
         "reads": "Reads from",
         "review": "Review",
-        "approve": "Approve",
+        "approve": "Step in",
         "open": "Open in ubik",
         "memory": "Memory",
         "links": "{{n}} links written",
@@ -663,8 +662,8 @@
       }
     },
     "outcomes": {
-      "title": "From scattered evidence to reviewed action",
-      "lede": "Every output keeps its source, its reviewer and its result attached, so leadership audits decisions, not data.",
+      "title": "From scattered evidence to action",
+      "lede": "Every action keeps its source and its result attached, so leadership audits decisions, not data.",
       "ledgerLabel": "Work ubik produces after a trade decision",
       "memoryLabel": "Linked in memory",
       "indexLabel": "Produced work",
@@ -673,7 +672,7 @@
           "label": "Vendor replies",
           "status": "4 replied",
           "title": "Packaging vendors replied",
-          "copy": "One reviewed update went to every raw-material vendor. Replies are logged against the same programme.",
+          "copy": "One update went to every raw-material vendor. Replies are logged against the same programme.",
           "system": "Gmail"
         },
         {
@@ -684,17 +683,17 @@
           "system": "Carrier + shipment tracker"
         },
         {
-          "label": "Approval",
-          "status": "Approved",
-          "title": "Manager decisions are in",
-          "copy": "Leadership sees what was delegated, who approved it in their ubik, and the trade-off each manager accepted.",
+          "label": "Limits",
+          "status": "Set",
+          "title": "Manager limits are set",
+          "copy": "Leadership sees what was delegated, who set the limits in their ubik, and the trade-off each manager accepted.",
           "system": "Leadership view"
         },
         {
           "label": "ETA watch",
           "status": "Monitoring",
           "title": "ETA exceptions stay covered",
-          "copy": "The live watch separates healthy promises from shipments that need review before the next buyer update.",
+          "copy": "The live watch separates healthy promises from shipments that need a person before the next buyer update.",
           "system": "Fulfilment · live"
         }
       ]
@@ -702,12 +701,12 @@
     "platform": {
       "eyebrow": "Platform",
       "title": "Your systems hold the records, ubik connects the context",
-      "caption": "Understand the inputs, controls and responsibility behind every proposed next step.",
-      "flowLabel": "How a proposed action is produced",
+      "caption": "Understand the inputs, limits and responsibility behind every action.",
+      "flowLabel": "How an action is produced",
       "flow": [
-        "Approved sources",
+        "Connected sources",
         "Context + memory",
-        "Reviewed action",
+        "Action within limits",
         "Recorded outcome"
       ],
       "gridLabel": "The three layers of ubik's operating loop",
@@ -724,8 +723,8 @@
         },
         {
           "verb": "Act",
-          "title": "Reviewed action",
-          "copy": "ubik drafts the next step. A person on your team approves it."
+          "title": "Action within limits",
+          "copy": "ubik takes the next step within limits your team sets, and flags what needs a person."
         }
       ],
       "link": "See how ubik works",
@@ -749,8 +748,8 @@
           "ETA 18 Nov"
         ],
         "discrepancy": "480 vs 400 cartons",
-        "draft": "Follow-up drafted",
-        "review": "Procurement review"
+        "draft": "Follow-up sent",
+        "review": "Flagged to procurement"
       }
     },
     "controls": {
@@ -809,8 +808,8 @@
         "ourTeam": "ubik",
         "mapped": "5 steps mapped",
         "connected": "Connected",
-        "signsOff": "Signs off every write",
-        "rules": "Approval rules agreed",
+        "signsOff": "Sets the limits",
+        "rules": "Limits agreed",
         "access": [
           {
             "app": "outlook",
@@ -825,8 +824,8 @@
             "label": "Ask"
           }
         ],
-        "approved": "Every write approved",
-        "drafts": "Agent drafts",
+        "approved": "Every write logged",
+        "drafts": "Agents act",
         "people": {
           "before": "12",
           "after": "2"
@@ -891,7 +890,7 @@
         },
         {
           "q": "Can ubik send emails or change records on its own?",
-          "a": "No, sending and system writes wait for a named person to approve, and every change is logged."
+          "a": "Yes, within limits your team sets. ubik acts itself, shows your team the decisions that need a person, and logs every change so it can be reviewed."
         },
         {
           "q": "Does ubik train AI models on my data?",
@@ -929,9 +928,7 @@
     },
     "stack": {
       "viewAll": "View all workflows",
-      "approved": "Approved",
       "learned": "Learned",
-      "approve": "Approve",
       "items": {
         "quotes": {
           "title": "Inquiries and quotes",
@@ -979,7 +976,7 @@
               "app": "sap"
             },
             {
-              "name": "Counter drafted",
+              "name": "Counter sent",
               "by": {
                 "name": "Pricing agent",
                 "agent": true
@@ -987,7 +984,7 @@
               "app": "excel"
             },
             {
-              "name": "Sent",
+              "name": "Rule suggested",
               "by": {
                 "name": "Hannah Cole",
                 "role": "Commercial lead"
@@ -995,7 +992,7 @@
               "app": "outlook"
             },
             {
-              "name": "Kept",
+              "name": "Learned",
               "by": {
                 "name": "Memory agent",
                 "agent": true
@@ -1027,8 +1024,9 @@
             "role": "Commercial lead"
           },
           "learned": "Coastal Kitchen takes a counter within 3%. Counter before matching.",
+          "rule": "Counter first on Coastal Kitchen quotes, and match only above the 8% floor",
           "action": "Send",
-          "done": "Sent",
+          "done": "Countered at $3.95/lb, sent",
           "panel": {
             "kind": "mail",
             "subject": "PUD 31/40, 1,200 cartons",
@@ -1106,7 +1104,7 @@
               "app": "bc"
             },
             {
-              "name": "Options priced",
+              "name": "Payment requested",
               "by": {
                 "name": "Credit agent",
                 "agent": true
@@ -1114,7 +1112,7 @@
               "app": "excel"
             },
             {
-              "name": "Decided",
+              "name": "Rule suggested",
               "by": {
                 "name": "Ruth Kaplan",
                 "role": "Finance lead"
@@ -1122,7 +1120,7 @@
               "app": "outlook"
             },
             {
-              "name": "Kept",
+              "name": "Learned",
               "by": {
                 "name": "Memory agent",
                 "agent": true
@@ -1154,8 +1152,9 @@
             "role": "Finance lead"
           },
           "learned": "Pacific Rim pays later every month. Ask for payment first above the limit.",
-          "action": "Approve",
-          "done": "Approved",
+          "rule": "Ask Pacific Rim for payment first when an order goes over the limit",
+          "action": "Confirm",
+          "done": "Payment requested, order held",
           "panel": {
             "kind": "ledger",
             "account": "Pacific Rim Foods",
@@ -1220,7 +1219,7 @@
               "app": "odoo"
             },
             {
-              "name": "Push or re-source",
+              "name": "Plant pushed",
               "by": {
                 "name": "Supplier agent",
                 "agent": true
@@ -1228,7 +1227,7 @@
               "app": "sheets"
             },
             {
-              "name": "Decided",
+              "name": "Rule suggested",
               "by": {
                 "name": "Tomás Reyes",
                 "role": "Supplier control lead"
@@ -1236,7 +1235,7 @@
               "app": "whatsapp"
             },
             {
-              "name": "Kept",
+              "name": "Learned",
               "by": {
                 "name": "Memory agent",
                 "agent": true
@@ -1268,8 +1267,9 @@
             "role": "Supplier control lead"
           },
           "learned": "Mekong kept a pushed date on 3 of its last 4 orders.",
-          "action": "Approve",
-          "done": "Approved",
+          "rule": "Push Mekong before offering to re-source",
+          "action": "Confirm",
+          "done": "Plant pushed, new date asked",
           "panel": {
             "kind": "sheet",
             "file": "Mekong open POs, week 47.xlsx",
@@ -1346,7 +1346,7 @@
               "app": "sap"
             },
             {
-              "name": "Alert drafted",
+              "name": "Buyer told",
               "by": {
                 "name": "Tracking agent",
                 "agent": true
@@ -1354,7 +1354,7 @@
               "app": "outlook"
             },
             {
-              "name": "Sent",
+              "name": "Rule suggested",
               "by": {
                 "name": "Priya Nair",
                 "role": "Logistics lead"
@@ -1362,7 +1362,7 @@
               "app": "outlook"
             },
             {
-              "name": "Kept",
+              "name": "Learned",
               "by": {
                 "name": "Memory agent",
                 "agent": true
@@ -1394,6 +1394,7 @@
             "role": "Logistics lead"
           },
           "learned": "Colombo connections on this lane slip in November. Warn at loading.",
+          "rule": "Warn sales at loading on Colombo connections in November",
           "viz": {
             "kind": "journey",
             "carrier": "CMA CGM",
@@ -1424,8 +1425,8 @@
             "slip": "ETA 6 days later: planned 9 Dec, now 15 Dec",
             "fixed": "Karen Liu has the 15 Dec date"
           },
-          "action": "Approve",
-          "done": "Approved",
+          "action": "Confirm",
+          "done": "Karen Liu told the new date",
           "panel": {
             "kind": "feed",
             "ref": "AMCU9339472",
@@ -1619,7 +1620,7 @@
               "app": "pdf"
             },
             {
-              "name": "Fix drafted",
+              "name": "Fix requested",
               "by": {
                 "name": "Docs agent",
                 "agent": true
@@ -1627,7 +1628,7 @@
               "app": "outlook"
             },
             {
-              "name": "Signed off",
+              "name": "Rule suggested",
               "by": {
                 "name": "Daniel Ortiz",
                 "role": "Documentation lead"
@@ -1635,7 +1636,7 @@
               "app": "pdf"
             },
             {
-              "name": "Kept",
+              "name": "Learned",
               "by": {
                 "name": "Memory agent",
                 "agent": true
@@ -1666,9 +1667,10 @@
             "name": "Daniel Ortiz",
             "role": "Documentation lead"
           },
-          "learned": "Mekong's packing lists run short on cartons. Count them before sign-off.",
-          "action": "Sign off",
-          "done": "Signed off",
+          "learned": "Mekong's packing lists run short on cartons. Count them before release.",
+          "rule": "Count Mekong cartons against the packing list before release",
+          "action": "Confirm",
+          "done": "Supplier asked to reissue at the order's price",
           "panel": {
             "kind": "compare",
             "docs": [
@@ -1751,7 +1753,7 @@
               "app": "pdf"
             },
             {
-              "name": "Query drafted",
+              "name": "Query sent",
               "by": {
                 "name": "Duty agent",
                 "agent": true
@@ -1759,7 +1761,7 @@
               "app": "excel"
             },
             {
-              "name": "Approved",
+              "name": "Rule suggested",
               "by": {
                 "name": "Ruth Kaplan",
                 "role": "Finance lead"
@@ -1767,7 +1769,7 @@
               "app": "outlook"
             },
             {
-              "name": "Kept",
+              "name": "Learned",
               "by": {
                 "name": "Memory agent",
                 "agent": true
@@ -1799,8 +1801,9 @@
             "role": "Finance lead"
           },
           "learned": "Mekong has its own rate. Check every Mekong entry against 4.58%.",
+          "rule": "Check every Mekong entry against the 4.58% rate",
           "action": "Send query",
-          "done": "Query sent",
+          "done": "Query sent to the broker",
           "panel": {
             "kind": "entry",
             "title": "Entry summary, CBP 7501",
@@ -1882,7 +1885,7 @@
               "app": "excel"
             },
             {
-              "name": "Truck options",
+              "name": "Truck booked",
               "by": {
                 "name": "Yard agent",
                 "agent": true
@@ -1890,7 +1893,7 @@
               "app": "whatsapp"
             },
             {
-              "name": "Booked",
+              "name": "Rule suggested",
               "by": {
                 "name": "Priya Nair",
                 "role": "Logistics lead"
@@ -1898,7 +1901,7 @@
               "app": "whatsapp"
             },
             {
-              "name": "Kept",
+              "name": "Learned",
               "by": {
                 "name": "Memory agent",
                 "agent": true
@@ -1930,8 +1933,9 @@
             "role": "Logistics lead"
           },
           "learned": "Terminal and contract counts differ. Run on the earlier date.",
+          "rule": "Run free days from the earlier of the terminal and contract counts",
           "action": "Book",
-          "done": "Booked",
+          "done": "Priority truck booked, 15:00 today",
           "panel": {
             "kind": "slots",
             "box": "TCLU9920155",
@@ -2015,7 +2019,7 @@
               "app": "pdf"
             },
             {
-              "name": "Reply drafted",
+              "name": "Reply sent",
               "by": {
                 "name": "Cash agent",
                 "agent": true
@@ -2023,7 +2027,7 @@
               "app": "outlook"
             },
             {
-              "name": "Decided",
+              "name": "Rule suggested",
               "by": {
                 "name": "Ruth Kaplan",
                 "role": "Finance lead"
@@ -2031,7 +2035,7 @@
               "app": "bc"
             },
             {
-              "name": "Kept",
+              "name": "Learned",
               "by": {
                 "name": "Memory agent",
                 "agent": true
@@ -2063,8 +2067,9 @@
             "role": "Finance lead"
           },
           "learned": "Harborline's receivers sign clean, then claim short. Check the signed count first.",
+          "rule": "Check the signed count first on Harborline deductions",
           "action": "Send reply",
-          "done": "Sent",
+          "done": "Reply sent: short rejected, fee accepted",
           "panel": {
             "kind": "remit",
             "header": "Remittance advice, Harborline Foods",
@@ -2107,13 +2112,21 @@
         "finance": "Finance"
       },
       "stepsAria": "Steps in this workflow. Pick one to see it.",
-      "replay": "Play the steps again"
+      "replay": "Play the steps again",
+      "acted": "Done by ubik, within your limits",
+      "flagged": "Flagged to",
+      "rule": "Rule suggested",
+      "accept": "Accept",
+      "dismiss": "Dismiss",
+      "accepted": "Rule added",
+      "dismissed": "Dismissed",
+      "agents": "agents running in parallel"
     }
   },
   "pricing": {
     "seo": {
       "title": "Pricing | ubik",
-      "description": "ubik is priced per workflow, not per person, with no user or token limit. Enterprise adds more workflows and decision briefs."
+      "description": "ubik is priced per workflow, not per person, with no user or token limit. The first workflow runs with your team for 30 days, free."
     },
     "badge": "Pricing",
     "titleLead": "The best models,",
@@ -2121,7 +2134,7 @@
     "lede": "We route each step to the frontier model that can do it and pay for the tokens, so your bill reads the same in a quiet week and a full one.",
     "teammate": {
       "connectors": "Connectors",
-      "connectorsMore": "and 100+ more"
+      "connectorsMore": "and 100+ more · MCP, API and CLI coming soon"
     },
     "enterprise": {
       "name": "Enterprise",
@@ -2129,39 +2142,11 @@
       "summary": "Platform plus workflows, priced each. Decision briefs for the people who sign.",
       "features": [
         "Multiple workflows",
-        "Custom decision logic on your own context graph: every approval, exception and precedent, reused",
+        "Custom decision logic on your own context graph: every decision, exception and precedent, reused",
         "Policy engine and audit trail",
         "A trade expert and a product engineer on the account"
       ],
       "cta": "Talk to us"
-    },
-    "replaces": {
-      "title": "Only pay for outcomes",
-      "oldWay": "The old way",
-      "ubik": "ubik",
-      "rows": [
-        {
-          "old": "Per-seat SaaS, price grows with headcount",
-          "new": "One price per workflow, no user or token limit"
-        },
-        {
-          "old": "Six-month ERP implementation",
-          "new": "Scoped around the systems you already run"
-        },
-        {
-          "old": "Implementation consultants and transformation decks",
-          "new": "Trade expert and engineer on the account, included"
-        },
-        {
-          "old": "Forward-deployed engineers at day rates",
-          "new": "Workflows personalised, not configured or modular"
-        },
-        {
-          "old": "Four to seven coordinators chasing emails",
-          "new": "One teammate that chases, checks and prepares the decision"
-        }
-      ],
-      "closing": "Coordination used to be a payroll line. Now it is a workflow."
     },
     "apps": {
       "title": "ubik lives where your work is",
@@ -2174,47 +2159,66 @@
       ]
     },
     "faq": {
-      "badge": "Questions",
-      "title": "LLMs plan and draft, ubik controls the context",
+      "title": "Pricing questions",
       "items": [
         {
-          "q": "What data is shared with LLMs?",
+          "q": "How much does ubik cost?",
           "a": [
-            "ubik minimizes what is sent to external LLMs. Models are used for planning, reasoning and drafting actions, not for bulk raw-data ingestion.",
-            "Sensitive context like RFQs, supplier pricing, margins, customer names and credentials is kept in ubik's context layer. Customer data is never used to train third-party models."
+            "Per workflow, not per person, with no usage, token or seat limits. Each workflow is priced once it is scoped with your team."
           ]
         },
         {
-          "q": "What does a workflow include?",
+          "q": "Is there a free trial?",
           "a": [
-            "One production workflow on the full Workspace: the mobile app for the floor, organisational memory, email and WhatsApp ingestion, connectors for your ERP, CRM and 100+ more apps, and an audit trail on every write.",
-            "Everyone on the team can use it. You pay for the workflow, not the people."
-          ]
-        },
-        {
-          "q": "What happens after the first workflow?",
-          "a": [
-            "More workflows, each priced on its own, plus decision briefs for the people who sign.",
-            "Decisions run on your own context graph, so every approval, exception and precedent is kept and reused, with a policy engine, an audit trail, and a trade expert and a product engineer on the account."
-          ]
-        },
-        {
-          "q": "How do credentials and private files work?",
-          "a": [
-            "Credentials stay on-device. Private files are encrypted. ubik Meetings is designed to bridge desktop context to the Webapp without turning your local machine into a public data lake.",
-            "Audit trail on every change. SOC 2 in progress."
-          ]
-        },
-        {
-          "q": "Why no per-seat pricing?",
-          "a": [
-            "Because the floor should use it. A packing supervisor without an email address signs in with a phone number, and we are not charging you for that."
+            "Yes. Your first workflow runs on your own orders, documents and suppliers for 30 days, free."
           ]
         },
         {
           "q": "What counts as a workflow?",
           "a": [
-            "One repeatable job with a defined input, a check, and a human approval, for example yield reconciliation, packaging tracking, export documents or supplier follow-up."
+            "One repeatable job with an input, a check and the limits your team sets: supplier follow-up, export documents, packaging tracking or yield reconciliation."
+          ]
+        },
+        {
+          "q": "What does a workflow include?",
+          "a": [
+            "The full workspace for your whole team: the mobile app for the floor, email and WhatsApp intake, organisational memory, connectors for your ERP, CRM and 100+ apps, and an audit trail on every change."
+          ]
+        },
+        {
+          "q": "Do you charge for AI usage?",
+          "a": [
+            "No. ubik picks the model for each step and pays for the tokens, so your bill is the same in a quiet week and a busy one."
+          ]
+        },
+        {
+          "q": "Why not per seat?",
+          "a": [
+            "Because the floor should use it. A packing supervisor without an email address signs in with a phone number, at no extra cost."
+          ]
+        },
+        {
+          "q": "Do I need consultants to set it up?",
+          "a": [
+            "No. A trade expert and a product engineer work on your account, included, and the workflow fits around the ERP and inboxes you already run."
+          ]
+        },
+        {
+          "q": "What happens after the first workflow?",
+          "a": [
+            "Add more, each priced on its own. They share one record of your team's decisions, exceptions and precedents."
+          ]
+        },
+        {
+          "q": "What data goes to AI models?",
+          "a": [
+            "Only what a step needs to plan or draft. Supplier pricing, margins, customer names and credentials stay in ubik's own context layer, and your data never trains third-party models."
+          ]
+        },
+        {
+          "q": "How are credentials and files protected?",
+          "a": [
+            "Credentials stay on your device and files are encrypted. Every change is logged, and a SOC 2 Type II audit is in progress."
           ]
         }
       ]
@@ -2222,13 +2226,13 @@
     "start": {
       "name": "Make ubik your favourite employee",
       "price": "Free for 30 days",
-      "summary": "ubik comes with no usage, token or seat limits. Working 24x7 shouldn't come with caveats.",
+      "summary": "ubik comes with no usage, token or seat limits, because working 24x7 shouldn't come with caveats",
       "cta": "Request demo",
       "features": [
-        "Customise workflows and map them to your daily operations",
-        "Fine-tune ubik on your workspace for your hardest metric: revenue, cost or margin leakage",
-        "Pay only for outcomes and decisions delivered. The software is free.",
-        "A trade expert and a product engineer on the account"
+        "Define the outcomes, goals and metrics ubik owns",
+        "Runs on our cloud, your servers or local inference, or a mix of them",
+        "Your best people govern the agent loops, not build, operate or maintain them",
+        "No predatory pricing or vendor lock-in: migrate in one click"
       ]
     }
   },
@@ -2363,7 +2367,7 @@
             }
           ],
           "pick": 2,
-          "note": "Buyer promised 10 Nov. Revised date drafted for approval.",
+          "note": "Buyer promised 10 Nov. Revised date sent.",
           "links": [
             "MSK-2841",
             "SO-1182",
@@ -2414,11 +2418,11 @@
     },
     "seo": {
       "title": "How ubik works | Self-improving operating system for food trade",
-      "description": "How ubik reads your inbox, WhatsApp, ERP and documents, flags what changed, and drafts the next step for your team to approve."
+      "description": "How ubik reads your inbox, WhatsApp, ERP and documents, flags what changed, and takes the next step within limits your team sets."
     },
     "eyebrow": "Platform",
     "title": "How ubik works",
-    "lede": "Your systems keep the records. ubik reads them together, flags what changed and drafts the next step. A person on your team approves it.",
+    "lede": "Your systems keep the records. ubik reads them together, flags what changed and takes the next step. Your team sets the limits and ubik shows what needs a person.",
     "pace": {
       "title": "Five jobs, as they run in the product",
       "lede": "Pick one to see it."
@@ -2437,13 +2441,13 @@
         },
         {
           "label": "Writes",
-          "copy": "Only after a named person approves. Every write is logged with its source, reviewer and time."
+          "copy": "Within the limits your team sets. Every write is logged with its source, owner and time."
         }
       ],
       "failTitle": "When inputs are missing or stale",
       "fail": [
         "ubik stops and asks when an input is missing.",
-        "A draft is refreshed if its source changes before approval.",
+        "A draft is refreshed if its source changes before ubik acts.",
         "A failed send keeps the draft so it can be retried."
       ]
     },
@@ -2456,7 +2460,7 @@
       "items": {
         "workspace": {
           "name": "Workspace",
-          "line": "Where a person decides"
+          "line": "Where people set the limits"
         },
         "teammates": {
           "name": "Teammates",
@@ -2478,13 +2482,13 @@
       "workspace": {
         "title": "Buyer promise at risk",
         "detail": "Harbour Foods was promised 20 Nov. The container now lands 18 Nov and clears in 2 to 3 days.",
-        "draft": "Note to Harbour Foods, drafted",
-        "review": "Review",
-        "approve": "Approve",
-        "decides": "Decides",
+        "draft": "Note to Harbour Foods",
+        "decides": "Flagged to",
         "decider": "Planning lead",
         "copied": "Copied",
-        "copiedWho": "Sales"
+        "copiedWho": "Sales",
+        "sent": "Sent by ubik",
+        "flag": "Flagged to you"
       },
       "teammates": {
         "steps": [
@@ -2515,7 +2519,7 @@
           {
             "logo": "outlook",
             "label": "Outlook",
-            "what": "Note to the buyer, waiting for approval"
+            "what": "Note to the buyer, sent"
           }
         ]
       },
@@ -2549,13 +2553,13 @@
           },
           {
             "step": "The note to the buyer",
-            "by": "Language model, approved by a person"
+            "by": "Language model, within your limits"
           }
         ]
       },
       "loop": {
         "label": "Every fix comes back",
-        "copy": "Last time, your planner allowed Harbour Foods 2 days. This slip is 4, so ubik asks instead of sending."
+        "copy": "Last time, your planner allowed Harbour Foods 2 days. This slip is 4, so ubik flags it to you."
       }
     }
   },
@@ -2566,7 +2570,7 @@
     },
     "eyebrow": "Workflows",
     "title": "Workflows that run in the product today",
-    "lede": "Each one starts from the email, sheet or ERP record your team already gets, and ends with the next step done or waiting for approval.",
+    "lede": "Each one starts from the email, sheet or ERP record your team already gets, and ends with the next step done, or flagged to a person when it needs one.",
     "labels": {
       "all": "All workflows",
       "steps": "How it runs",
@@ -2576,7 +2580,8 @@
       "seeWorkflow": "See the workflow",
       "connects": "Connects to",
       "more": "+{{n}} more",
-      "moreNote": "reaches these too, from the same chat."
+      "moreNote": "reaches these too, from the same chat.",
+      "faq": "Questions teams ask"
     },
     "items": {
       "supplier-followups": {
@@ -2650,15 +2655,33 @@
               "to": "MSKU 4821930"
             }
           ]
-        }
+        },
+        "faq": [
+          {
+            "q": "Do suppliers need to log in to a portal?",
+            "a": "No. Each supplier gets an email with a sheet of only their open POs and replies the way they already do. ubik reads the reply back."
+          },
+          {
+            "q": "Which fields does ubik track from supplier replies?",
+            "a": "ETD, ETA, container number and bill of lading. A change shows as before and after, and fields that did not change stay out of the report."
+          },
+          {
+            "q": "What happens when a supplier does not reply?",
+            "a": "A reminder goes out on the schedule you set, then two levels of escalation. Unclear answers on several POs can be asked about in one email, sent from your own mailbox."
+          },
+          {
+            "q": "Which systems does it work with?",
+            "a": "Zoho, Gmail and Excel today, and Outlook, Google Sheets, NetSuite, Odoo, QuickBooks and WhatsApp through ubik's connectors."
+          }
+        ]
       },
       "shipment-documents": {
         "name": "Document verification",
         "audience": "Import documents team",
         "seoTitle": "Import document verification: invoice, packing list and B/L checked against the PO | ubik",
-        "seoDescription": "ubik files supplier documents to their PO, checks invoice, packing list, bill of lading and certificates against each other and the order, and drafts the email to fix what disagrees.",
+        "seoDescription": "ubik files supplier documents to their PO, checks invoice, packing list, bill of lading and certificates against each other and the order, and emails the supplier to fix what disagrees.",
         "summary": "Every document for a PO, checked against the others and the order.",
-        "lede": "ubik files each supplier document to its PO, checks it against the other documents and the order, and drafts the email that fixes what disagrees.",
+        "lede": "ubik files each supplier document to its PO, checks it against the other documents and the order, and sends the email that fixes what disagrees.",
         "steps": [
           {
             "title": "File",
@@ -2670,11 +2693,11 @@
           },
           {
             "title": "Fix",
-            "copy": "ubik drafts the email to the supplier or broker. You edit it and send."
+            "copy": "ubik emails the supplier or broker. Every email is logged."
           },
           {
-            "title": "Approve",
-            "copy": "A manager approves the PO, then the bill is created in your ERP."
+            "title": "Close",
+            "copy": "Within your limits, the bill is created in your ERP."
           }
         ],
         "outputs": [
@@ -2740,7 +2763,29 @@
           "action": "Chase missing documents",
           "send": "Send email",
           "invoice": "Invoice-PO-2481.pdf"
-        }
+        },
+        "faq": [
+          {
+            "q": "Which documents does ubik check?",
+            "a": "The commercial invoice, packing list, bill of lading and certificates, compared field by field with each other and with the PO."
+          },
+          {
+            "q": "How are documents matched to the right PO?",
+            "a": "From the documents themselves. ubik reads each supplier email and its attachments and files them to the PO they belong to, with no one sorting the inbox."
+          },
+          {
+            "q": "Does an AI model decide whether documents match?",
+            "a": "No. The cross-document checks are rules, not a model, and each disagreement is shown with the documents behind it."
+          },
+          {
+            "q": "Does ubik email suppliers or brokers itself?",
+            "a": "Yes, within limits your team sets. Every email is logged, and your team can see it and step in."
+          },
+          {
+            "q": "Can it create the bill in my ERP?",
+            "a": "Yes, within your limits. The bill is created in Zoho from the checked invoice, and the write is logged."
+          }
+        ]
       },
       "production-planning": {
         "name": "Production planning",
@@ -2871,22 +2916,26 @@
             {
               "from": "Customer",
               "text": "New allergen line on the 2 kg master carton.",
-              "file": ""
+              "file": "",
+              "ours": false
             },
             {
               "from": "You",
               "text": "Artwork attached for approval.",
-              "file": "MC-label-2kg_v2.psd"
+              "file": "MC-label-2kg_v2.psd",
+              "ours": true
             },
             {
               "from": "Customer",
               "text": "Move the lot code above the barcode.",
-              "file": ""
+              "file": "",
+              "ours": false
             },
             {
               "from": "You",
               "text": "Revised artwork attached.",
-              "file": "MC-label-2kg_v3.psd"
+              "file": "MC-label-2kg_v3.psd",
+              "ours": true
             }
           ],
           "status": "Waiting on customer",
@@ -2904,9 +2953,9 @@
         "name": "Export shipments",
         "audience": "Export documentation team",
         "seoTitle": "Export shipment documentation: booking to draft B/L in 15 stages | ubik",
-        "seoDescription": "ubik matches carrier and forwarder email to each export shipment, moves it through 15 stages on evidence, and drafts booking, SI and draft B/L emails for approval.",
+        "seoDescription": "ubik matches carrier and forwarder email to each export shipment, moves it through 15 stages on evidence, and sends booking, SI and draft B/L emails within limits you set.",
         "summary": "Every export shipment, staged by what has arrived.",
-        "lede": "ubik reads booking, SI, VGM and draft B/L mail, moves each shipment through 15 stages on evidence alone, and drafts the next email for you to approve.",
+        "lede": "ubik reads booking, SI, VGM and draft B/L mail, moves each shipment through 15 stages on evidence alone, and sends the next email within limits you set.",
         "steps": [
           {
             "title": "Read",
@@ -2917,8 +2966,8 @@
             "copy": "The draft B/L is compared with the SI, field by field."
           },
           {
-            "title": "Draft",
-            "copy": "The correction goes to the forwarder once you approve it."
+            "title": "Send",
+            "copy": "The correction goes to the forwarder, logged with the evidence behind it."
           },
           {
             "title": "Move",
@@ -2928,7 +2977,7 @@
         "outputs": [
           "One board of every shipment, by stage and health",
           "Who each shipment is waiting on, and the next action",
-          "Every outbound email approved before it goes"
+          "Every outbound email logged with its evidence"
         ],
         "stats": [
           {
@@ -2937,7 +2986,7 @@
           },
           {
             "value": "0.92",
-            "label": "Confidence below which an email waits for a person"
+            "label": "Confidence below which ubik asks a person"
           },
           {
             "value": "6",
@@ -2950,9 +2999,9 @@
         "name": "Production reconciliation",
         "audience": "Plant and finance",
         "seoTitle": "Production yield reconciliation for processing plants | ubik",
-        "seoDescription": "ubik reads a plant's daily grading, value addition and soaking reports, checks yields against your policy, asks the plant about every gap and sends the tallying report once all three are approved.",
+        "seoDescription": "ubik reads a plant's daily grading, value addition and soaking reports, checks yields against your policy, asks the plant about every gap and sends the tallying report once all three pass the checks.",
         "summary": "Three plant reports a day, tallied, every gap asked and answered.",
-        "lede": "Each plant sends its grading, value addition and soaking reports. ubik reads them cell by cell, tests every yield against your policy and drafts the question for each gap.",
+        "lede": "Each plant sends its grading, value addition and soaking reports. ubik reads them cell by cell, tests every yield against your policy and asks the plant about each gap.",
         "steps": [
           {
             "title": "Read",
@@ -2964,17 +3013,17 @@
           },
           {
             "title": "Ask",
-            "copy": "You pick the findings and send the drafted question. The plant's reply is read back."
+            "copy": "ubik sends the question for each finding. The plant's reply is read back."
           },
           {
             "title": "Tally",
-            "copy": "Once all three reports are approved, the grade-wise tallying report goes to the plant."
+            "copy": "Once all three reports pass the checks, the grade-wise tallying report goes to the plant."
           }
         ],
         "outputs": [
           "Findings with root cause, corrective action, owner and due date",
           "A grade-wise tallying sheet per plant per day",
-          "An approval trail for every report"
+          "A log for every report"
         ],
         "stats": [
           {
@@ -2987,18 +3036,36 @@
           },
           {
             "value": "All 3",
-            "label": "Reports approved before the tallying report can go"
+            "label": "Reports passing checks before the tallying report goes"
           }
         ],
-        "cta": "Request demo"
+        "cta": "Request demo",
+        "faq": [
+          {
+            "q": "Which plant reports does ubik read?",
+            "a": "Grading, value addition and soaking reports: three per plant per day. Each figure is kept with the cell it came from."
+          },
+          {
+            "q": "How does ubik find yield gaps?",
+            "a": "Every yield is tested against the policy you set. A yield outside it becomes a finding with root cause, corrective action, owner and due date."
+          },
+          {
+            "q": "Who asks the plant about a gap?",
+            "a": "ubik sends the question for each finding, and the plant's reply is read back against it."
+          },
+          {
+            "q": "When does the tallying report go to the plant?",
+            "a": "Only once all three reports for the day pass the checks. Then the grade-wise tallying report goes out, with a log for every report."
+          }
+        ]
       },
       "production-sheets": {
         "name": "Production sheets",
         "audience": "Plant floor and office",
         "seoTitle": "Production sheets | ubik",
-        "seoDescription": "Operators photograph handwritten production sheets. ubik reads them with two OCR engines, checks the arithmetic, routes doubtful cells back to the operator and publishes approved figures.",
-        "summary": "Handwritten floor sheets in, approved figures out.",
-        "lede": "Operators photograph the handwritten sheet. Two OCR engines read it, its own arithmetic checks it, a manager approves it, and the figures land in your data warehouse.",
+        "seoDescription": "Operators photograph handwritten production sheets. ubik reads them with two OCR engines, checks the arithmetic, routes doubtful cells back to the operator and publishes checked figures.",
+        "summary": "Handwritten floor sheets in, checked figures out.",
+        "lede": "Operators photograph the handwritten sheet. Two OCR engines read it, its own arithmetic checks it, doubtful cells go back to the operator, and the figures land in your data warehouse.",
         "steps": [
           {
             "title": "Snap",
@@ -3013,14 +3080,14 @@
             "copy": "Cells that fail the sum or split the engines go back to the operator, worst first."
           },
           {
-            "title": "Approve",
-            "copy": "A manager approves, every correction carries a reason, and the figures publish."
+            "title": "Publish",
+            "copy": "The figures publish, and every correction carries a reason."
           }
         ],
         "outputs": [
           "What each shift owes, and what is still due",
           "Every corrected cell, with who changed it and why",
-          "Approved figures in your data warehouse"
+          "Checked figures in your data warehouse"
         ],
         "stats": [
           {
@@ -3042,9 +3109,9 @@
         "name": "Replenishment",
         "audience": "Purchasing and inventory",
         "seoTitle": "Replenishment for importers: reorder from stock, forecast and what is at sea | ubik",
-        "seoDescription": "ubik combines ERP stock, open POs, your forecast and supplier ETAs into a reorder call per item: reorder, no order, shortage, excess or watch. A person approves; nothing goes to suppliers.",
+        "seoDescription": "ubik combines ERP stock, open POs, your forecast and supplier ETAs into a reorder call per item: reorder, no order, shortage, excess or watch. ubik acts within the limits you set.",
         "summary": "What to reorder, from stock, forecast and what is already at sea.",
-        "lede": "ubik reads ERP stock and open POs, your forecast and the ETAs suppliers report, and queues one call per item for a person to approve.",
+        "lede": "ubik reads ERP stock and open POs, your forecast and the ETAs suppliers report, and makes one call per item within the limits you set.",
         "steps": [
           {
             "title": "Read",
@@ -3056,17 +3123,17 @@
           },
           {
             "title": "Adjust",
-            "copy": "Approve as recommended, or change the quantity and approve that."
+            "copy": "Keep the recommendation, or change a quantity and ubik uses that."
           },
           {
             "title": "Draft",
-            "copy": "Approval writes the action: how many containers, how many cases, for when."
+            "copy": "ubik writes the action: how many containers, how many cases, for when."
           }
         ],
         "outputs": [
           "A reorder call for every item, with the numbers behind it",
           "Adjusted quantities with the reason kept",
-          "Action drafts your team places"
+          "Actions ubik takes, within your limits"
         ],
         "stats": [
           {
@@ -3079,7 +3146,7 @@
           },
           {
             "value": "0",
-            "label": "Orders sent to suppliers by ubik: a person places them"
+            "label": "Orders placed above the limits you set"
           }
         ],
         "cta": "Request demo"

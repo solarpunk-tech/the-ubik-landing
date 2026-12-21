@@ -16,8 +16,7 @@ type CardCopy = {
   draftTo: string;
   draftBody: string;
   owner: string;
-  edit: string;
-  approve: string;
+  acted?: string;
   footnote: string;
 };
 
@@ -45,7 +44,7 @@ export function UbikWord({ className }: { className?: string }) {
 /**
  * The homepage's one complete, labelled example, drawn as the product would
  * show it: a buyer's WhatsApp order change against the ERP and the plant's
- * stock, the sources it read, and a drafted reply waiting for a person to approve.
+ * stock, the sources it read, and a reply ubik sent within the limits the team set.
  */
 export function SupplierExampleCard() {
   const { t } = useTranslation();
@@ -69,7 +68,7 @@ export function SupplierExampleCard() {
         <div className="p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="rounded-full border border-border px-2.5 py-0.5 text-[12.5px] font-medium tabular-nums">{card.entity}</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-support/20 px-2.5 py-0.5 text-[12px] font-medium text-support-text">
+            <span className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-support-text">
               <span aria-hidden className="size-1.5 rounded-full bg-current" />
               {card.status}
             </span>
@@ -87,7 +86,7 @@ export function SupplierExampleCard() {
             </thead>
             <tbody className="tabular-nums">
               {card.rows.map((row) => (
-                <tr key={row.field} className={row.match ? undefined : "bg-destructive/5"}>
+                <tr key={row.field}>
                   <th scope="row" className="border-t border-border px-3 py-2 text-left font-medium">{row.field}</th>
                   <td className="border-t border-border px-3 py-2">{row.po}</td>
                   <td className={cn("border-t border-border px-3 py-2", !row.match && "font-semibold text-destructive")}>
@@ -123,7 +122,7 @@ export function SupplierExampleCard() {
         <span className="truncate">{card.agent}</span>
       </div>
 
-      {/* The draft, lifted off the record it came from, waiting on a person. */}
+      {/* The reply ubik sent, lifted off the record it came from. */}
       <div className="relative mx-3 -mt-6 rounded-xl border border-border bg-card p-4 shadow-xl sm:absolute sm:bottom-0 sm:left-auto sm:right-[-1rem] sm:mx-0 sm:mt-0 sm:w-[22rem]">
         <div className="flex items-center justify-between gap-2">
           <p className="text-[12.5px] font-semibold text-primary-text">{card.draftLabel}</p>
@@ -131,10 +130,12 @@ export function SupplierExampleCard() {
         </div>
         <p className="mt-1 text-[12.5px] text-muted-foreground">{card.draftTo}</p>
         <p className="mt-2 line-clamp-2 text-[13.5px] leading-5">{card.draftBody}</p>
-        <div className="mt-3 flex justify-end gap-2">
-          <span className="inline-flex h-8 items-center rounded-md border border-border bg-card px-3 text-[13px] font-medium shadow-xs">{card.edit}</span>
-          <span className="inline-flex h-8 items-center rounded-md bg-primary px-3 text-[13px] font-medium text-primary-foreground shadow-xs">{card.approve}</span>
-        </div>
+        {card.acted ? (
+          <p className="mt-3 flex items-center gap-1.5 text-[13px] font-medium text-ok-text">
+            <CheckIcon aria-hidden weight="bold" />
+            {card.acted}
+          </p>
+        ) : null}
       </div>
     </figure>
   );

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowBendUpLeftIcon, CheckIcon } from "@phosphor-icons/react";
+import { ArrowBendUpLeftIcon, CheckIcon, FlagIcon } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -18,7 +18,7 @@ type LayersCopy = {
   case: string;
   aria: string;
   items: Record<Layer, { name: string; line: string }>;
-  workspace: Record<"title" | "detail" | "draft" | "review" | "approve" | "decides" | "decider" | "copied" | "copiedWho", string>;
+  workspace: Record<"title" | "detail" | "draft" | "sent" | "flag" | "decides" | "decider" | "copied" | "copiedWho", string>;
   teammates: { steps: string[] };
   apps: { rows: { logo: string; label: string; what: string }[] };
   harness: { chain: string[]; was: string; wasWhen: string; now: string; nowWhen: string; next: string; nextTime: string };
@@ -114,17 +114,21 @@ function LayerBody({ layer, copy }: { layer: Layer; copy: LayersCopy }) {
       const w = copy.workspace;
       return (
         <div className="grid gap-5">
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2">
             <span className="size-2.5 bg-destructive" aria-hidden />
             <p className="text-xl font-semibold">{w.title}</p>
+            <span className="inline-flex items-center gap-1 rounded-md border border-border bg-background px-2 py-0.5 text-xs font-medium text-support-text sm:ml-auto">
+              <FlagIcon aria-hidden weight="fill" />
+              {w.flag}
+            </span>
           </div>
           <p className="max-w-2xl text-base leading-7 text-muted-foreground">{w.detail}</p>
           <div className="flex flex-wrap items-center gap-3 border-t border-border pt-5">
             <img src="/logos/outlook.svg" alt="" className="size-5" />
             <span className="text-sm font-medium">{w.draft}</span>
-            <span className="ml-auto flex gap-2">
-              <span className="inline-flex min-h-10 items-center rounded-md border border-border-strong px-4 text-sm font-medium">{w.review}</span>
-              <span className="inline-flex min-h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground">{w.approve}</span>
+            <span className="ml-auto inline-flex items-center gap-1.5 text-sm font-medium text-ok-text">
+              <CheckIcon aria-hidden weight="bold" />
+              {w.sent}
             </span>
           </div>
           <dl className="grid grid-cols-2 gap-4 text-sm sm:max-w-md">

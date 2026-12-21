@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
  * One small picture per workflow, filling the left column of a stack card. Each is scoped to
  * the same record the decision panel shows, so it reads as "this shipment", not a market claim,
  * and each shows the change the loop makes: the "before" state while ubik senses and decides,
- * the "after" state once a person has approved. Forms follow the shape of the data (ubik-design:
+ * the "after" state once ubik has acted. Forms follow the shape of the data (ubik-design:
  * chart form follows data shape; squares only for checklists; colour only the exceptions).
  *
  *   people  people involved before, the few who decide after (organisational change)

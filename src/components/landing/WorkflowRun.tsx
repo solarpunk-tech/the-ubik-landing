@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
-import { CheckIcon, MinusIcon, PaperPlaneTiltIcon, WarningIcon } from "@phosphor-icons/react";
+import { CheckIcon, CircleNotchIcon, FlagIcon, LockSimpleIcon, MinusIcon, WarningIcon } from "@phosphor-icons/react";
 import { useReducedMotion } from "motion/react";
 import { Badge } from "@/components/ui/badge";
 import { AppMark, fileLogo } from "@/components/landing/AppMark";
 import { appIcons, workflowApps } from "@/lib/apps";
-import { Button } from "@/components/ui/button";
+import { workflowRunLoaders } from "@/lib/i18n-data";
 import { useInView } from "@/lib/use-in-view";
+import { useLocalized, useStrings } from "@/lib/use-localized";
 import { cn } from "@/lib/utils";
 import {
   workflowRuns,
@@ -22,7 +23,7 @@ import type { WorkflowSlug, WorkflowStep } from "@/lib/workflows";
 const STEP_MS = 5600;
 const PHASE_MS = 1700;
 
-/* Status is a mark and a label. Colour sits on the text only when something is flagged or late. */
+/* Status chips: one neutral outline for every state. Colour sits on the text only, when something is flagged or late. No tints. */
 const toneClass: Record<Pill["tone"], string> = {
   ok: "text-foreground",
   warn: "text-support-text",
@@ -32,9 +33,30 @@ const toneClass: Record<Pill["tone"], string> = {
 
 function PillTag({ pill, className }: { pill: Pill; className?: string }) {
   return (
-    <span className={cn("inline-flex items-center gap-1 whitespace-nowrap text-[11.5px] font-medium transition-colors duration-500", toneClass[pill.tone], className)}>
+    <span className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-border bg-background px-1.5 py-0.5 text-[11px] font-medium leading-4 transition-colors duration-500", toneClass[pill.tone], className)}>
       {pill.tone === "ok" ? <CheckIcon aria-hidden weight="bold" className="text-ok-text" /> : pill.tone === "bad" || pill.tone === "warn" ? <WarningIcon aria-hidden weight="fill" /> : <MinusIcon aria-hidden weight="bold" />}
       {pill.text}
+    </span>
+  );
+}
+
+/* While ubik works a row, the chip spins; then the verdict pops in. */
+function Working({ on, pill, className, delay = 0 }: { on: boolean; pill: Pill; className?: string; delay?: number }) {
+  const tr = useStrings(workflowRunLoaders);
+  return on ? (
+    <PillTag pill={pill} className={cn("run-pop", className)} />
+  ) : (
+    <span className={cn("inline-flex items-center gap-1 rounded-md border border-dashed border-border px-1.5 py-0.5 text-[11px] font-medium leading-4 text-muted-foreground", className)} style={{ animationDelay: `${delay}ms` }}>
+      <CircleNotchIcon aria-hidden weight="bold" className="animate-spin" /> {tr("Working")}
+    </span>
+  );
+}
+
+/* A chip that shows ubik is doing the work: a spinner and a short word, then the receipt takes its place. */
+function Doing({ text, className }: { text: string; className?: string }) {
+  return (
+    <span className={cn("inline-flex items-center gap-1 rounded-md border border-dashed border-border px-1.5 py-0.5 text-[11px] font-medium leading-4 text-muted-foreground", className)}>
+      <CircleNotchIcon aria-hidden weight="bold" className="animate-spin" /> {text}
     </span>
   );
 }
@@ -44,45 +66,50 @@ const label = "text-[12px] font-semibold text-muted-foreground";
 
 function ListPanel({ s, phase }: { s: ListScreen; phase: number }) {
   return (
-    <div className={cn("grid gap-4", s.side && "lg:grid-cols-[1.3fr_1fr] lg:gap-8")}>
+    <div className={cn("grid gap-4", s.side && "lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-4")}>
       <div>
         <p className={label}>{s.title}</p>
-        <ul className="mt-3 grid gap-4">
+        <ul className="mt-3 grid gap-2">
           {s.rows.map((row, index) => (
-            <li key={row.title} className="run-row" style={{ animationDelay: `${index * 180}ms` }}>
-              <p className="flex items-center gap-2 text-[13px] font-medium">
-                {row.icon ? <img src={row.icon} alt="" className="size-3.5 shrink-0 object-contain" /> : null}
-                <span className="min-w-0 flex-1 truncate">{row.title}</span>
-                {!row.reason ? <PillTag pill={row.pill} className={reveal(phase >= 1)} /> : null}
-              </p>
-              {row.meta ? <p className="mt-1 text-[12px] text-muted-foreground">{row.meta}</p> : null}
+            <li
+              key={row.title}
+              className="run-row rounded-xl border border-border bg-background px-3 py-2.5"
+              style={{ animationDelay: `${index * 140}ms` }}
+            >
+              <div className="flex items-center gap-2.5">
+                {row.icon ? (
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-lg border border-border bg-card">
+                    <img src={row.icon} alt="" className="size-3.5 object-contain" />
+                  </span>
+                ) : null}
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[13px] font-medium">{row.title}</p>
+                  {row.meta ? <p className="truncate text-[11.5px] text-muted-foreground">{row.meta}</p> : null}
+                </div>
+                <Working on={phase >= 1} pill={row.pill} delay={index * 120} />
+              </div>
               {row.files ? (
-                <p className="mt-1.5 flex flex-wrap gap-y-1">
+                <p className="mt-2 flex flex-wrap gap-1.5 pl-[2.375rem]">
                   {row.files.map((file) => (
-                    <span key={file} className="inline-flex items-center gap-1 pr-2 text-[12px] text-muted-foreground">
-                      <AppMark src={fileLogo(file)} className="size-3.5" /> {file}
+                    <span key={file} className="inline-flex items-center gap-1 rounded-md border border-border bg-card px-1.5 py-0.5 text-[11.5px] text-muted-foreground">
+                      <AppMark src={fileLogo(file)} className="size-3" /> {file}
                     </span>
                   ))}
                 </p>
               ) : null}
-              {row.reason ? (
-                <p className={cn("mt-2 flex flex-wrap items-center gap-2 text-[12px]", reveal(phase >= 1))}>
-                  <PillTag pill={row.pill} />
-                  <span className="text-muted-foreground">{row.reason}</span>
-                </p>
-              ) : null}
+              {row.reason ? <p className={cn("mt-1.5 pl-[2.375rem] text-[11.5px] text-muted-foreground", reveal(phase >= 1))}>{row.reason}</p> : null}
             </li>
           ))}
         </ul>
       </div>
       {s.side ? (
-        <div>
+        <div className="self-start rounded-xl border border-border bg-background p-3">
           <p className={label}>{s.side.title}</p>
-          <ul className="mt-3 grid gap-3">
+          <ul className="mt-2 grid divide-y divide-border">
             {s.side.items.map((item) => (
-              <li key={item.label} className="flex items-center justify-between gap-2 text-[12.5px]">
-                {item.label}
-                <PillTag pill={phase >= 2 ? item.after : item.before} />
+              <li key={item.label} className="flex items-center justify-between gap-2 py-2 text-[12.5px]">
+                <span className="min-w-0">{item.label}</span>
+                <PillTag key={phase >= 2 ? "after" : "before"} pill={phase >= 2 ? item.after : item.before} className={phase >= 2 ? "run-pop" : undefined} />
               </li>
             ))}
           </ul>
@@ -92,29 +119,40 @@ function ListPanel({ s, phase }: { s: ListScreen; phase: number }) {
   );
 }
 
-function ComparePanel({ s, phase }: { s: CompareScreen; phase: number }) {
+function ComparePanel({ s, phase, diff }: { s: CompareScreen; phase: number; diff: boolean }) {
+  const afterCol = s.columns.length - 1;
+  const beforeCol = s.columns.length - 2;
+  /* Only a true before/after table strikes the old value through (`diff`, decided on the English columns). */
   return (
     <div>
       <p className={label}>{s.title}</p>
-      <div className="mt-2 overflow-x-auto">
+      <div className="mt-3 overflow-x-auto rounded-xl border border-border bg-background">
         <table className="w-full min-w-[28rem] text-left text-[12.5px]">
-          <thead className="border-b border-border text-[11px] text-muted-foreground">
+          <thead className="border-b border-border bg-card text-[11px] text-muted-foreground">
             <tr>
-              {[...s.columns, ""].map((head, index) => <th key={`${head}-${index}`} className="px-3 py-2 font-medium first:pl-0 last:pr-0">{head}</th>)}
+              {[...s.columns, ""].map((head, index) => <th key={`${head}-${index}`} className="whitespace-nowrap px-2.5 py-2 font-medium">{head}</th>)}
             </tr>
           </thead>
-          <tbody>
-            {s.rows.map((row) => {
-              const hot = phase >= 1 && row.verdict.tone === "bad";
+          <tbody className="divide-y divide-border">
+            {s.rows.map((row, rowIndex) => {
+              const checked = phase >= 1;
+              const changed = checked && row.verdict.tone !== "muted" && row.flag !== undefined;
+              const hot = checked && row.verdict.tone === "bad";
               return (
-                <tr key={row.cells.join("|")} className="transition-colors duration-500">
+                <tr key={row.cells.join("|")} className="run-row" style={{ animationDelay: `${rowIndex * 120}ms` }}>
                   {row.cells.map((cell, cellIndex) => (
-                    <td key={cellIndex} className={cn("px-3 py-2.5 first:pl-0", cellIndex === 0 ? "font-medium" : "font-mono tabular-nums", hot && row.flag === cellIndex && "font-semibold text-destructive")}>
-                      {cell}
+                    <td key={cellIndex} className={cn("px-2.5 py-2.5", cellIndex === 0 ? "whitespace-nowrap font-medium" : diff && cellIndex === 1 ? "text-muted-foreground" : diff ? "whitespace-nowrap font-mono tabular-nums" : "font-mono tabular-nums")}>
+                      {diff && changed && cellIndex === beforeCol && row.flag === afterCol ? (
+                        <span className="text-muted-foreground line-through decoration-1">{cell}</span>
+                      ) : changed && cellIndex === row.flag ? (
+                        <span className={cn("run-pop font-semibold", hot ? "text-destructive" : "text-primary-text")}>{cell}</span>
+                      ) : (
+                        cell
+                      )}
                     </td>
                   ))}
-                  <td className="px-3 py-2.5 pr-0 text-right">
-                    <PillTag pill={row.verdict} className={reveal(phase >= 1)} />
+                  <td className="px-2.5 py-2.5 text-right">
+                    <Working on={checked} pill={row.verdict} delay={rowIndex * 120} />
                   </td>
                 </tr>
               );
@@ -140,24 +178,32 @@ function ComparePanel({ s, phase }: { s: CompareScreen; phase: number }) {
 }
 
 function DraftPanel({ s, phase, mail }: { s: DraftScreen; phase: number; mail?: string }) {
+  const tr = useStrings(workflowRunLoaders);
   return (
-    <div>
-      <div className="grid gap-1 border-b border-border pb-3 text-[12.5px]">
-        <p className="flex items-center gap-1.5"><AppMark src={mail} className="size-3.5" /><span className="inline-block w-[3.25rem] text-muted-foreground">To</span> {s.to}</p>
-        <p className="flex items-center gap-1.5"><span className="inline-block w-[1.875rem] shrink-0" /><span className="inline-block w-[3.25rem] shrink-0 text-muted-foreground">Subject</span> {s.subject}</p>
+    <div className="overflow-hidden rounded-xl border border-border bg-background">
+      <div className="grid gap-1.5 border-b border-border bg-card px-3.5 py-2.5 text-[12.5px]">
+        <p className="flex items-center gap-2"><span className="w-[3.25rem] text-muted-foreground">{tr("To")}</span><AppMark src={mail} className="size-3.5" /> {s.to}</p>
+        <p className="flex items-center gap-2"><span className="w-[3.25rem] shrink-0 text-muted-foreground">{tr("Subject")}</span> <span className="font-medium">{s.subject}</span></p>
       </div>
-      <div className="grid gap-2 py-3 text-[13px] leading-6">
-        {s.body.map((line) => <p key={line}>{line}</p>)}
-        {s.attached ? <p className="flex items-center gap-1.5 text-muted-foreground"><AppMark src={fileLogo(s.attached)} className="size-3.5" /> {s.attached}</p> : null}
+      <div className="grid gap-2 px-3.5 py-3 text-[13px] leading-6">
+        {s.body.map((line, index) => (
+          <p key={line} className="run-type" style={{ animationDelay: `${150 + index * 380}ms` }}>
+            {line}
+            {index === s.body.length - 1 && phase === 0 ? <span aria-hidden className="run-caret ml-0.5 inline-block h-4 w-px translate-y-0.5 bg-foreground" /> : null}
+          </p>
+        ))}
+        {s.attached ? (
+          <p className="run-type inline-flex w-fit items-center gap-1.5 rounded-md border border-border bg-card px-2 py-1 text-[12px] text-muted-foreground" style={{ animationDelay: `${150 + s.body.length * 380}ms` }}>
+            <AppMark src={fileLogo(s.attached)} className="size-3.5" /> {s.attached}
+          </p>
+        ) : null}
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-        <p className="text-[12px] text-muted-foreground">{s.note}</p>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-3.5 py-2.5">
+        <p className="flex items-center gap-1.5 text-[12px] text-muted-foreground"><LockSimpleIcon aria-hidden /> {s.note}</p>
         {phase >= 2 ? (
-          <span className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-primary-text"><CheckIcon aria-hidden weight="bold" /> {s.sent}</span>
+          <span className="run-pop inline-flex items-center gap-1.5 text-[12.5px] font-medium text-primary-text"><CheckIcon aria-hidden weight="bold" /> {s.sent}</span>
         ) : (
-          <Button size="sm" className={cn(phase === 1 && "ring-2 ring-primary ring-offset-2 ring-offset-card")}>
-            <PaperPlaneTiltIcon data-icon="inline-start" aria-hidden /> {s.send}
-          </Button>
+          <Doing text={tr(phase === 1 ? "Sending" : "Writing")} />
         )}
       </div>
     </div>
@@ -165,54 +211,81 @@ function DraftPanel({ s, phase, mail }: { s: DraftScreen; phase: number; mail?: 
 }
 
 function ApprovePanel({ s, phase }: { s: ApproveScreen; phase: number }) {
+  const tr = useStrings(workflowRunLoaders);
+  const passed = phase >= 1 ? s.checks.length : 1;
   return (
-    <div className={cn("grid gap-4", s.side && "lg:grid-cols-2 lg:gap-6")}>
-      <div>
+    <div className={cn("grid gap-4", s.side && "lg:grid-cols-2 lg:gap-4")}>
+      <div className="rounded-xl border border-border bg-background p-3.5">
         <p className="flex items-center justify-between gap-2 text-[13px] font-semibold">
           {s.title} {s.badge ? <Badge variant="outline" className="rounded-md font-mono">{s.badge}</Badge> : null}
         </p>
+        <div className="mt-3 flex items-center gap-2 text-[11px] text-muted-foreground">
+          <span className="h-1 flex-1 overflow-hidden rounded-full bg-border">
+            <span className="block h-full rounded-full bg-primary transition-[width] duration-700 ease-out" style={{ width: `${(passed / s.checks.length) * 100}%` }} />
+          </span>
+          <span className="tabular-nums">{passed}/{s.checks.length} {tr("checks")}</span>
+        </div>
         <ul className="mt-3 grid gap-1.5 text-[12.5px]">
-          {s.checks.map((line, index) => (
-            <li key={line} className={cn("flex items-start gap-2", reveal(phase >= 1 || index === 0))} style={{ transitionDelay: `${index * 140}ms` }}>
-              <CheckIcon aria-hidden weight="bold" className="mt-0.5 shrink-0 text-primary-text" /> {line}
-            </li>
-          ))}
+          {s.checks.map((line, index) => {
+            const on = phase >= 1 || index === 0;
+            return (
+              <li key={line} className="flex items-start gap-2">
+                <span className={cn("mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border transition-colors duration-300", on ? "border-primary bg-primary text-primary-foreground" : "border-border")} style={{ transitionDelay: `${index * 140}ms` }}>
+                  {on ? <CheckIcon aria-hidden weight="bold" className="size-2.5" /> : null}
+                </span>
+                <span className={cn("transition-colors duration-300", on ? "text-foreground" : "text-muted-foreground")} style={{ transitionDelay: `${index * 140}ms` }}>{line}</span>
+              </li>
+            );
+          })}
         </ul>
-        {phase >= 2 ? (
-          <p className="mt-4 flex items-center gap-1.5 text-[12.5px] font-medium text-primary-text"><CheckIcon aria-hidden weight="bold" /> {s.done}</p>
-        ) : (
-          <Button size="sm" className={cn("mt-4 w-full", phase === 1 && "ring-2 ring-primary ring-offset-2 ring-offset-card")}>{s.button}</Button>
-        )}
+        <div className="mt-4 grid gap-2">
+          <div className="flex min-h-7 flex-wrap items-center gap-x-2.5 gap-y-1">
+            {phase >= 2 ? (
+              <>
+                <p className="run-pop flex items-center gap-1.5 text-[12.5px] font-medium text-primary-text"><CheckIcon aria-hidden weight="bold" /> {s.done}</p>
+                <span className="run-pop inline-flex items-center rounded-md border border-border bg-background px-1.5 py-0.5 text-[11px] font-medium leading-4 text-muted-foreground">{tr("Logged")}</span>
+              </>
+            ) : (
+              <Doing text={tr(phase === 1 ? "Working" : "Checking")} />
+            )}
+          </div>
+          {s.flag ? (
+            <p className={cn("flex items-center gap-1.5 text-[12.5px] font-medium text-support-text", reveal(phase >= 2))}><FlagIcon aria-hidden weight="fill" /> {s.flag}</p>
+          ) : null}
+        </div>
         {s.footnote ? <p className="mt-3 text-[11px] leading-4 text-muted-foreground">{s.footnote}</p> : null}
       </div>
       {s.side ? (
-        <div className={cn("lg:border-l lg:border-border lg:pl-6", reveal(phase >= 1))}>
+        <div className={cn("rounded-xl border border-border bg-background p-3.5", reveal(phase >= 1))}>
           <p className="flex items-center gap-2 text-[13px] font-semibold">{s.side.icon ? <AppMark src={s.side.icon} /> : null} {s.side.title}</p>
           <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[12.5px]">
             {s.side.rows.map(([key, value]) => (
               <div key={key} className="contents">
                 <dt className="text-muted-foreground">{key}</dt>
-                <dd className="min-w-0 break-words">{value}</dd>
+                <dd className="min-w-0 break-words font-medium">{value}</dd>
               </div>
             ))}
           </dl>
-          {phase >= 2 ? (
-            <p className="mt-4 flex items-center gap-1.5 text-[12.5px] font-medium text-primary-text"><CheckIcon aria-hidden weight="bold" /> {s.side.done}</p>
-          ) : (
-            <Button size="sm" variant="outline" className="mt-4 w-full">{s.side.button}</Button>
-          )}
+          <div className="mt-4 flex min-h-7 items-center">
+            {phase >= 2 ? (
+              <p className="run-pop flex items-center gap-1.5 text-[12.5px] font-medium text-primary-text"><CheckIcon aria-hidden weight="bold" /> {s.side.done}</p>
+            ) : (
+              <Doing text={tr("Working")} />
+            )}
+          </div>
         </div>
       ) : null}
     </div>
   );
 }
 
-function Screen({ screen, phase, mail }: { screen: RunScreen; phase: number; mail?: string }) {
+/** `en` is the same screen in English: structure decisions (like the before/after table) never depend on translated text. */
+function Screen({ screen, en, phase, mail }: { screen: RunScreen; en: RunScreen; phase: number; mail?: string }) {
   switch (screen.kind) {
     case "list":
       return <ListPanel s={screen} phase={phase} />;
     case "compare":
-      return <ComparePanel s={screen} phase={phase} />;
+      return <ComparePanel s={screen} phase={phase} diff={en.kind === "compare" && isBeforeAfter(en.columns)} />;
     case "draft":
       return <DraftPanel s={screen} phase={phase} mail={mail} />;
     case "approve":
@@ -220,10 +293,12 @@ function Screen({ screen, phase, mail }: { screen: RunScreen; phase: number; mai
   }
 }
 
+const isBeforeAfter = (columns: string[]) => columns[columns.length - 2] === "Before" && columns[columns.length - 1] === "After";
+
 /** The mail app this workflow reads and sends from, as its mark. */
 const mailFor = (slug: WorkflowSlug) => (workflowApps[slug].core.includes("Gmail") ? appIcons.Gmail : appIcons.Outlook);
 
-/** The product window: app name, the record, its status. */
+/** The product window: app name, the record, its status. Used for stills on cards. */
 function Frame({ run, children, className }: { run: WorkflowRunData; children: React.ReactNode; className?: string }) {
   return (
     <div className={cn("overflow-hidden rounded-2xl border border-border bg-card text-foreground shadow-sm", className)}>
@@ -249,11 +324,11 @@ function Frame({ run, children, className }: { run: WorkflowRunData; children: R
 
 /** A still of the workflow's first screen, for cards and heroes that have no picture of their own. */
 export function RunPreview({ slug, className }: { slug: WorkflowSlug; className?: string }) {
-  const run = workflowRuns[slug];
+  const run = useLocalized(workflowRuns[slug], workflowRunLoaders);
   return (
     <Frame run={run} className={cn("text-left", className)}>
-      <div className="p-4">
-        <Screen screen={run.screens[0]} phase={2} mail={mailFor(slug)} />
+      <div className="bg-muted/40 p-3 sm:p-4">
+        <Screen screen={run.screens[0]} en={workflowRuns[slug].screens[0]} phase={2} mail={mailFor(slug)} />
       </div>
     </Frame>
   );
@@ -261,7 +336,7 @@ export function RunPreview({ slug, className }: { slug: WorkflowSlug; className?
 
 /** How it runs, as the product shows it: the steps on the left drive the screen on the right. */
 export function WorkflowRun({ slug, steps, title }: { slug: WorkflowSlug; steps: WorkflowStep[]; title: string }) {
-  const run = workflowRuns[slug];
+  const run = useLocalized(workflowRuns[slug], workflowRunLoaders);
   const reducedMotion = Boolean(useReducedMotion());
   const { ref, inView } = useInView<HTMLDivElement>({ threshold: 0.3, once: false });
   const [active, setActive] = useState(0);
@@ -317,11 +392,12 @@ export function WorkflowRun({ slug, steps, title }: { slug: WorkflowSlug; steps:
         </ol>
       </div>
       <div className="min-w-0" role="tabpanel">
-        <Frame run={run}>
-          <div className="min-h-[22rem] p-4 sm:p-5">
-            <Screen key={active} screen={run.screens[active]} phase={shown} mail={mailFor(slug)} />
+        {/* No window chrome: the screen itself is the picture. */}
+        <div className="min-h-[22rem] rounded-2xl border border-border bg-muted/40 p-3 shadow-sm sm:p-4">
+          <div key={active} className="run-screen">
+            <Screen screen={run.screens[active]} en={workflowRuns[slug].screens[active]} phase={shown} mail={mailFor(slug)} />
           </div>
-        </Frame>
+        </div>
       </div>
     </div>
   );

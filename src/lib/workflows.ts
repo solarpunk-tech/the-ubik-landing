@@ -45,13 +45,13 @@ export type PlanningVisual = {
   title: string;
   reportLabel: string;
   report: string;
-  loads: { id: string; progress: number; risk: string; note?: string }[];
+  loads: { id: string; progress: number; risk: string; riskLabel?: string; note?: string }[];
 };
 
 export type PackagingVisual = {
   task: string;
   owner: string;
-  thread: { from: string; text: string; file: string }[];
+  thread: { from: string; ours?: boolean; text: string; file: string }[];
   status: string;
   chase: string;
   sla: string[];
@@ -72,6 +72,8 @@ export type WorkflowCopy = {
   /** Where the figures come from, when they are measured rather than how the product works. */
   statsNote?: string;
   cta: string;
+  /** Buyer questions, shown as plain text on the page and as FAQPage data. Invented examples only, never customer data. */
+  faq?: { q: string; a: string }[];
   /** Hero picture for the first four; the rest show their first How it runs screen. */
   visual?: SupplierUpdatesVisual | DocumentCheckVisual | PlanningVisual | PackagingVisual;
 };

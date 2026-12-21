@@ -14,7 +14,6 @@ import {
   PlugsConnectedIcon,
   WindowsLogoIcon
 } from "@phosphor-icons/react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { MatrixField } from "@/components/landing/MatrixField";
@@ -96,7 +95,6 @@ export default function Pricing() {
     ...list<string[]>("pricing.start.features"),
     <ConnectorsFeature key="connectors" label={t("pricing.teammate.connectors")} more={t("pricing.teammate.connectorsMore")} />
   ];
-  const replacesRows = list<{ old: string; new: string }[]>("pricing.replaces.rows");
   const privacyText = list<string[]>("pricing.apps.privacy");
   const pricingFaqs = list<FaqCopy[]>("pricing.faq.items");
 
@@ -142,9 +140,6 @@ export default function Pricing() {
                 <CardTitle className="text-3xl">{t("pricing.start.name")}</CardTitle>
                 <div>
                   <p className="text-5xl font-semibold text-primary-text">{t("pricing.start.price")}</p>
-                  <p className="mt-5 max-w-xl text-muted-foreground lg:max-w-none lg:whitespace-nowrap">
-                    {t("pricing.start.summary")}
-                  </p>
                 </div>
               </CardHeader>
               <CardContent className="grid gap-8 p-6 pt-0 sm:p-8 sm:pt-0">
@@ -161,35 +156,14 @@ export default function Pricing() {
 
           </div>
 
-          <section className="mt-16" aria-labelledby="pricing-replaces-title">
-            <h2 id="pricing-replaces-title" className="text-2xl font-semibold sm:text-3xl">
-              {t("pricing.replaces.title")}
-            </h2>
-            <table className="mt-6 w-full border-collapse text-left text-sm leading-6 sm:text-base">
-              <thead>
-                <tr className="border-b border-border">
-                  <th scope="col" className="section-label w-1/2 pb-3 pr-6 font-medium">{t("pricing.replaces.oldWay")}</th>
-                  <th scope="col" className="section-label w-1/2 pb-3 font-medium">{t("pricing.replaces.ubik")}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {replacesRows.map(({ old: oldWay, new: ubik }) => (
-                  <tr key={oldWay} className="border-b border-border">
-                    <td className="py-4 pr-6 align-top text-muted-foreground">{oldWay}</td>
-                    <td className="py-4 align-top">
-                      <span className="flex gap-3">
-                        <ArrowRightIcon className="mt-1.5 size-3.5 shrink-0 text-primary" weight="bold" aria-hidden />
-                        <span className="font-medium">{ubik}</span>
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <p className="mt-6 text-muted-foreground">{t("pricing.replaces.closing")}</p>
-          </section>
 
-          <section className="mt-16 grid gap-px overflow-hidden rounded-xl border border-border bg-border lg:grid-cols-[1.1fr_0.9fr]" aria-labelledby="pricing-apps-title">
+          <p className="my-10 flex items-center gap-4 text-center text-sm text-muted-foreground">
+            <span aria-hidden className="h-px flex-1 bg-border" />
+            {t("pricing.start.summary")}
+            <span aria-hidden className="h-px flex-1 bg-border" />
+          </p>
+
+          <section className="grid gap-px overflow-hidden rounded-xl border border-border bg-border lg:grid-cols-[1.1fr_0.9fr]" aria-labelledby="pricing-apps-title">
             <StripHero className="min-h-[16rem] h-full" />
             <div className="grid content-center gap-6 bg-card p-6 sm:p-8">
               <h2 id="pricing-apps-title" className="text-2xl font-semibold">{t("pricing.apps.title")}</h2>
@@ -232,29 +206,20 @@ export default function Pricing() {
             </div>
           </section>
 
-          <section className="mt-12 grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
-            <div>
-              <Badge variant="secondary" className="mb-4">
-                {t("pricing.faq.badge")}
-              </Badge>
-              <h2 className="text-3xl font-semibold">{t("pricing.faq.title")}</h2>
-            </div>
+          <section className="mt-16 grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
+            <h2 className="text-2xl font-semibold">{t("pricing.faq.title")}</h2>
             {/* Native <details>, not the Radix accordion: Radix drops closed
                 answers from the DOM, so crawlers and AI agents never saw them. */}
             <div className="w-full border-t border-border">
               {pricingFaqs.map((faq) => (
-                <details key={faq.q} className="group border-b border-border py-4">
+                <details key={faq.q} className="group border-b border-border py-3">
                   <summary className="cursor-pointer list-none font-medium marker:hidden">
                     <span className="flex items-start justify-between gap-6">
                       {faq.q}
                       <span aria-hidden className="text-primary transition-transform group-open:rotate-45">+</span>
                     </span>
                   </summary>
-                  <div className="mt-3 grid gap-4 border-l border-border pl-4 text-sm leading-7 text-muted-foreground">
-                    {faq.a.map((paragraph) => (
-                      <p key={paragraph}>{paragraph}</p>
-                    ))}
-                  </div>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">{faq.a.join(" ")}</p>
                 </details>
               ))}
             </div>

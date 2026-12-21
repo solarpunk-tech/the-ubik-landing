@@ -57,5 +57,3730 @@
   "cto.lede": "Ubik starts as a guided try-now flow for teams choosing the first workflow to pilot.",
   "cto.cta.primary": "Try now",
   "cto.cta.secondary": "Book demo call",
-  "footer.try": "Try now"
+  "footer.try": "Try now",
+  "nav": {
+    "learn": "Leren",
+    "guide": "Gids",
+    "pricing": "Prijzen",
+    "journal": "Trade Notes",
+    "trust": "Beveiliging",
+    "privacy": "Privacy",
+    "terms": "Voorwaarden",
+    "cta": "Demo aanvragen",
+    "signIn": "Inloggen",
+    "workflows": "Workflows",
+    "platform": "Platform"
+  },
+  "footer": {
+    "contact": "Praat met de founders",
+    "workflows": "Workflows",
+    "platform": "Platform",
+    "pricing": "Prijzen",
+    "notes": "Trade Notes",
+    "tagline": "Zelflerend besturingssysteem voor de voedingshandel.",
+    "product": "Product",
+    "resources": "Bronnen",
+    "legal": "Juridisch",
+    "backedBy": "Gesteund door",
+    "socTitle": "SOC 2 Type II",
+    "socStatus": "Audit loopt, nog niet gecertificeerd",
+    "socBadge": "Lopend",
+    "socLink": "Beveiliging en compliance",
+    "company": "Solarpunk Tech Inc., een toegepast AI-lab",
+    "compare": "Vergelijk",
+    "compareAlt": "Vergelijk software voor de voedingshandel"
+  },
+  "cta": {
+    "discuss": "Demo aanvragen",
+    "pricing": "Bekijk prijzen",
+    "openApp": "Al klant? Open de app",
+    "seeWorkflows": "Bekijk alle workflows",
+    "bookTime": "Kies een tijdstip"
+  },
+  "home": {
+    "seo": {
+      "title": "ubik | Zelflerend besturingssysteem voor de voedingshandel",
+      "description": "ubik is een zelflerend besturingssysteem voor de voedingshandel. Het draait orders, papieren en betalingen in één systeem, leest e-mail, WhatsApp, het ERP en documenten, en handelt binnen grenzen die je team stelt."
+    },
+    "hero": {
+      "eyebrow": "Zelflerend besturingssysteem voor de voedingshandel",
+      "titleLead": "Het zelflerende besturingssysteem voor",
+      "titleEmphasis": "de voedingshandel",
+      "lede": "Orders, papieren en betalingen in één systeem. Het handelt binnen grenzen die je team stelt.",
+      "definition": "ubik is een zelflerend besturingssysteem voor de voedingshandel. Het leest je e-mail, WhatsApp, ERP en documenten, werkt orderwijzigingen en uitzonderingen bij leveranciers, zendingen en documenten af volgens jouw regels, zet zelf de volgende stap, toont je team de beslissingen waar een persoon voor nodig is en leert van elke beslissing.",
+      "example": "Bekijk de workflows",
+      "scaleLabel": "Gebouwd voor teams die verplaatsen",
+      "scale": [
+        {
+          "label": "Verwerkt volume",
+          "value": "5.000+",
+          "note": "containers per jaar"
+        },
+        {
+          "label": "Handelsstroom gedraaid",
+          "value": "$700M+",
+          "note": "handel per jaar"
+        }
+      ],
+      "card": {
+        "breadcrumb": [
+          "Salesdesk",
+          "SO-1182"
+        ],
+        "illustrative": "Voorbeeld",
+        "entity": "SO-1182 · Northbay Foods",
+        "status": "Eén container tekort",
+        "columns": [
+          "Veld",
+          "Koper vroeg",
+          "ERP en fabriek"
+        ],
+        "rows": [
+          {
+            "field": "Hoeveelheid",
+            "po": "3 containers",
+            "supplier": "2 containers",
+            "match": false
+          },
+          {
+            "field": "Verzenddatum",
+            "po": "28 nov",
+            "supplier": "28 nov",
+            "match": true
+          },
+          {
+            "field": "Prijs",
+            "po": "$41,50 / karton",
+            "supplier": "$41,50 / karton",
+            "match": true
+          }
+        ],
+        "sourcesLabel": "Gelezen uit",
+        "sources": [
+          {
+            "kind": "whatsapp",
+            "label": "Koper op WhatsApp, 09:42"
+          },
+          {
+            "kind": "erp",
+            "label": "SO-1182 in ERP"
+          },
+          {
+            "kind": "email",
+            "label": "E-mail van fabriek, 08:15"
+          }
+        ],
+        "agent": "WhatsApp-verzoek van de koper vergelijken met SO-1182 en fabrieksvoorraad",
+        "draftLabel": "Antwoord verstuurd door ubik",
+        "draftTo": "Aan: Northbay Foods, via WhatsApp",
+        "draftBody": "We kunnen 2 containers op 28 nov verschepen voor $41,50. De derde kan op 5 dec volgen. SO-1182 is bijgewerkt.",
+        "owner": "Sales kan ingrijpen",
+        "acted": "Gehandeld binnen jouw grenzen"
+      },
+      "journey": {
+        "origin": {
+          "shrimp": {
+            "team": "Inkoopteam",
+            "action": "Oogst 0412 getraceerd, PO leverancier gekoppeld"
+          },
+          "farm": {
+            "team": "Inkoopteam",
+            "action": "Graan 2291 gesorteerd, contractprijs vastgezet"
+          },
+          "pharma": {
+            "team": "Inkoopteam",
+            "action": "CoA API-batch 7731 geverifieerd, PO vrijgegeven"
+          },
+          "packaging": {
+            "team": "Inkoopteam",
+            "action": "Harspartij 5520 ontvangen, PO gesloten"
+          }
+        },
+        "line": {
+          "team": "Kwaliteitsteam",
+          "action": "Verpakkingsspec getoetst aan de PO van de koper"
+        },
+        "booking": {
+          "team": "Logistiek team",
+          "action": "Boeking, B/L en factuur gekoppeld, PO gesloten"
+        },
+        "ship": {
+          "team": "Salesteam",
+          "action": "Koper ziet de ETA in hetzelfde record"
+        },
+        "customs": {
+          "team": "Compliance-team",
+          "action": "Invoerrecht betaald, vrijgave bevestigd"
+        },
+        "delivered": {
+          "team": "Magazijnteam",
+          "action": "Goederenontvangst geboekt, factuur gesloten"
+        }
+      }
+    },
+    "buyers": {
+      "title": "Optimaliseer je opgeblazen workflows",
+      "lede": "ubik verwerkt al meer dan $1B aan zendingen en meer dan 10.000 containers over de hele wereld.",
+      "items": [
+        {
+          "id": "importers",
+          "title": "Importeurs",
+          "workflows": [
+            "supplier-followups",
+            "shipment-documents"
+          ],
+          "lane": [
+            "Ho Chi Minhstad",
+            "Los Angeles"
+          ],
+          "signals": [
+            {
+              "source": "whatsapp",
+              "title": "Inpakken schuift naar donderdag",
+              "meta": "Leverancier · PO-1182",
+              "status": "ETA 14 → 17 nov",
+              "tone": "warn"
+            },
+            {
+              "source": "gmail",
+              "title": "Factuur toont 400 kartons",
+              "meta": "INV-2207 tegenover PO-1182 (480)",
+              "status": "Afwijking",
+              "tone": "flag"
+            },
+            {
+              "source": "erp",
+              "title": "PO-1182 bijgewerkt",
+              "meta": "ETA en hoeveelheid, teruggeschreven",
+              "status": "Klaar",
+              "tone": "info"
+            }
+          ]
+        },
+        {
+          "id": "exporters",
+          "title": "Exporteurs",
+          "workflows": [
+            "production-planning",
+            "packaging-quality"
+          ],
+          "lane": [
+            "Fabriek 2",
+            "6 kopers"
+          ],
+          "signals": [
+            {
+              "source": "sheet",
+              "title": "Lading 7 op 62% met 9 dagen te gaan",
+              "meta": "Maandplan · Fabriek 2",
+              "status": "Risico",
+              "tone": "flag"
+            },
+            {
+              "source": "outlook",
+              "title": "Nieuw allergenenpaneel op het label van 2 kg",
+              "meta": "Artworkverzoek van koper",
+              "status": "v3 verstuurd",
+              "tone": "info",
+              "file": "photoshop"
+            },
+            {
+              "source": "whatsapp",
+              "title": "Palletfoto's voor lading 5",
+              "meta": "QC · Fabriek 2",
+              "status": "Vrijgegeven",
+              "tone": "ok"
+            }
+          ]
+        }
+      ],
+      "live": "Deze week"
+    },
+    "workflows": {
+      "title": "Wat importeurs en exporteurs al op ubik draaien",
+      "lede": "Vier workflows die vandaag voor teams draaien, elk beginnend bij de e-mail, sheet of ERP-record die je al krijgt",
+      "spineLabel": "Hoe ubik werkt in je teams",
+      "rail": "ubik is aan het werk",
+      "railFlow": "bewijs → geheugen → actie",
+      "sources": "01 / Bestaande systemen",
+      "linkedContext": "Gekoppelde context",
+      "output": "03 / Resultaat",
+      "live": "Live",
+      "reviewed": "Binnen jouw grenzen",
+      "written": "Teruggeschreven naar geheugen",
+      "restOfStack": "En de rest van je stack",
+      "more": "+100 meer",
+      "items": {
+        "promise": {
+          "team": "Sales Operations",
+          "shortTeam": "Sales Ops",
+          "sourceLine": "Inbox, chat en CRM",
+          "apps": [
+            {
+              "label": "E-mail van koper",
+              "status": "Gekoppeld"
+            },
+            {
+              "label": "Chat met koper",
+              "status": "Live"
+            },
+            {
+              "label": "CRM-belofte",
+              "status": "Bijgewerkt"
+            }
+          ],
+          "memoryLabel": "Beloftegeschiedenis",
+          "links": [
+            "Koper",
+            "SKU",
+            "Route",
+            "Marge"
+          ],
+          "resultLabel": "Belofte-bewaking",
+          "outcomeTitle": "Update voor koper",
+          "resultTitle": "3 beloftes herberekend",
+          "resultDetail": "Antwoorden aan retailkopers staan klaar met de herziene ETA erbij.",
+          "stats": [
+            "Klaar",
+            "Risico",
+            "Verstuurd"
+          ],
+          "run": {
+            "steps": [
+              {
+                "icon": "read",
+                "text": "6 e-mails van kopers en 2 chats gelezen",
+                "time": "1,8s"
+              },
+              {
+                "icon": "link",
+                "text": "SO-29481 gekoppeld aan koper, SKU en route",
+                "time": "1,2s"
+              },
+              {
+                "icon": "search",
+                "text": "Vertraging van 3 dagen in de ETA gevonden in de update van de vervoerder",
+                "time": "1,6s"
+              },
+              {
+                "icon": "calc",
+                "text": "3 beloftes aan kopers herberekend",
+                "time": "2,1s"
+              },
+              {
+                "icon": "draft",
+                "text": "3 antwoorden aan kopers opgesteld met de nieuwe ETA",
+                "time": "2,4s"
+              }
+            ],
+            "result": "3 beloftes herberekend · antwoorden klaar"
+          }
+        },
+        "inventory": {
+          "team": "Magazijn en voorraad",
+          "shortTeam": "Magazijn en voorraad",
+          "sourceLine": "ERP, magazijn en BI",
+          "apps": [
+            {
+              "label": "ERP-voorraad",
+              "status": "Gesynchroniseerd"
+            },
+            {
+              "label": "Magazijn",
+              "status": "Gecontroleerd"
+            },
+            {
+              "label": "BI-dashboard",
+              "status": "Gelezen"
+            }
+          ],
+          "memoryLabel": "Toewijzingsgeheugen",
+          "links": [
+            "Partij 87",
+            "Magazijn",
+            "Houdbaarheid",
+            "Order"
+          ],
+          "resultLabel": "Partijgereedheid",
+          "outcomeTitle": "Toewijzingsplan",
+          "resultTitle": "12,4 MT klaar",
+          "resultDetail": "Vier bevroren partijen in twee magazijnen kunnen de order dekken.",
+          "stats": [
+            "Partijen",
+            "Magazijnen",
+            "Tekort"
+          ],
+          "run": {
+            "steps": [
+              {
+                "icon": "read",
+                "text": "Voorraad gelezen uit het ERP en 2 magazijnen",
+                "time": "1,9s"
+              },
+              {
+                "icon": "link",
+                "text": "LOT-87 gekoppeld aan de order en de houdbaarheid",
+                "time": "1,1s"
+              },
+              {
+                "icon": "search",
+                "text": "4 bevroren partijen getoetst aan de order",
+                "time": "1,7s"
+              },
+              {
+                "icon": "calc",
+                "text": "12,4 MT toegewezen over twee magazijnen",
+                "time": "2,0s"
+              },
+              {
+                "icon": "draft",
+                "text": "Toewijzingsplan opgesteld",
+                "time": "1,5s"
+              }
+            ],
+            "result": "12,4 MT klaar · plan opgeslagen"
+          }
+        },
+        "traceability": {
+          "team": "Compliance en kwaliteit",
+          "shortTeam": "Compliance en kwaliteit",
+          "sourceLine": "Feeds van toezichthouders + certificaten",
+          "apps": [
+            {
+              "label": "Importwaarschuwingen",
+              "status": "Gevolgd"
+            },
+            {
+              "label": "Certificering",
+              "status": "Geldig"
+            },
+            {
+              "label": "Gezondheidsattest",
+              "status": "Uitgelezen"
+            }
+          ],
+          "memoryLabel": "Documentintelligentie",
+          "links": [
+            "Partij 87",
+            "Leverancier",
+            "Bestemming",
+            "Certificaat"
+          ],
+          "resultLabel": "Partijtraceerbaarheid",
+          "outcomeTitle": "Kwaliteitsvrijgave",
+          "resultTitle": "12 partijen vrijgegeven",
+          "resultDetail": "Gezondheidscertificaat, BAP-bewijs en FDA-bewijs komen overeen vóór vrijgave.",
+          "stats": [
+            "Vrijgegeven",
+            "Gemarkeerd",
+            "Geblokkeerd"
+          ],
+          "run": {
+            "steps": [
+              {
+                "icon": "read",
+                "text": "12 gezondheidscertificaten en importwaarschuwingen gelezen",
+                "time": "2,2s"
+              },
+              {
+                "icon": "link",
+                "text": "Partij 87 gekoppeld aan leverancier en bestemming",
+                "time": "1,0s"
+              },
+              {
+                "icon": "search",
+                "text": "Certificaten gekoppeld aan BAP- en FDA-records",
+                "time": "1,9s"
+              },
+              {
+                "icon": "flag",
+                "text": "2 partijen gemarkeerd voor een persoon",
+                "time": "0,8s"
+              },
+              {
+                "icon": "draft",
+                "text": "Kwaliteitsvrijgave opgesteld",
+                "time": "1,4s"
+              }
+            ],
+            "result": "12 partijen vrijgegeven · 2 gemarkeerd voor een persoon"
+          }
+        },
+        "override": {
+          "team": "Verpakking",
+          "shortTeam": "Verpakking",
+          "sourceLine": "Artwork, specificaties en beleid",
+          "apps": [
+            {
+              "label": "Artworkbestanden",
+              "status": "Uitgelezen"
+            },
+            {
+              "label": "Specificatie van koper",
+              "status": "Vergeleken"
+            },
+            {
+              "label": "Verpakkingsbeleid",
+              "status": "Toegepast"
+            }
+          ],
+          "memoryLabel": "Revisiebeheer",
+          "links": [
+            "Koper",
+            "Karton",
+            "Partijen",
+            "Regel"
+          ],
+          "resultLabel": "Materiaalregel",
+          "outcomeTitle": "Verpakkingsuitzondering",
+          "resultTitle": "18 partijen geraakt",
+          "resultDetail": "De goedgekeurde kartonspecificatie houdt conforme productie gaande.",
+          "stats": [
+            "Gedetecteerd",
+            "Gecontroleerd",
+            "Vrijgegeven"
+          ],
+          "run": {
+            "steps": [
+              {
+                "icon": "read",
+                "text": "Specificatie van de koper en artwork_v3.psd gelezen",
+                "time": "1,6s"
+              },
+              {
+                "icon": "search",
+                "text": "Vergeleken met de goedgekeurde kartonspecificatie",
+                "time": "1,8s"
+              },
+              {
+                "icon": "flag",
+                "text": "18 partijen op het oude karton gevonden",
+                "time": "0,9s"
+              },
+              {
+                "icon": "link",
+                "text": "Wijziging doorgezet naar verpakking en QA",
+                "time": "1,1s"
+              },
+              {
+                "icon": "draft",
+                "text": "Verpakkingsuitzondering opgesteld",
+                "time": "1,3s"
+              }
+            ],
+            "result": "18 partijen geraakt · uitzondering toegepast"
+          }
+        },
+        "vendors": {
+          "team": "Inkoop",
+          "shortTeam": "Inkoop",
+          "sourceLine": "Leveranciersmail en sourcing",
+          "apps": [
+            {
+              "label": "E-mail van leverancier",
+              "status": "Verwerkt"
+            },
+            {
+              "label": "Sourcing",
+              "status": "Vergeleken"
+            },
+            {
+              "label": "Leverancierscertificaten",
+              "status": "Gecontroleerd"
+            }
+          ],
+          "memoryLabel": "Leveranciersproject",
+          "links": [
+            "Leverancier",
+            "MOQ",
+            "Materiaal",
+            "Plan"
+          ],
+          "resultLabel": "Leveranciersvergelijking",
+          "outcomeTitle": "Leverancierskeuze",
+          "resultTitle": "4 antwoorden gekoppeld",
+          "resultDetail": "Kosten, MOQ, certificering en levertijd leiden tot één keuze.",
+          "stats": [
+            "Antwoorden",
+            "Gekwalificeerd",
+            "Aanbevolen"
+          ],
+          "run": {
+            "steps": [
+              {
+                "icon": "read",
+                "text": "4 antwoorden van leveranciers gelezen",
+                "time": "1,5s"
+              },
+              {
+                "icon": "search",
+                "text": "Kosten, MOQ en levertijd vergeleken",
+                "time": "1,7s"
+              },
+              {
+                "icon": "search",
+                "text": "Leverancierscertificaten gecontroleerd",
+                "time": "1,2s"
+              },
+              {
+                "icon": "calc",
+                "text": "3 gekwalificeerde leveranciers gerangschikt",
+                "time": "1,4s"
+              },
+              {
+                "icon": "draft",
+                "text": "Leveranciersaanbeveling opgesteld",
+                "time": "1,6s"
+              }
+            ],
+            "result": "4 antwoorden gekoppeld · 1 aanbevolen"
+          }
+        },
+        "margin": {
+          "team": "Financiën en logistiek",
+          "shortTeam": "Financiën en logistiek",
+          "sourceLine": "Uitgaven, vracht en valuta",
+          "apps": [
+            {
+              "label": "Uitgaven",
+              "status": "Kosten"
+            },
+            {
+              "label": "Vrachttarieven",
+              "status": "Vergeleken"
+            },
+            {
+              "label": "Wisselkoersen",
+              "status": "Gelezen"
+            }
+          ],
+          "memoryLabel": "Margegeheugen",
+          "links": [
+            "Offerte",
+            "Vracht",
+            "Valuta",
+            "Kostprijs franco"
+          ],
+          "resultLabel": "Marge-bewaking",
+          "outcomeTitle": "Margecontrole",
+          "resultTitle": "18,4% marge",
+          "resultDetail": "Vracht, invoerrecht en valuta houden de spoedzending boven de goedgekeurde ondergrens van 17,5%.",
+          "stats": [
+            "Huidig",
+            "Ondergrens",
+            "Ruimte"
+          ],
+          "run": {
+            "steps": [
+              {
+                "icon": "read",
+                "text": "Uitgaven, vracht en wisselkoersen gelezen",
+                "time": "1,7s"
+              },
+              {
+                "icon": "calc",
+                "text": "Kostprijs franco herberekend voor SH-29481",
+                "time": "1,9s"
+              },
+              {
+                "icon": "search",
+                "text": "Marge getoetst aan de ondergrens van 17,5%",
+                "time": "1,1s"
+              },
+              {
+                "icon": "doc",
+                "text": "Factuur-pdf gegenereerd",
+                "time": "1,3s"
+              },
+              {
+                "icon": "draft",
+                "text": "Margecontrole opgeslagen",
+                "time": "1,4s"
+              }
+            ],
+            "result": "18,4% marge · boven de ondergrens"
+          }
+        }
+      },
+      "examplesTitle": "ubik staat in voor elke fout in je data, intelligentie en beslissingen",
+      "examplesLede": "Geen uitbestede intelligentie en geen muur van meldingen die dringend lijken en je team van het echte werk halen.",
+      "status": {
+        "read": "{{count}} bronnen lezen",
+        "link": "{{links}} koppelen",
+        "draft": "{{output}} opstellen",
+        "ready": "{{output}} klaar"
+      },
+      "run": {
+        "step": "Stap {{n}} van {{total}}",
+        "agent": "ubik-agent",
+        "reads": "Leest uit",
+        "review": "Beoordelen",
+        "approve": "Ingrijpen",
+        "open": "Open in ubik",
+        "memory": "Geheugen",
+        "links": "{{n}} koppelingen geschreven",
+        "subagents": "{{n}} subagents"
+      }
+    },
+    "outcomes": {
+      "title": "Van verspreid bewijs naar actie",
+      "lede": "Elke actie houdt haar bron en uitkomst eraan vast, zodat het management beslissingen controleert, niet data.",
+      "ledgerLabel": "Werk dat ubik produceert na een handelsbeslissing",
+      "memoryLabel": "Gekoppeld in geheugen",
+      "indexLabel": "Geproduceerd werk",
+      "items": [
+        {
+          "label": "Antwoorden van leveranciers",
+          "status": "4 antwoorden",
+          "title": "Verpakkingsleveranciers antwoordden",
+          "copy": "Eén update ging naar elke grondstofleverancier. Antwoorden worden gelogd bij hetzelfde programma.",
+          "system": "Gmail"
+        },
+        {
+          "label": "Zendingtracker",
+          "status": "Route gevonden",
+          "title": "Een snellere route kwam boven",
+          "copy": "De geboekte Maersk-route blijft zichtbaar terwijl ubik een goedkoper alternatief tussen dezelfde twee punten prijst.",
+          "system": "Vervoerder + zendingtracker"
+        },
+        {
+          "label": "Grenzen",
+          "status": "Ingesteld",
+          "title": "Grenzen van managers zijn ingesteld",
+          "copy": "Het management ziet wat is gedelegeerd, wie de grenzen in zijn ubik stelde en welke afweging elke manager accepteerde.",
+          "system": "Managementoverzicht"
+        },
+        {
+          "label": "ETA-bewaking",
+          "status": "Bewaking actief",
+          "title": "ETA-uitzonderingen blijven gedekt",
+          "copy": "De live bewaking scheidt gezonde beloftes van zendingen die een persoon nodig hebben vóór de volgende update aan de koper.",
+          "system": "Afhandeling · live"
+        }
+      ]
+    },
+    "platform": {
+      "eyebrow": "Platform",
+      "title": "Je systemen houden de records bij, ubik verbindt de context",
+      "caption": "Begrijp de input, grenzen en verantwoordelijkheid achter elke actie.",
+      "flowLabel": "Hoe een actie ontstaat",
+      "flow": [
+        "Gekoppelde bronnen",
+        "Context + geheugen",
+        "Actie binnen grenzen",
+        "Vastgelegde uitkomst"
+      ],
+      "gridLabel": "De drie lagen van de operationele loop van ubik",
+      "layers": [
+        {
+          "verb": "Onthouden",
+          "title": "Organisatiegeheugen",
+          "copy": "Berichten, documenten en beslissingen blijven gekoppeld aan de order waar ze bij horen."
+        },
+        {
+          "verb": "Redeneren",
+          "title": "Operationele intelligentie",
+          "copy": "Records worden vergeleken en afwijkingen gemarkeerd, met het bewijs erbij."
+        },
+        {
+          "verb": "Handelen",
+          "title": "Actie binnen grenzen",
+          "copy": "ubik zet de volgende stap binnen grenzen die je team stelt en markeert wat een persoon nodig heeft."
+        }
+      ],
+      "link": "Zie hoe ubik werkt",
+      "map": {
+        "label": "Hoe één afwijking bij een leverancier door je systemen heen samenhangt",
+        "illustrative": "Voorbeeld",
+        "systems": [
+          "E-mail",
+          "WhatsApp",
+          "ERP",
+          "Gedeelde schijf",
+          "Fabrieksrapporten",
+          "Teamnotities"
+        ],
+        "records": [
+          "PO-2481",
+          "Bevestiging leverancier",
+          "Connossement",
+          "Gezondheidscertificaat",
+          "Productie 70%",
+          "ETA 18 nov"
+        ],
+        "discrepancy": "480 vs 400 kartons",
+        "draft": "Opvolging verstuurd",
+        "review": "Gemeld aan inkoop"
+      }
+    },
+    "controls": {
+      "eyebrow": "Uitrol",
+      "title": "Houd je data en intelligentie in eigen hand",
+      "lede": "Draai ubik waar je data al staat. Het geheugen dat het opbouwt en de modellen die het draait blijven in jouw omgeving.",
+      "options": [
+        {
+          "id": "premises",
+          "label": "On-premises",
+          "title": "In je datacenter",
+          "copy": "Zelf hosten op bare metal of je eigen Kubernetes.",
+          "boundary": "Je datacenter",
+          "out": "Geen data naar buiten"
+        },
+        {
+          "id": "cloud",
+          "label": "Jouw cloud",
+          "title": "In je VPC",
+          "copy": "Uitrollen op AWS, GCP of Azure binnen je eigen account.",
+          "boundary": "Je VPC",
+          "out": "Blijft in je account"
+        },
+        {
+          "id": "local",
+          "label": "Lokaal",
+          "title": "Op je laptop",
+          "copy": "De volledige stack op één werkstation, voor offline of gevoelig werk.",
+          "boundary": "Je werkstation",
+          "out": "Werkt offline"
+        }
+      ],
+      "stack": [
+        "Agents",
+        "Geheugen",
+        "Modellen"
+      ],
+      "systems": [
+        "E-mail",
+        "WhatsApp",
+        "ERP",
+        "Documenten"
+      ],
+      "team": "Je team",
+      "complianceLabel": "Compliancewerk loopt",
+      "securityLink": "Bekijk toegang en beveiliging"
+    },
+    "pilot": {
+      "title": "Tientallen jaren handelsgeheimen binnen handbereik",
+      "widget": {
+        "keys": {
+          "people": "Mensen",
+          "process": "Proces",
+          "tech": "Techniek"
+        },
+        "ourTeam": "ubik",
+        "mapped": "5 stappen in kaart",
+        "connected": "Gekoppeld",
+        "signsOff": "Stelt de grenzen",
+        "rules": "Grenzen afgesproken",
+        "access": [
+          {
+            "app": "outlook",
+            "label": "Leest"
+          },
+          {
+            "app": "excel",
+            "label": "Stelt op"
+          },
+          {
+            "app": "sap",
+            "label": "Vraagt"
+          }
+        ],
+        "approved": "Elke schrijfactie gelogd",
+        "drafts": "Agents handelen",
+        "people": {
+          "before": "12",
+          "after": "2"
+        },
+        "time": {
+          "before": "7 dagen",
+          "after": "3 uur",
+          "label": "tot PO"
+        },
+        "next": "Voeg de volgende workflow toe"
+      },
+      "steps": [
+        {
+          "title": "Breng één workflow in kaart",
+          "when": "Dag 1–15"
+        },
+        {
+          "title": "Spreek af waar het aan mag komen",
+          "when": "Voor livegang"
+        },
+        {
+          "title": "Pilot op live orders",
+          "when": "Dag 16–45"
+        },
+        {
+          "title": "Draai de volledige cyclus",
+          "when": "Dag 46–60"
+        }
+      ]
+    },
+    "team": {
+      "companiesLabel": "Teamervaring, vóór ubik",
+      "companiesAria": "Bedrijven waar ons team werkte vóór ubik",
+      "quote": "“Het moeilijke is niet nóg een dashboard vinden. Het is weten welke beslissing veilig is als documenten, berichten en cijfers elkaar tegenspreken.”",
+      "founder": "Hemanth Rao · Founder",
+      "founderPhotoAlt": "Hemanth Rao, founder van ubik",
+      "profiles": [
+        {
+          "role": "Productontwerp, Ops en GTM",
+          "bio": "Fractional operator en venture builder. Haalde $10M+ op en leverde net zoveel aan ARR, pallets en schapruimte in duurzaamheid, commerce en D2C."
+        },
+        {
+          "role": "AI/ML en productengineering",
+          "bio": "Schaalde engineering bij unicorns in mobiliteit, commerce en finance. Verkende daarna AI-native organisaties en bouwde foundation models voor de gezondheidszorg."
+        }
+      ]
+    },
+    "faq": {
+      "title": "Veelgestelde vragen",
+      "items": [
+        {
+          "q": "Wat is ubik?",
+          "a": "ubik is een zelflerend besturingssysteem voor de voedingshandel dat orders, zendingen, documenten en leveranciersupdates afhandelt via e-mail, WhatsApp en je ERP, met één record per zending."
+        },
+        {
+          "q": "Voor wie is ubik?",
+          "a": "Importeurs, exporteurs en handelaren in de handel in bederfelijk voedsel."
+        },
+        {
+          "q": "Vervangt ubik mijn ERP?",
+          "a": "Nee, je ERP blijft het systeem van record en ubik werkt eromheen, ook bij ERP's zonder API."
+        },
+        {
+          "q": "Kan ubik zelf e-mails versturen of records wijzigen?",
+          "a": "Ja, binnen grenzen die je team stelt. ubik handelt zelf, toont je team de beslissingen waar een persoon voor nodig is en logt elke wijziging zodat die bekeken kan worden."
+        },
+        {
+          "q": "Traint ubik AI-modellen op mijn data?",
+          "a": "Nee, je handelsdata wordt nooit verkocht of gebruikt om modellen van derden te trainen."
+        },
+        {
+          "q": "Met welke tools koppelt ubik?",
+          "a": "Gmail, Outlook, WhatsApp, Zoho, Dynamics 365 Business Central en andere CRM's via koppelingen."
+        },
+        {
+          "q": "Hoe wordt ubik geprijsd?",
+          "a": "Per workflow, zonder limiet op gebruikers of tokens."
+        },
+        {
+          "q": "Is ubik SOC 2-gecertificeerd?",
+          "a": "Nog niet: een SOC 2 Type II-audit loopt."
+        },
+        {
+          "q": "Heeft ubik een desktop-app?",
+          "a": "Ja, voor Mac en Windows, en het neemt vergaderingen lokaal op zonder een bot aan het gesprek toe te voegen."
+        }
+      ]
+    },
+    "journal": {
+      "title": "Trade Notes",
+      "readLatest": "Lees de nieuwste"
+    },
+    "evidence": {
+      "label": "Gebouwd door mensen die operations, handelsdesks en handelssoftware runden bij"
+    },
+    "closing": {
+      "title": "Vind eerst de bottleneck die het waard is te automatiseren",
+      "copy": "Loop met ons team één live proces door. Ga weg met een schets van de eerste workflow en de informatie die daarvoor nodig is.",
+      "pricing": "Geprijsd per workflow, zonder limiet op gebruikers of tokens."
+    },
+    "stack": {
+      "viewAll": "Bekijk alle workflows",
+      "learned": "Geleerd",
+      "items": {
+        "quotes": {
+          "title": "Aanvragen en offertes",
+          "href": "/demo/",
+          "stage": "sales",
+          "headline": "Elke aanvraag geoffreerd uit vrije voorraad en nagebeld",
+          "viz": {
+            "kind": "bars",
+            "max": 10,
+            "unit": "{v}%",
+            "rows": [
+              {
+                "label": "Marge",
+                "before": 6.8,
+                "after": 9.2
+              },
+              {
+                "label": "Ondergrens",
+                "before": 8,
+                "after": 8
+              }
+            ]
+          },
+          "outcome": {
+            "label": "Marge op deze offerte",
+            "before": "6,8%",
+            "after": "9,2%",
+            "worse": "6,8%"
+          },
+          "steps": [
+            {
+              "name": "Aanvraag binnen",
+              "by": {
+                "name": "Inbox-agent",
+                "agent": true
+              },
+              "app": "outlook"
+            },
+            {
+              "name": "Kostprijs gecontroleerd",
+              "by": {
+                "name": "Prijsagent",
+                "agent": true
+              },
+              "app": "sap"
+            },
+            {
+              "name": "Tegenbod verstuurd",
+              "by": {
+                "name": "Prijsagent",
+                "agent": true
+              },
+              "app": "excel"
+            },
+            {
+              "name": "Regel voorgesteld",
+              "by": {
+                "name": "Hannah Cole",
+                "role": "Commercieel lead"
+              },
+              "app": "outlook"
+            },
+            {
+              "name": "Geleerd",
+              "by": {
+                "name": "Geheugenagent",
+                "agent": true
+              },
+              "app": "sap"
+            }
+          ],
+          "app": "outlook",
+          "from": {
+            "name": "Karen Liu",
+            "role": "Inkoopmanager, Coastal Kitchen"
+          },
+          "signal": "PUD 31/40 voor $3,85/lb om een concurrent te evenaren",
+          "question": "$3,85 evenaren, of een tegenbod doen?",
+          "options": [
+            {
+              "label": "Evenaar $3,85",
+              "note": "Onder de ondergrens van 8%",
+              "good": false
+            },
+            {
+              "label": "Tegenbod $3,95",
+              "note": "9,2%, boven de ondergrens",
+              "good": true
+            }
+          ],
+          "decider": {
+            "name": "Hannah Cole",
+            "role": "Commercieel lead"
+          },
+          "learned": "Coastal Kitchen accepteert een tegenbod binnen 3%. Eerst een tegenbod, dan pas evenaren.",
+          "rule": "Doe bij offertes voor Coastal Kitchen eerst een tegenbod en evenaar alleen boven de ondergrens van 8%",
+          "action": "Versturen",
+          "done": "Tegenbod van $3,95/lb gedaan, verstuurd",
+          "panel": {
+            "kind": "mail",
+            "subject": "PUD 31/40, 1.200 kartons",
+            "body": "We hebben $3,85/lb van een andere verpakker. Kun je dat voor vrijdag evenaren?",
+            "to": "Antwoord aan Karen Liu",
+            "reply": "Hoi Karen, we kunnen {price} doen op de 1.200 kartons op voorraad, laden deze week.",
+            "prices": [
+              "$3,85/lb",
+              "$3,95/lb"
+            ],
+            "ruler": {
+              "min": 3.5,
+              "max": 4.1,
+              "cost": 3.59,
+              "floor": 3.9,
+              "ask": 3.85,
+              "last": 4.05,
+              "prices": [
+                3.85,
+                3.95
+              ],
+              "labels": {
+                "cost": "Kostprijs",
+                "floor": "Ondergrens 8%",
+                "ask": "Hun vraag",
+                "last": "Vorige offerte",
+                "ours": "Ons bod"
+              }
+            }
+          }
+        },
+        "credit-collections": {
+          "title": "Krediet en incasso",
+          "href": "/demo/",
+          "stage": "sales",
+          "headline": "Geen order vrijgegeven boven de limiet",
+          "viz": {
+            "kind": "bars",
+            "max": 160000,
+            "unit": "${v}",
+            "rows": [
+              {
+                "label": "Boven de limiet",
+                "before": 151300,
+                "after": 0
+              },
+              {
+                "label": "Betaald vóór vrijgave",
+                "before": 0,
+                "after": 151300
+              }
+            ]
+          },
+          "outcome": {
+            "label": "Blootstelling bij Pacific Rim",
+            "before": "$371K",
+            "after": "$220K",
+            "worse": "$371K"
+          },
+          "steps": [
+            {
+              "name": "Vrijgave gevraagd",
+              "by": {
+                "name": "Inbox-agent",
+                "agent": true
+              },
+              "app": "slack"
+            },
+            {
+              "name": "Grootboek gelezen",
+              "by": {
+                "name": "Kredietagent",
+                "agent": true
+              },
+              "app": "bc"
+            },
+            {
+              "name": "Betaling opgevraagd",
+              "by": {
+                "name": "Kredietagent",
+                "agent": true
+              },
+              "app": "excel"
+            },
+            {
+              "name": "Regel voorgesteld",
+              "by": {
+                "name": "Ruth Kaplan",
+                "role": "Lead financiën"
+              },
+              "app": "outlook"
+            },
+            {
+              "name": "Geleerd",
+              "by": {
+                "name": "Geheugenagent",
+                "agent": true
+              },
+              "app": "powerbi"
+            }
+          ],
+          "app": "slack",
+          "from": {
+            "name": "Tom Becker",
+            "role": "Salescoördinator"
+          },
+          "signal": "SO-5231 zou Pacific Rim boven zijn limiet brengen",
+          "question": "De order vrijgeven, of eerst om betaling vragen?",
+          "options": [
+            {
+              "label": "Volledig vrijgeven",
+              "note": "$151K boven de limiet",
+              "good": false
+            },
+            {
+              "label": "Eerst $151.300 opvragen",
+              "note": "Weer binnen de limiet",
+              "good": true
+            }
+          ],
+          "decider": {
+            "name": "Ruth Kaplan",
+            "role": "Lead financiën"
+          },
+          "learned": "Pacific Rim betaalt elke maand later. Vraag boven de limiet eerst om betaling.",
+          "rule": "Vraag Pacific Rim eerst om betaling als een order boven de limiet uitkomt",
+          "action": "Bevestigen",
+          "done": "Betaling opgevraagd, order vastgehouden",
+          "panel": {
+            "kind": "ledger",
+            "account": "Pacific Rim Foods",
+            "limitLabel": "Limiet $220K",
+            "scale": 400000,
+            "limit": 220000,
+            "open": 219700,
+            "order": 151300,
+            "orderLabel": "SO-5231",
+            "paidLabel": "Binnen de limiet zodra betaald",
+            "aging": [
+              {
+                "label": "Lopend",
+                "amount": 96400
+              },
+              {
+                "label": "1–30 dagen",
+                "amount": 71800
+              },
+              {
+                "label": "31–60 dagen",
+                "amount": 51500,
+                "late": true
+              }
+            ],
+            "lateLabel": "INV-8810, beloofd op 13 nov"
+          }
+        },
+        "supplier-orders": {
+          "title": "Leveranciersorders",
+          "href": "/workflows/supplier-followups/",
+          "stage": "raw",
+          "headline": "Verschuivingen opgelost voordat een klantdatum wordt gemist",
+          "viz": {
+            "kind": "people",
+            "total": 8,
+            "after": 2,
+            "before": "8 mensen jagen deze ronde per e-mail na",
+            "afterLabel": "Eén persoon verstuurt, één beslist"
+          },
+          "outcome": {
+            "label": "Dagen van verschuiving tot beslissing",
+            "before": "7",
+            "after": "1",
+            "worse": "7"
+          },
+          "steps": [
+            {
+              "name": "Verschuiving gelezen",
+              "by": {
+                "name": "Leveranciersagent",
+                "agent": true
+              },
+              "app": "whatsapp"
+            },
+            {
+              "name": "Klantdatum gevonden",
+              "by": {
+                "name": "Geheugenagent",
+                "agent": true
+              },
+              "app": "odoo"
+            },
+            {
+              "name": "Fabriek onder druk gezet",
+              "by": {
+                "name": "Leveranciersagent",
+                "agent": true
+              },
+              "app": "sheets"
+            },
+            {
+              "name": "Regel voorgesteld",
+              "by": {
+                "name": "Tomás Reyes",
+                "role": "Lead leveranciersbeheer"
+              },
+              "app": "whatsapp"
+            },
+            {
+              "name": "Geleerd",
+              "by": {
+                "name": "Geheugenagent",
+                "agent": true
+              },
+              "app": "odoo"
+            }
+          ],
+          "app": "whatsapp",
+          "from": {
+            "name": "Tran Van Hieu",
+            "role": "Exportmanager, Mekong Delta Seafood"
+          },
+          "signal": "Verzenddatum schuift van 28 nov naar 9 dec",
+          "question": "Hoe reageren we op de verschuiving?",
+          "options": [
+            {
+              "label": "Herbron bij Guayas Pacific",
+              "note": "$8.400, marge 7,4%",
+              "good": false
+            },
+            {
+              "label": "Zet de fabriek onder druk",
+              "note": "$2.160, verscheept 4 dec",
+              "good": true
+            }
+          ],
+          "decider": {
+            "name": "Tomás Reyes",
+            "role": "Lead leveranciersbeheer"
+          },
+          "learned": "Mekong hield een naar voren gehaalde datum aan bij 3 van de laatste 4 orders.",
+          "rule": "Zet Mekong onder druk voordat je herbronning aanbiedt",
+          "action": "Bevestigen",
+          "done": "Fabriek onder druk gezet, nieuwe datum gevraagd",
+          "panel": {
+            "kind": "sheet",
+            "file": "Mekong openstaande PO's, week 47.xlsx",
+            "columns": [
+              "PO",
+              "Artikel",
+              "Kartons",
+              "Verscheept"
+            ],
+            "customerColumn": "Klantdatum",
+            "was": "28 nov",
+            "dates": [
+              "2 dec",
+              "4 dec"
+            ],
+            "rows": [
+              {
+                "cells": [
+                  "PO-24128",
+                  "PUD 31/40",
+                  "1.800"
+                ],
+                "date": "21 nov",
+                "customer": "18 dec"
+              },
+              {
+                "cells": [
+                  "PO-24131",
+                  "PUD 26/30",
+                  "2.400"
+                ],
+                "date": "9 dec",
+                "customer": "Harborline, 30 dec",
+                "changed": true
+              },
+              {
+                "cells": [
+                  "PO-24135",
+                  "HOSO 16/20",
+                  "900"
+                ],
+                "date": "12 dec",
+                "customer": "9 jan"
+              }
+            ]
+          }
+        },
+        "container-tracking": {
+          "title": "Containertracking",
+          "href": "/demo/",
+          "stage": "logistics",
+          "headline": "Elke container gevolgd tot aankomst",
+          "outcome": {
+            "label": "Dagen voordat sales een verschuiving hoort",
+            "before": "4",
+            "after": "0",
+            "worse": "4"
+          },
+          "steps": [
+            {
+              "name": "Vervoerder gelezen",
+              "by": {
+                "name": "Trackingagent",
+                "agent": true
+              },
+              "app": "cma"
+            },
+            {
+              "name": "Order gevonden",
+              "by": {
+                "name": "Geheugenagent",
+                "agent": true
+              },
+              "app": "sap"
+            },
+            {
+              "name": "Koper ingelicht",
+              "by": {
+                "name": "Trackingagent",
+                "agent": true
+              },
+              "app": "outlook"
+            },
+            {
+              "name": "Regel voorgesteld",
+              "by": {
+                "name": "Priya Nair",
+                "role": "Logistiek lead"
+              },
+              "app": "outlook"
+            },
+            {
+              "name": "Geleerd",
+              "by": {
+                "name": "Geheugenagent",
+                "agent": true
+              },
+              "app": "powerbi"
+            }
+          ],
+          "app": "cma",
+          "from": {
+            "name": "CMA CGM",
+            "role": "Vervoerder"
+          },
+          "signal": "ETA 6 dagen later: gepland 9 dec, nu 15 dec",
+          "question": "Harborline nu inlichten, of wachten op de vervoerder?",
+          "options": [
+            {
+              "label": "Wachten op de vervoerder",
+              "note": "Sales hoort het over 4 dagen",
+              "good": false
+            },
+            {
+              "label": "Stuur Karen Liu de nieuwe datum",
+              "note": "Sales hoort het vandaag",
+              "good": true
+            }
+          ],
+          "decider": {
+            "name": "Priya Nair",
+            "role": "Logistiek lead"
+          },
+          "learned": "Aansluitingen in Colombo op deze route lopen in november uit. Waarschuw bij het laden.",
+          "rule": "Waarschuw sales bij het laden over aansluitingen in Colombo in november",
+          "viz": {
+            "kind": "journey",
+            "carrier": "CMA CGM",
+            "logo": "/logos/cma-cgm.png",
+            "ref": "AMCU9339472",
+            "day": 19,
+            "days": 52,
+            "here": 1,
+            "stops": [
+              {
+                "port": "Visakhapatnam",
+                "code": "INVTZ",
+                "time": "Vertrokken 3 nov",
+                "vessel": "SM MANALI"
+              },
+              {
+                "port": "Colombo",
+                "code": "LKCMB",
+                "time": "Aangekomen 7 nov",
+                "vessel": "CMA CGM MAUPASSANT"
+              },
+              {
+                "port": "New York",
+                "code": "USNYC",
+                "time": "Aankomst 15 dec"
+              }
+            ],
+            "slip": "ETA 6 dagen later: gepland 9 dec, nu 15 dec",
+            "fixed": "Karen Liu heeft de datum van 15 dec"
+          },
+          "action": "Bevestigen",
+          "done": "Karen Liu heeft de nieuwe datum gekregen",
+          "panel": {
+            "kind": "feed",
+            "ref": "AMCU9339472",
+            "carrier": "CMA CGM",
+            "ports": [
+              {
+                "name": "Visakhapatnam",
+                "note": "Geladen 3 nov",
+                "at": [
+                  83.3,
+                  17.7
+                ],
+                "state": "done"
+              },
+              {
+                "name": "Colombo",
+                "note": "Sinds 7 nov",
+                "at": [
+                  79.86,
+                  6.93
+                ],
+                "state": "here"
+              },
+              {
+                "name": "New York",
+                "note": "ETA 15 dec",
+                "at": [
+                  -74.0,
+                  40.7
+                ],
+                "state": "ahead"
+              }
+            ],
+            "path": [
+              [
+                83.3,
+                17.7
+              ],
+              [
+                82.2,
+                12.5
+              ],
+              [
+                79.86,
+                6.93
+              ],
+              [
+                72,
+                8
+              ],
+              [
+                58,
+                12.8
+              ],
+              [
+                45,
+                12.2
+              ],
+              [
+                43.4,
+                12.6
+              ],
+              [
+                38.5,
+                19.5
+              ],
+              [
+                34,
+                27
+              ],
+              [
+                32.55,
+                29.95
+              ],
+              [
+                32.3,
+                31.3
+              ],
+              [
+                25,
+                34
+              ],
+              [
+                15,
+                36.5
+              ],
+              [
+                5,
+                37.5
+              ],
+              [
+                -5.6,
+                35.95
+              ],
+              [
+                -20,
+                37
+              ],
+              [
+                -45,
+                40
+              ],
+              [
+                -74.0,
+                40.7
+              ]
+            ],
+            "sailed": 2,
+            "alert": {
+              "date": "Vandaag",
+              "text": "CMA CGM MAUPASSANT vertrekt 13 nov. ETA New York 15 dec, was 9 dec"
+            },
+            "order": {
+              "id": "SO-5240",
+              "note": "Harborline, deadline 12 dec",
+              "late": "3 dagen te laat",
+              "told": "Karen heeft 15 dec"
+            },
+            "to": "Aan Karen Liu, Harborline",
+            "draft": "Karen, AMCU9339472 komt nu op 15 dec aan in New York, niet op 9 dec. Hij wacht in Colombo op zijn aansluiting. We bevestigen zodra hij vertrekt.",
+            "quiet": "Geen bericht. De volgende update van de vervoerder komt over 4 dagen."
+          }
+        },
+        "document-packs": {
+          "title": "Documentenpakketten",
+          "href": "/workflows/shipment-documents/",
+          "stage": "exports",
+          "headline": "De papieren van elke container kloppen vóór de makelaar",
+          "viz": {
+            "kind": "checks",
+            "items": [
+              {
+                "label": "Factuur",
+                "state": "diff",
+                "fixed": true
+              },
+              {
+                "label": "Paklijst",
+                "state": "diff",
+                "fixed": true
+              },
+              {
+                "label": "Connossement",
+                "state": "ok"
+              },
+              {
+                "label": "Gezondheidsattest",
+                "state": "diff",
+                "fixed": true
+              },
+              {
+                "label": "Oorsprongsbewijs",
+                "state": "ok"
+              },
+              {
+                "label": "ISF-werkblad",
+                "state": "miss",
+                "fixed": true
+              },
+              {
+                "label": "Verzekering",
+                "state": "ok"
+              },
+              {
+                "label": "Aankomstbericht",
+                "state": "miss"
+              }
+            ]
+          },
+          "outcome": {
+            "label": "Containers vastgehouden voor papieren deze maand",
+            "before": "1",
+            "after": "0",
+            "worse": "1"
+          },
+          "steps": [
+            {
+              "name": "Pakket binnen",
+              "by": {
+                "name": "Inbox-agent",
+                "agent": true
+              },
+              "app": "outlook"
+            },
+            {
+              "name": "Getoetst aan PO",
+              "by": {
+                "name": "Documentenagent",
+                "agent": true
+              },
+              "app": "pdf"
+            },
+            {
+              "name": "Herstel gevraagd",
+              "by": {
+                "name": "Documentenagent",
+                "agent": true
+              },
+              "app": "outlook"
+            },
+            {
+              "name": "Regel voorgesteld",
+              "by": {
+                "name": "Daniel Ortiz",
+                "role": "Lead documentatie"
+              },
+              "app": "pdf"
+            },
+            {
+              "name": "Geleerd",
+              "by": {
+                "name": "Geheugenagent",
+                "agent": true
+              },
+              "app": "sap"
+            }
+          ],
+          "app": "outlook",
+          "from": {
+            "name": "Nguyen Thi Lan",
+            "role": "Exportdocumenten, Mekong Delta Seafood"
+          },
+          "signal": "Factuur $7,95/kg, de order zegt $7,85/kg",
+          "question": "De factuur accepteren, of vasthouden aan de prijs van de order?",
+          "options": [
+            {
+              "label": "Accepteren zoals het is",
+              "note": "$1.920 boven de order",
+              "good": false
+            },
+            {
+              "label": "De prijs van de order gebruiken",
+              "note": "Leverancier maakt vandaag een nieuwe",
+              "good": true
+            }
+          ],
+          "decider": {
+            "name": "Daniel Ortiz",
+            "role": "Lead documentatie"
+          },
+          "learned": "De paklijsten van Mekong komen kartons tekort. Tel ze vóór vrijgave.",
+          "rule": "Tel Mekong-kartons tegen de paklijst vóór vrijgave",
+          "action": "Bevestigen",
+          "done": "Leverancier gevraagd opnieuw uit te geven tegen de prijs van de order",
+          "panel": {
+            "kind": "compare",
+            "docs": [
+              "Factuur INV-7731",
+              "PO-24117"
+            ],
+            "icons": [
+              "pdf",
+              "sap"
+            ],
+            "rows": [
+              {
+                "field": "Product",
+                "a": "PUD 26/30",
+                "b": "PUD 26/30"
+              },
+              {
+                "field": "Nettogewicht",
+                "a": "19.200 kg",
+                "b": "19.200 kg"
+              },
+              {
+                "field": "Kartons",
+                "a": "1.920",
+                "b": "1.920"
+              },
+              {
+                "field": "Stukprijs",
+                "a": "$7,95/kg",
+                "b": "$7,85/kg",
+                "fixed": "$7,85/kg"
+              },
+              {
+                "field": "Totaal",
+                "a": "$152.640",
+                "b": "$150.720",
+                "fixed": "$150.720"
+              }
+            ]
+          }
+        },
+        "customs-release": {
+          "title": "Douanevrijgave",
+          "href": "/demo/",
+          "stage": "destination",
+          "headline": "Elke container vrijgegeven, invoerrecht gecontroleerd",
+          "viz": {
+            "kind": "stages",
+            "stages": [
+              "Aangekomen",
+              "Dossier makelaar",
+              "Recht gecontroleerd",
+              "Vrijgegeven"
+            ],
+            "before": 2,
+            "after": 3,
+            "late": 2
+          },
+          "outcome": {
+            "label": "Voorschot invoerrecht op deze aangifte",
+            "before": "$41.200",
+            "after": "$7.330",
+            "worse": "$41.200"
+          },
+          "steps": [
+            {
+              "name": "Aangifte ingediend",
+              "by": {
+                "name": "Inbox-agent",
+                "agent": true
+              },
+              "app": "outlook"
+            },
+            {
+              "name": "Rechtentabel gecontroleerd",
+              "by": {
+                "name": "Invoerrechtagent",
+                "agent": true
+              },
+              "app": "pdf"
+            },
+            {
+              "name": "Vraag verstuurd",
+              "by": {
+                "name": "Invoerrechtagent",
+                "agent": true
+              },
+              "app": "excel"
+            },
+            {
+              "name": "Regel voorgesteld",
+              "by": {
+                "name": "Ruth Kaplan",
+                "role": "Lead financiën"
+              },
+              "app": "outlook"
+            },
+            {
+              "name": "Geleerd",
+              "by": {
+                "name": "Geheugenagent",
+                "agent": true
+              },
+              "app": "bc"
+            }
+          ],
+          "app": "outlook",
+          "from": {
+            "name": "Greg Sato",
+            "role": "Aangifteschrijver, Pacific Crest Customs Brokers"
+          },
+          "signal": "Antidumpingvoorschot ingediend tegen 25,76%",
+          "question": "Het voorschot accepteren, of de makelaar bevragen?",
+          "options": [
+            {
+              "label": "Accepteer 25,76%",
+              "note": "$33.870 boven wat geprijsd was",
+              "good": false
+            },
+            {
+              "label": "Bevraag de makelaar",
+              "note": "Het tarief van Mekong is 4,58%",
+              "good": true
+            }
+          ],
+          "decider": {
+            "name": "Ruth Kaplan",
+            "role": "Lead financiën"
+          },
+          "learned": "Mekong heeft een eigen tarief. Toets elke Mekong-aangifte aan 4,58%.",
+          "rule": "Toets elke Mekong-aangifte aan het tarief van 4,58%",
+          "action": "Vraag versturen",
+          "done": "Vraag naar de makelaar gestuurd",
+          "panel": {
+            "kind": "entry",
+            "title": "Aangiftesamenvatting, CBP 7501",
+            "fields": [
+              {
+                "label": "Container",
+                "value": "MSKU7745301"
+              },
+              {
+                "label": "Haven",
+                "value": "Long Beach"
+              },
+              {
+                "label": "HTS",
+                "value": "0306.17.0041"
+              },
+              {
+                "label": "Aangegeven waarde",
+                "value": "$160.000"
+              }
+            ],
+            "rateLabel": "Antidumpingtarief",
+            "rates": [
+              "25,76%",
+              "4,58%"
+            ],
+            "depositLabel": "Voorschot",
+            "deposits": [
+              "$41.200",
+              "$7.330"
+            ],
+            "reference": "Mekong Delta Seafood heeft een eigen tarief, 4,58%.",
+            "referenceNote": "De makelaar diende het tarief voor alle overigen in."
+          }
+        },
+        "free-days": {
+          "title": "Gratis dagen",
+          "href": "/demo/",
+          "stage": "destination",
+          "headline": "Containers weg binnen hun gratis dagen",
+          "viz": {
+            "kind": "bars",
+            "max": 1000,
+            "unit": "${v}",
+            "rows": [
+              {
+                "label": "Demurrage",
+                "before": 1000,
+                "after": 0
+              },
+              {
+                "label": "Prioriteitstruck",
+                "before": 0,
+                "after": 350
+              }
+            ]
+          },
+          "outcome": {
+            "label": "Demurrage op deze box",
+            "before": "$1.000",
+            "after": "$0",
+            "worse": "$1.000"
+          },
+          "steps": [
+            {
+              "name": "Vrijgegeven",
+              "by": {
+                "name": "Inbox-agent",
+                "agent": true
+              },
+              "app": "outlook"
+            },
+            {
+              "name": "Gratis dagen geteld",
+              "by": {
+                "name": "Terreinagent",
+                "agent": true
+              },
+              "app": "excel"
+            },
+            {
+              "name": "Truck geboekt",
+              "by": {
+                "name": "Terreinagent",
+                "agent": true
+              },
+              "app": "whatsapp"
+            },
+            {
+              "name": "Regel voorgesteld",
+              "by": {
+                "name": "Priya Nair",
+                "role": "Logistiek lead"
+              },
+              "app": "whatsapp"
+            },
+            {
+              "name": "Geleerd",
+              "by": {
+                "name": "Geheugenagent",
+                "agent": true
+              },
+              "app": "powerbi"
+            }
+          ],
+          "app": "outlook",
+          "from": {
+            "name": "Pier 400",
+            "role": "Terminal"
+          },
+          "signal": "Laatste gratis dag is vandaag",
+          "question": "Het gebruikelijke tijdslot houden, of betalen voor prioriteit?",
+          "options": [
+            {
+              "label": "Gebruikelijk tijdslot, 19 nov",
+              "note": "2 dagen te laat, $1.000",
+              "good": false
+            },
+            {
+              "label": "Prioriteit vandaag 15:00",
+              "note": "$350 extra",
+              "good": true
+            }
+          ],
+          "decider": {
+            "name": "Priya Nair",
+            "role": "Logistiek lead"
+          },
+          "learned": "Tellingen van terminal en contract verschillen. Reken met de vroegere datum.",
+          "rule": "Reken gratis dagen vanaf de vroegste van de tellingen van terminal en contract",
+          "action": "Boeken",
+          "done": "Prioriteitstruck geboekt, vandaag 15:00",
+          "panel": {
+            "kind": "slots",
+            "box": "TCLU9920155",
+            "terminal": "Pier 400, Los Angeles",
+            "status": "Vrijgegeven 12:40",
+            "clock": "6u 20m",
+            "clockLabel": "gratis tijd over",
+            "slots": [
+              {
+                "carrier": "Priority Drayage",
+                "time": "Vandaag 15:00",
+                "day": 5,
+                "option": 1
+              },
+              {
+                "carrier": "Harbor Reefer",
+                "time": "19 nov 08:00",
+                "day": 6,
+                "option": 0
+              }
+            ],
+            "days": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20"
+            ],
+            "month": "nov",
+            "free": 5,
+            "today": 5,
+            "freeLabel": "Gratis",
+            "chargeLabel": "$500 per dag"
+          }
+        },
+        "payments": {
+          "title": "Betalingen en inhoudingen",
+          "href": "/demo/",
+          "stage": "finance",
+          "headline": "Elke betaling gekoppeld, elke onderbetaling afgehandeld",
+          "viz": {
+            "kind": "bars",
+            "max": 1840,
+            "unit": "${v}",
+            "rows": [
+              {
+                "label": "Ontbrekende kartons",
+                "before": 1060,
+                "after": 0
+              },
+              {
+                "label": "Temperatuurtoeslag",
+                "before": 780,
+                "after": 780
+              }
+            ]
+          },
+          "outcome": {
+            "label": "Terug van deze onderbetaling",
+            "before": "$0",
+            "after": "$1.060",
+            "worse": "$0"
+          },
+          "steps": [
+            {
+              "name": "Betaling binnen",
+              "by": {
+                "name": "Kasagent",
+                "agent": true
+              },
+              "app": "bc"
+            },
+            {
+              "name": "Bewijs gevonden",
+              "by": {
+                "name": "Geheugenagent",
+                "agent": true
+              },
+              "app": "pdf"
+            },
+            {
+              "name": "Antwoord verstuurd",
+              "by": {
+                "name": "Kasagent",
+                "agent": true
+              },
+              "app": "outlook"
+            },
+            {
+              "name": "Regel voorgesteld",
+              "by": {
+                "name": "Ruth Kaplan",
+                "role": "Lead financiën"
+              },
+              "app": "bc"
+            },
+            {
+              "name": "Geleerd",
+              "by": {
+                "name": "Geheugenagent",
+                "agent": true
+              },
+              "app": "powerbi"
+            }
+          ],
+          "app": "outlook",
+          "from": {
+            "name": "Harborline Foods",
+            "role": "Crediteurenadministratie"
+          },
+          "signal": "$1.840 te weinig betaald: 20 kartons en een temperatuurtoeslag",
+          "question": "De inhouding accepteren, of regel voor regel afhandelen?",
+          "options": [
+            {
+              "label": "Accepteer de volle $1.840",
+              "note": "Ontvanger tekende schoon",
+              "good": false
+            },
+            {
+              "label": "Wijs het tekort af, accepteer de toeslag",
+              "note": "$1.060 terug",
+              "good": true
+            }
+          ],
+          "decider": {
+            "name": "Ruth Kaplan",
+            "role": "Lead financiën"
+          },
+          "learned": "De ontvangers van Harborline tekenen schoon en claimen daarna een tekort. Controleer eerst het getekende aantal.",
+          "rule": "Controleer bij inhoudingen van Harborline eerst het getekende aantal",
+          "action": "Antwoord versturen",
+          "done": "Antwoord verstuurd: tekort afgewezen, toeslag geaccepteerd",
+          "panel": {
+            "kind": "remit",
+            "header": "Betalingsadvies, Harborline Foods",
+            "billedLabel": "Gefactureerd, INV-9012",
+            "billed": "$43.800",
+            "paidLabel": "Betaald",
+            "paid": "$41.960",
+            "lines": [
+              {
+                "label": "Tekort 20 kartons",
+                "amount": "−$1.060",
+                "proof": "Getekende POD: 380 van 380",
+                "holds": false
+              },
+              {
+                "label": "Temperatuurtoeslag",
+                "amount": "−$780",
+                "proof": "Temperatuurlog: 2 u boven −18°C",
+                "holds": true
+              }
+            ],
+            "results": [
+              "$1.840 afgeschreven",
+              "$1.060 teruggeëist, $780 geaccepteerd"
+            ]
+          }
+        }
+      },
+      "ctaDemo": "Zie het in een demo",
+      "spine": {
+        "sales": "Sales",
+        "raw": "Grondstof",
+        "packaging": "Verpakking",
+        "production": "Productie",
+        "qa": "QA/QC",
+        "cold": "Koelopslag",
+        "logistics": "Logistiek",
+        "exports": "Export",
+        "destination": "Bestemming",
+        "finance": "Financiën"
+      },
+      "stepsAria": "Stappen in deze workflow. Kies er één om hem te zien.",
+      "replay": "Speel de stappen opnieuw af",
+      "acted": "Gedaan door ubik, binnen jouw grenzen",
+      "flagged": "Gemeld aan",
+      "rule": "Regel voorgesteld",
+      "accept": "Accepteren",
+      "dismiss": "Negeren",
+      "accepted": "Regel toegevoegd",
+      "dismissed": "Genegeerd",
+      "agents": "agents draaien parallel"
+    }
+  },
+  "pricing": {
+    "seo": {
+      "title": "Prijzen | ubik",
+      "description": "ubik wordt geprijsd per workflow, niet per persoon, zonder limiet op gebruikers of tokens. De eerste workflow draait 30 dagen gratis met jouw team."
+    },
+    "badge": "Prijzen",
+    "titleLead": "De beste modellen,",
+    "titleEmphasis": "zonder tikkende meter",
+    "lede": "We sturen elke stap naar het topmodel dat het kan en betalen zelf de tokens, zodat je rekening in een rustige week hetzelfde is als in een drukke.",
+    "teammate": {
+      "connectors": "Koppelingen",
+      "connectorsMore": "en 100+ meer · MCP, API en CLI binnenkort"
+    },
+    "enterprise": {
+      "name": "Enterprise",
+      "price": "Op maat",
+      "summary": "Platform plus workflows, elk apart geprijsd. Beslisnotities voor de mensen die tekenen.",
+      "features": [
+        "Meerdere workflows",
+        "Eigen beslislogica op je eigen contextgraaf: elke beslissing, uitzondering en precedent, hergebruikt",
+        "Beleidsengine en audittrail",
+        "Een handelsexpert en een productengineer op je account"
+      ],
+      "cta": "Neem contact op"
+    },
+    "apps": {
+      "title": "ubik zit waar jouw werk is",
+      "soon": "Binnenkort",
+      "privacy": [
+        "Lokale recorder",
+        "Desktop-contextbrug",
+        "Versleutelde bestanden",
+        "Inloggegevens op het apparaat"
+      ]
+    },
+    "faq": {
+      "title": "Vragen over prijzen",
+      "items": [
+        {
+          "q": "Wat kost ubik?",
+          "a": [
+            "Per workflow, niet per persoon, zonder limiet op gebruik, tokens of gebruikers. Elke workflow krijgt een prijs zodra die met jouw team is afgebakend."
+          ]
+        },
+        {
+          "q": "Is er een gratis proefperiode?",
+          "a": [
+            "Ja. Je eerste workflow draait 30 dagen gratis op je eigen orders, documenten en leveranciers."
+          ]
+        },
+        {
+          "q": "Wat telt als een workflow?",
+          "a": [
+            "Eén herhaalbare klus met een invoer, een controle en de grenzen die je team stelt: leveranciersopvolging, exportdocumenten, verpakkingstracking of opbrengstafstemming."
+          ]
+        },
+        {
+          "q": "Wat zit er in een workflow?",
+          "a": [
+            "De volledige werkruimte voor je hele team: de mobiele app voor de werkvloer, intake via e-mail en WhatsApp, organisatiegeheugen, koppelingen met je ERP, CRM en 100+ apps, en een audittrail bij elke wijziging."
+          ]
+        },
+        {
+          "q": "Rekenen jullie AI-gebruik door?",
+          "a": [
+            "Nee. ubik kiest per stap het model en betaalt de tokens, dus je rekening is in een rustige week hetzelfde als in een drukke."
+          ]
+        },
+        {
+          "q": "Waarom niet per gebruiker?",
+          "a": [
+            "Omdat de werkvloer het moet gebruiken. Een inpaksupervisor zonder e-mailadres logt in met een telefoonnummer, zonder extra kosten."
+          ]
+        },
+        {
+          "q": "Heb ik consultants nodig voor de inrichting?",
+          "a": [
+            "Nee. Een handelsexpert en een productengineer werken aan je account, inbegrepen, en de workflow past om het ERP en de inboxen die je al gebruikt."
+          ]
+        },
+        {
+          "q": "Wat gebeurt er na de eerste workflow?",
+          "a": [
+            "Voeg er meer toe, elk apart geprijsd. Ze delen één register van de beslissingen, uitzonderingen en precedenten van je team."
+          ]
+        },
+        {
+          "q": "Welke data gaat naar AI-modellen?",
+          "a": [
+            "Alleen wat een stap nodig heeft om te plannen of op te stellen. Leveranciersprijzen, marges, klantnamen en inloggegevens blijven in de eigen contextlaag van ubik, en je data traint nooit modellen van derden."
+          ]
+        },
+        {
+          "q": "Hoe worden inloggegevens en bestanden beschermd?",
+          "a": [
+            "Inloggegevens blijven op je apparaat en bestanden zijn versleuteld. Elke wijziging wordt gelogd en een SOC 2 Type II-audit loopt."
+          ]
+        }
+      ]
+    },
+    "start": {
+      "name": "Maak van ubik je favoriete collega",
+      "price": "30 dagen gratis",
+      "summary": "ubik heeft geen limiet op gebruik, tokens of gebruikers, want 24x7 werken hoort geen kleine lettertjes te hebben",
+      "cta": "Demo aanvragen",
+      "features": [
+        "Bepaal de uitkomsten, doelen en metrics waar ubik voor staat",
+        "Draait in onze cloud, op je eigen servers of met lokale inferentie, of een mix daarvan",
+        "Je beste mensen sturen de agentloops aan, ze bouwen, beheren of onderhouden ze niet",
+        "Geen uitbuitende prijzen of vendor lock-in: migreer met één klik"
+      ]
+    }
+  },
+  "learn": {
+    "documents": {
+      "eyebrow": "Documentcontrole",
+      "title": "Elk document, in elke versie, gecontroleerd",
+      "lede": "Leveranciers sturen hetzelfde document opnieuw als pdf, foto, spreadsheet en zip. ubik leest elke versie, bewaart de nieuwste en controleert die tegen de order.",
+      "grid": {
+        "documents": [
+          "Inkooporder",
+          "Proforma-factuur",
+          "Verkoopcontract",
+          "Kredietbrief",
+          "Handelsfactuur",
+          "Paklijst",
+          "Connossement (B/L)",
+          "Sea waybill",
+          "Boeking",
+          "Verscheepsinstructies",
+          "VGM",
+          "Oorsprongscertificaat",
+          "Gezondheidscertificaat",
+          "Vangstcertificaat",
+          "Fytosanitair certificaat",
+          "Beroking",
+          "Verzekering",
+          "Inspectierapport",
+          "Laboratoriumrapport",
+          "Gewichtscertificaat",
+          "Exportaangifte",
+          "Importaangifte",
+          "ISF-aangifte",
+          "Aankomstbericht",
+          "Afleverorder",
+          "Vrachtfactuur",
+          "Debetnota",
+          "Creditnota",
+          "Bankwissel",
+          "Betalingsadvies",
+          "Kwaliteitsclaim",
+          "Temperatuurlogboek",
+          "Containervrijgave",
+          "Gate pass",
+          "Pakhuisbewijs",
+          "Analysecertificaat"
+        ],
+        "flags": [
+          {
+            "index": 5,
+            "text": "Paklijst: nettogewicht wijkt af van de handelsfactuur"
+          },
+          {
+            "index": 12,
+            "text": "Gezondheidscertificaat: partijnummer ontbreekt op het connossement"
+          }
+        ],
+        "count": "{{docs}} documenten · {{versions}} versies",
+        "review": "{{flags}} ter controle voorgelegd",
+        "reading": "{{name}} lezen",
+        "kept": "{{name}} bewaard · oudere versie gekoppeld als bewijs",
+        "done": "Alle {{docs}} gecontroleerd tegen PO-2481"
+      }
+    },
+    "apps": {
+      "eyebrow": "Gekoppelde apps",
+      "title": "Eén record, uit welk systeem het ook komt",
+      "lede": "ubik koppelt aan de mail, chat, ERP en bestanden die je team al gebruikt. Spreken ze elkaar tegen, dan kiest ubik één record volgens een regel die jij stelt en bewaart de rest als bewijs.",
+      "groups": [
+        "Mail en chat",
+        "ERP en boekhouding",
+        "Bestanden en sheets",
+        "Vervoerders en portalen"
+      ],
+      "commonLabel": "Geheugen dat elk handelsteam uiteindelijk nodig heeft",
+      "nodeLabel": "Geheugen",
+      "ruleLabel": "Regel",
+      "selected": "Gekozen",
+      "evidence": "Bewijs",
+      "linkedLabel": "Gekoppeld aan",
+      "nodes": [
+        {
+          "id": "bl",
+          "name": "Connossement",
+          "ref": "PO-2481",
+          "rule": "De nieuwste kopie van de expediteur wint van handmatige invoer.",
+          "sources": [
+            {
+              "app": "Zoho Books",
+              "value": "MSK-2841 · concept",
+              "time": "di 09:12"
+            },
+            {
+              "app": "Gmail · expediteur",
+              "value": "MSK-2841 · OBL v3",
+              "time": "di 11:40"
+            },
+            {
+              "app": "Google Sheets",
+              "value": "MSK-2814",
+              "time": "ma 18:05"
+            }
+          ],
+          "pick": 1,
+          "note": "De sheet heeft MSK-2814. Gemeld aan de eigenaar van de sheet.",
+          "links": [
+            "PO-2481",
+            "SO-1182",
+            "INV-2481"
+          ]
+        },
+        {
+          "id": "eta",
+          "name": "Aankomstdatum",
+          "ref": "MSK-2841",
+          "rule": "Het nieuwste bericht van de vervoerder wint van de boeking.",
+          "sources": [
+            {
+              "app": "Gmail · boeking",
+              "value": "9 nov",
+              "time": "vr 16:20"
+            },
+            {
+              "app": "WhatsApp · agent",
+              "value": "“10 of 11 nov”",
+              "time": "di 08:02"
+            },
+            {
+              "app": "Maersk",
+              "value": "12 nov",
+              "time": "wo 07:30"
+            }
+          ],
+          "pick": 2,
+          "note": "De koper kreeg 10 nov beloofd. Nieuwe datum verstuurd.",
+          "links": [
+            "MSK-2841",
+            "SO-1182",
+            "Koper B-204"
+          ]
+        },
+        {
+          "id": "price",
+          "name": "Afgesproken prijs",
+          "ref": "SO-1182",
+          "rule": "Het getekende contract wint van de chat.",
+          "sources": [
+            {
+              "app": "WhatsApp · koper",
+              "value": "USD 7,60/kg akkoord?",
+              "time": "ma 21:14"
+            },
+            {
+              "app": "DocuSign",
+              "value": "USD 7,80/kg",
+              "time": "di 10:05"
+            },
+            {
+              "app": "Zoho Books",
+              "value": "USD 7,80/kg",
+              "time": "di 10:31"
+            }
+          ],
+          "pick": 1,
+          "note": "Tegenbod in de chat nooit bevestigd. Niet op de factuur gezet.",
+          "links": [
+            "SO-1182",
+            "INV-2481",
+            "Contract C-77"
+          ]
+        }
+      ],
+      "common": [
+        "Connossement",
+        "Aankomstdatum",
+        "Afgesproken prijs",
+        "Goedgekeurde artwork",
+        "Specificatie van de koper",
+        "Partijcertificaat",
+        "Betaalvoorwaarden",
+        "Containernummer"
+      ]
+    },
+    "seo": {
+      "title": "Hoe ubik werkt | Zelflerend besturingssysteem voor de voedingshandel",
+      "description": "Hoe ubik je inbox, WhatsApp, ERP en documenten leest, markeert wat veranderde en de volgende stap zet binnen grenzen die je team stelt."
+    },
+    "eyebrow": "Platform",
+    "title": "Hoe ubik werkt",
+    "lede": "Je systemen houden de records bij. ubik leest ze samen, markeert wat veranderde en zet de volgende stap. Je team stelt de grenzen en ubik laat zien wat een persoon nodig heeft.",
+    "pace": {
+      "title": "Vijf klussen, zoals ze in het product draaien",
+      "lede": "Kies er één om hem te zien."
+    },
+    "access": {
+      "eyebrow": "Toegang en verantwoordelijkheid",
+      "title": "Wat ubik leest, opstelt en schrijft",
+      "items": [
+        {
+          "label": "Leest",
+          "copy": "Goedgekeurde inboxen, WhatsApp, mappen, bestanden en ERP- of CRM-records, afgebakend tot de workflow."
+        },
+        {
+          "label": "Stelt op",
+          "copy": "Antwoorden, verzoeken, samenvattingen, taken en ERP-klare invoer, elk met de records waarop het is gebaseerd."
+        },
+        {
+          "label": "Schrijft",
+          "copy": "Binnen de grenzen die je team stelt. Elke schrijfactie wordt gelogd met bron, eigenaar en tijd."
+        }
+      ],
+      "failTitle": "Als input ontbreekt of verouderd is",
+      "fail": [
+        "ubik stopt en vraagt het als er input ontbreekt.",
+        "Een concept wordt vernieuwd als de bron verandert voordat ubik handelt.",
+        "Bij een mislukte verzending blijft het concept bewaard, zodat je het opnieuw kunt proberen."
+      ]
+    },
+    "workflowsTitle": "Zie het op een echte klus",
+    "cta": "Bekijk je eerste workflow",
+    "layers": {
+      "title": "Eén verschoven datum, door elke laag",
+      "case": "PO-2481 · leverancier verschuift ETD van 14 nov naar 18 nov",
+      "aria": "de lagen van ubik",
+      "items": {
+        "workspace": {
+          "name": "Werkruimte",
+          "line": "Waar mensen de grenzen stellen"
+        },
+        "teammates": {
+          "name": "Teamgenoten",
+          "line": "Een agent per workflow"
+        },
+        "apps": {
+          "name": "Apps",
+          "line": "De tools die je al gebruikt"
+        },
+        "harness": {
+          "name": "Harnas",
+          "line": "Altijd aan, met geheugen"
+        },
+        "models": {
+          "name": "Modellen",
+          "line": "Het juiste per stap"
+        }
+      },
+      "workspace": {
+        "title": "Belofte aan koper in gevaar",
+        "detail": "Harbour Foods kreeg 20 nov beloofd. De container komt nu 18 nov aan en is in 2 tot 3 dagen vrijgegeven.",
+        "draft": "Bericht aan Harbour Foods",
+        "decides": "Gemeld aan",
+        "decider": "Planningslead",
+        "copied": "In kopie",
+        "copiedWho": "Sales",
+        "sent": "Verstuurd door ubik",
+        "flag": "Aan jou gemeld"
+      },
+      "teammates": {
+        "steps": [
+          "Antwoord van de leverancier gelezen",
+          "Gekoppeld aan PO-2481",
+          "MSK-2841 gecheckt bij de vervoerder",
+          "Vergeleken met de belofte aan de koper",
+          "Bericht aan de koper opgesteld"
+        ]
+      },
+      "apps": {
+        "rows": [
+          {
+            "logo": "gmail",
+            "label": "Gmail",
+            "what": "Antwoord van leverancier gelezen"
+          },
+          {
+            "logo": "excel",
+            "label": "Excel",
+            "what": "Work-in-progress-sheet gelezen"
+          },
+          {
+            "logo": "zoho",
+            "label": "Zoho",
+            "what": "PO-2481 en de order van de koper"
+          },
+          {
+            "logo": "outlook",
+            "label": "Outlook",
+            "what": "Bericht aan de koper, verstuurd"
+          }
+        ]
+      },
+      "harness": {
+        "chain": [
+          "PO-2481",
+          "MSK-2841",
+          "ETA 18 nov",
+          "Belofte aan koper 20 nov"
+        ],
+        "was": "ETD 14 nov",
+        "wasWhen": "vastgelegd 2 nov",
+        "now": "ETD 18 nov",
+        "nowWhen": "vastgelegd 9 nov",
+        "next": "Volgende check bij de vervoerder",
+        "nextTime": "18:00"
+      },
+      "models": {
+        "rows": [
+          {
+            "step": "Welke e-mail is dit?",
+            "by": "Klein model"
+          },
+          {
+            "step": "De sheet van de leverancier lezen",
+            "by": "Visiemodel"
+          },
+          {
+            "step": "Controles op datum en hoeveelheid",
+            "by": "Regels, geen model"
+          },
+          {
+            "step": "Het bericht aan de koper",
+            "by": "Taalmodel, binnen jouw grenzen"
+          }
+        ]
+      },
+      "loop": {
+        "label": "Elke correctie komt terug",
+        "copy": "Vorige keer gaf je planner Harbour Foods 2 dagen ruimte. Deze verschuiving is 4, dus ubik meldt het aan jou."
+      }
+    },
+    "compareLink": "Hoe ubik zich verhoudt tot andere software voor de voedingshandel"
+  },
+  "workflows": {
+    "seo": {
+      "title": "Workflows | ubik, het besturingssysteem voor de voedingshandel",
+      "description": "Leveranciersupdates, documentcontrole, exportzendingen, bijbestelling, productie en verpakking: de workflows die ubik vandaag draait voor importeurs en exporteurs van voeding."
+    },
+    "eyebrow": "Workflows",
+    "title": "Workflows die vandaag in het product draaien",
+    "lede": "Elke workflow begint bij de e-mail, sheet of ERP-record die je team al krijgt en eindigt met de volgende stap gezet, of gemeld aan een persoon als dat nodig is.",
+    "labels": {
+      "all": "Alle workflows",
+      "steps": "Hoe het draait",
+      "outputs": "Wat je team krijgt",
+      "related": "Andere workflows",
+      "open": "Open workflow",
+      "seeWorkflow": "Bekijk de workflow",
+      "connects": "Koppelt met",
+      "more": "+{{n}} meer",
+      "moreNote": "bereikt deze ook, vanuit dezelfde chat.",
+      "faq": "Vragen van teams"
+    },
+    "items": {
+      "supplier-followups": {
+        "name": "Leveranciersupdates",
+        "audience": "Inkoop en importoperaties",
+        "seoTitle": "Leveranciersopvolging voor importeurs: wekelijkse ETD- en ETA-updates | ubik",
+        "seoDescription": "ubik stuurt elke leverancier wekelijks zijn openstaande PO's als sheet, jaagt op antwoorden en toont alleen wat veranderde: ETD, ETA, container en B/L.",
+        "summary": "Elke week een sheet naar elke leverancier. Antwoorden komen terug als wijzigingen.",
+        "lede": "Elke leverancier krijgt wekelijks zijn openstaande PO's als sheet. ubik jaagt op het antwoord, leest het terug en toont je alleen wat veranderde.",
+        "steps": [
+          {
+            "title": "Versturen",
+            "copy": "Elke leverancier krijgt zijn openstaande PO's uit het ERP als wekelijkse sheet."
+          },
+          {
+            "title": "Opvolgen",
+            "copy": "Geen antwoord? Herinneringen en escalaties gaan uit volgens jouw schema."
+          },
+          {
+            "title": "Lezen",
+            "copy": "Het antwoord wordt teruggelezen. Wijzigingen in ETD, ETA, container en B/L staan er als voor en na."
+          },
+          {
+            "title": "Navragen",
+            "copy": "Selecteer de onduidelijke PO's en vraag het de leverancier in één e-mail."
+          }
+        ],
+        "outputs": [
+          "Een wekelijks wijzigingsoverzicht voor je team",
+          "Elk antwoord van leveranciers vastgelegd",
+          "Verduidelijkingen verstuurd vanuit je eigen mailbox"
+        ],
+        "stats": [
+          {
+            "value": "1 sheet",
+            "label": "Per leverancier per week, met alleen zijn openstaande PO's"
+          },
+          {
+            "value": "2 niveaus",
+            "label": "Escalatie na de herinnering, op de uren die jij instelt"
+          },
+          {
+            "value": "4 velden",
+            "label": "ETD, ETA, container en B/L, alleen gemeld als ze veranderen"
+          }
+        ],
+        "cta": "Demo aanvragen",
+        "visual": {
+          "subject": "Wekelijks schema · Work in progress",
+          "to": "Aan: 6 leveranciers",
+          "attachment": "Harbour-Foods-WIP.xlsx",
+          "repliesLabel": "Antwoorden gelezen",
+          "status": "Ontvangen",
+          "changes": [
+            {
+              "po": "PO-2481",
+              "field": "ETD",
+              "from": "14 nov",
+              "to": "18 nov"
+            },
+            {
+              "po": "PO-2486",
+              "field": "Productie",
+              "from": "50%",
+              "to": "70%"
+            },
+            {
+              "po": "PO-2490",
+              "field": "Container",
+              "from": "—",
+              "to": "MSKU 4821930"
+            }
+          ]
+        },
+        "faq": [
+          {
+            "q": "Moeten leveranciers inloggen op een portal?",
+            "a": "Nee. Elke leverancier krijgt een e-mail met een sheet met alleen zijn openstaande PO's en antwoordt zoals hij al gewend is. ubik leest het antwoord terug."
+          },
+          {
+            "q": "Welke velden volgt ubik uit antwoorden van leveranciers?",
+            "a": "ETD, ETA, containernummer en connossement. Een wijziging staat er als voor en na, en velden die niet veranderden blijven buiten het overzicht."
+          },
+          {
+            "q": "Wat gebeurt er als een leverancier niet antwoordt?",
+            "a": "Er gaat een herinnering uit volgens het schema dat je instelt, daarna twee niveaus escalatie. Onduidelijke antwoorden over meerdere PO's kun je in één e-mail navragen, verstuurd vanuit je eigen mailbox."
+          },
+          {
+            "q": "Met welke systemen werkt het?",
+            "a": "Vandaag Zoho, Gmail en Excel, en Outlook, Google Sheets, NetSuite, Odoo, QuickBooks en WhatsApp via de koppelingen van ubik."
+          }
+        ]
+      },
+      "shipment-documents": {
+        "name": "Documentcontrole",
+        "audience": "Team importdocumenten",
+        "seoTitle": "Controle van importdocumenten: factuur, paklijst en B/L getoetst aan de PO | ubik",
+        "seoDescription": "ubik koppelt documenten van leveranciers aan hun PO, controleert factuur, paklijst, connossement en certificaten onderling en tegen de order, en mailt de leverancier om af te laten wijken te herstellen.",
+        "summary": "Elk document bij een PO, gecontroleerd tegen de andere en de order.",
+        "lede": "ubik koppelt elk leveranciersdocument aan zijn PO, controleert het tegen de andere documenten en de order, en stuurt de e-mail die oplost wat niet klopt.",
+        "steps": [
+          {
+            "title": "Ordenen",
+            "copy": "E-mails van leveranciers worden op basis van de documenten zelf bij de juiste PO gezet."
+          },
+          {
+            "title": "Controleren",
+            "copy": "Factuur, paklijst, B/L en certificaten worden veld voor veld vergeleken, en met de PO."
+          },
+          {
+            "title": "Herstellen",
+            "copy": "ubik mailt de leverancier of makelaar. Elke e-mail wordt gelogd."
+          },
+          {
+            "title": "Afsluiten",
+            "copy": "Binnen jouw grenzen wordt de inkoopfactuur aangemaakt in je ERP."
+          }
+        ],
+        "outputs": [
+          "Een live checklist van wat binnen is en wat ontbreekt",
+          "Elke afwijking met de documenten erachter",
+          "De factuur in Zoho, aangemaakt uit de gecontroleerde factuur na een voorbeeldweergave"
+        ],
+        "stats": [
+          {
+            "value": "1.169",
+            "label": "E-mails naar de documenteninbox, gelezen en gesorteerd"
+          },
+          {
+            "value": "99",
+            "label": "Bij hun PO gezet zonder dat iemand ze sorteert"
+          },
+          {
+            "value": "7",
+            "label": "Controles tussen documenten, door regels en niet door een model"
+          }
+        ],
+        "statsNote": "Laatste 30 dagen bij één Amerikaanse importeur, tot 29 oktober 2026.",
+        "cta": "Demo aanvragen",
+        "visual": {
+          "po": "PO-2481",
+          "stage": "Vertrokken",
+          "labels": {
+            "received": "Ontvangen",
+            "missing": "Ontbreekt",
+            "partial": "Gedeeltelijk"
+          },
+          "docs": [
+            {
+              "name": "Handelsfactuur",
+              "state": "received"
+            },
+            {
+              "name": "Paklijst",
+              "state": "received"
+            },
+            {
+              "name": "Connossement",
+              "state": "received"
+            },
+            {
+              "name": "Gezondheidscertificaat",
+              "state": "received"
+            },
+            {
+              "name": "ISF-werkblad",
+              "state": "partial"
+            },
+            {
+              "name": "Oorsprongscertificaat",
+              "state": "missing"
+            }
+          ],
+          "finding": {
+            "severity": "Blokkade",
+            "owner": "Leverancier past aan",
+            "text": "De rekensom op de factuur klopt niet: 12.400 kg × $4,10 = $50.840. De factuur zegt $51.300."
+          },
+          "action": "Ontbrekende documenten opvragen",
+          "send": "E-mail versturen",
+          "invoice": "Invoice-PO-2481.pdf"
+        },
+        "faq": [
+          {
+            "q": "Welke documenten controleert ubik?",
+            "a": "De handelsfactuur, paklijst, het connossement en certificaten, veld voor veld vergeleken met elkaar en met de PO."
+          },
+          {
+            "q": "Hoe worden documenten aan de juiste PO gekoppeld?",
+            "a": "Op basis van de documenten zelf. ubik leest elke e-mail van een leverancier met bijlagen en zet ze bij de PO waar ze bij horen, zonder dat iemand de inbox sorteert."
+          },
+          {
+            "q": "Beslist een AI-model of documenten overeenkomen?",
+            "a": "Nee. De controles tussen documenten zijn regels, geen model, en elke afwijking wordt getoond met de documenten erachter."
+          },
+          {
+            "q": "Mailt ubik zelf met leveranciers of makelaars?",
+            "a": "Ja, binnen grenzen die je team stelt. Elke e-mail wordt gelogd en je team kan hem zien en ingrijpen."
+          },
+          {
+            "q": "Kan het de factuur in mijn ERP aanmaken?",
+            "a": "Ja, binnen jouw grenzen. De factuur wordt in Zoho aangemaakt uit de gecontroleerde factuur en het schrijven wordt gelogd."
+          }
+        ]
+      },
+      "production-planning": {
+        "name": "Productieplanning",
+        "audience": "Planning en productie",
+        "seoTitle": "Productieplanning voor voedselverwerkers: het maandplan tegenover de dagproductie | ubik",
+        "seoDescription": "Upload het maandelijkse productieplan. ubik volgt elke lading tegenover de dagproductie, berekent de benodigde grondstof, markeert ladingen met risico en stuurt het wekelijkse fabrieksrapport.",
+        "summary": "Het maandplan, tegenover wat de fabriek echt produceerde.",
+        "lede": "Upload het plan van de maand. ubik volgt elke lading tegenover de dagproductie, markeert de ladingen met risico en stuurt het fabrieksrapport.",
+        "steps": [
+          {
+            "title": "Uploaden",
+            "copy": "Het maandplan wordt gelezen en bewaard als versie die je kunt terugzetten."
+          },
+          {
+            "title": "Berekenen",
+            "copy": "Benodigde grondstof per lading, uit wat gepland is en wat er nog is."
+          },
+          {
+            "title": "Volgen",
+            "copy": "Dagproductie uit het ERP verplaatst elke lading: Veilig, Let op, Risico, Kritiek."
+          },
+          {
+            "title": "Rapporteren",
+            "copy": "Elke fabriek krijgt een wekelijks rapport. Vastgelopen ladingen komen in Opvolging."
+          }
+        ],
+        "outputs": [
+          "Ladingsrisico voor de hele maand",
+          "Benodigde grondstof, in MT",
+          "Een wekelijks rapport per fabriek"
+        ],
+        "stats": [
+          {
+            "value": "856",
+            "label": "Productierecords gecontroleerd tegen het plan van de maand"
+          },
+          {
+            "value": "43",
+            "label": "Orders in productie die niet in het plan stonden"
+          },
+          {
+            "value": "4",
+            "label": "Risiconiveaus per lading: Veilig, Let op, Risico, Kritiek"
+          }
+        ],
+        "statsNote": "Plan van oktober 2026 bij één verwerkingsfabriek.",
+        "cta": "Demo aanvragen",
+        "visual": {
+          "title": "Novemberplan · Fabriek 2",
+          "reportLabel": "Wekelijks rapport",
+          "report": "plant-2-2026-11-planning.xlsx",
+          "loads": [
+            {
+              "id": "Lading 12",
+              "progress": 100,
+              "risk": "Finished",
+              "riskLabel": "Klaar"
+            },
+            {
+              "id": "Lading 13",
+              "progress": 92,
+              "risk": "Watch",
+              "note": "92% geproduceerd, 5 dagen geen container",
+              "riskLabel": "Let op"
+            },
+            {
+              "id": "Lading 14",
+              "progress": 48,
+              "risk": "At risk",
+              "note": "3,2 MT grondstof tekort",
+              "riskLabel": "Risico"
+            },
+            {
+              "id": "Lading 15",
+              "progress": 20,
+              "risk": "Safe",
+              "riskLabel": "Veilig"
+            }
+          ]
+        }
+      },
+      "packaging-quality": {
+        "name": "Verpakkingstracker",
+        "audience": "Verpakking en artwork",
+        "seoTitle": "Tracker voor verpakkingsartwork en labelgoedkeuring voor voedingsimporteurs | ubik",
+        "seoDescription": "ubik zet e-mails over artwork, dieline, labels en dozen om in taken met een eigenaar en deadline, volgt ze langs klant, drukker en leverancier, en sluit ze af op bewijs.",
+        "summary": "Elk verzoek over artwork, labels en dozen, gevolgd van e-mail tot klaar.",
+        "lede": "ubik zet verpakkingsmails om in taken met een eigenaar en deadline, volgt ze langs klant, drukker en leverancier, en sluit ze af op bewijs.",
+        "steps": [
+          {
+            "title": "Opvangen",
+            "copy": "Verzoeken over artwork, dieline, labels en dozen worden uit de inbox gehaald."
+          },
+          {
+            "title": "Toewijzen",
+            "copy": "Elk wordt een taak met een eigenaar, een deadline en wie de volgende zet moet doen."
+          },
+          {
+            "title": "Opvolgen",
+            "copy": "Wacht je op de klant? Je krijgt een seintje om na 3 en 7 werkdagen na te vragen."
+          },
+          {
+            "title": "Afsluiten",
+            "copy": "Gesloten zodra het definitieve bestand of antwoord binnenkomt. Heropend als de klant terugschrijft."
+          }
+        ],
+        "outputs": [
+          "Eén lijst met openstaand verpakkingswerk per eigenaar",
+          "Escalatie voordat een deadline schuift",
+          "Een overzicht van hoe elk verzoek is afgesloten"
+        ],
+        "stats": [
+          {
+            "value": "448",
+            "label": "Verpakkingstaken gevolgd vanuit e-mail"
+          },
+          {
+            "value": "186",
+            "label": "Afgesloten op bewijs of door hun eigenaar"
+          },
+          {
+            "value": "4.028",
+            "label": "E-mailthreads volledig gelezen"
+          }
+        ],
+        "statsNote": "Laatste 30 dagen bij één Amerikaanse importeur, tot 29 oktober 2026.",
+        "cta": "Demo aanvragen",
+        "visual": {
+          "task": "Label hoofdkarton · zak van 2 kg",
+          "owner": "Eigenaar: Priya",
+          "thread": [
+            {
+              "from": "Klant",
+              "text": "Nieuwe allergenenregel op het hoofdkarton van 2 kg.",
+              "file": "",
+              "ours": false
+            },
+            {
+              "from": "Jij",
+              "text": "Artwork bijgevoegd ter goedkeuring.",
+              "file": "MC-label-2kg_v2.psd",
+              "ours": true
+            },
+            {
+              "from": "Klant",
+              "text": "Zet de partijcode boven de barcode.",
+              "file": "",
+              "ours": false
+            },
+            {
+              "from": "Jij",
+              "text": "Herzien artwork bijgevoegd.",
+              "file": "MC-label-2kg_v3.psd",
+              "ours": true
+            }
+          ],
+          "status": "Wacht op klant",
+          "chase": "Nabellen · dag 3",
+          "sla": [
+            "Op schema",
+            "L1",
+            "L2",
+            "Kritiek"
+          ],
+          "slaActive": 1
+        }
+      },
+      "export-shipments": {
+        "name": "Exportzendingen",
+        "audience": "Team exportdocumentatie",
+        "seoTitle": "Documentatie van exportzendingen: van boeking tot concept-B/L in 15 fasen | ubik",
+        "seoDescription": "ubik koppelt e-mail van vervoerders en expediteurs aan elke exportzending, verplaatst die op bewijs door 15 fasen en stuurt boekings-, SI- en concept-B/L-mails binnen grenzen die jij stelt.",
+        "summary": "Elke exportzending, ingedeeld op wat er binnen is.",
+        "lede": "ubik leest mail over boeking, SI, VGM en concept-B/L, verplaatst elke zending alleen op bewijs door 15 fasen en stuurt de volgende e-mail binnen grenzen die jij stelt.",
+        "steps": [
+          {
+            "title": "Lezen",
+            "copy": "Mail van vervoerders en expediteurs wordt aan de zending gekoppeld via boekings- en containernummer."
+          },
+          {
+            "title": "Controleren",
+            "copy": "De concept-B/L wordt veld voor veld vergeleken met de SI."
+          },
+          {
+            "title": "Versturen",
+            "copy": "De correctie gaat naar de expediteur, gelogd met het bewijs erachter."
+          },
+          {
+            "title": "Verplaatsen",
+            "copy": "Een zending gaat naar de volgende fase zodra het bewijs binnen is. Niemand sleept de kaart."
+          }
+        ],
+        "outputs": [
+          "Eén bord met elke zending, per fase en status",
+          "Op wie elke zending wacht, en de volgende actie",
+          "Elke uitgaande e-mail gelogd met het bewijs"
+        ],
+        "stats": [
+          {
+            "value": "15",
+            "label": "Fasen van laadklaar tot afgesloten"
+          },
+          {
+            "value": "0,92",
+            "label": "Zekerheid waaronder ubik een persoon vraagt"
+          },
+          {
+            "value": "6",
+            "label": "Soorten e-mail opgesteld, van boekingsverzoek tot documentenset"
+          }
+        ],
+        "cta": "Demo aanvragen"
+      },
+      "production-reconciliation": {
+        "name": "Productieafstemming",
+        "audience": "Fabriek en financiën",
+        "seoTitle": "Afstemming van productieopbrengst voor verwerkingsfabrieken | ubik",
+        "seoDescription": "ubik leest de dagelijkse sorteer-, waardetoevoegings- en weekrapporten van een fabriek, toetst opbrengsten aan je beleid, vraagt de fabriek naar elk verschil en stuurt het afstemrapport zodra alle drie de controles slagen.",
+        "summary": "Drie fabrieksrapporten per dag, afgestemd, elk verschil gevraagd en beantwoord.",
+        "lede": "Elke fabriek stuurt zijn sorteer-, waardetoevoegings- en weekrapporten. ubik leest ze cel voor cel, toetst elke opbrengst aan je beleid en vraagt de fabriek naar elk verschil.",
+        "steps": [
+          {
+            "title": "Lezen",
+            "copy": "Elk cijfer wordt bewaard met de cel waar het vandaan komt."
+          },
+          {
+            "title": "Controleren",
+            "copy": "Opbrengsten worden getoetst aan het beleid dat je stelt. Een afwijking wordt een bevinding."
+          },
+          {
+            "title": "Navragen",
+            "copy": "ubik stuurt de vraag bij elke bevinding. Het antwoord van de fabriek wordt teruggelezen."
+          },
+          {
+            "title": "Afstemmen",
+            "copy": "Zodra alle drie de rapporten de controles halen, gaat het afstemrapport per kwaliteit naar de fabriek."
+          }
+        ],
+        "outputs": [
+          "Bevindingen met oorzaak, corrigerende actie, eigenaar en einddatum",
+          "Een afstemblad per kwaliteit per fabriek per dag",
+          "Een log voor elk rapport"
+        ],
+        "stats": [
+          {
+            "value": "3",
+            "label": "Rapporten per fabriek per dag"
+          },
+          {
+            "value": "4",
+            "label": "Velden teruggelezen uit het antwoord van de fabriek"
+          },
+          {
+            "value": "Alle 3",
+            "label": "Rapporten die de controles halen voordat het afstemrapport gaat"
+          }
+        ],
+        "cta": "Demo aanvragen",
+        "faq": [
+          {
+            "q": "Welke fabrieksrapporten leest ubik?",
+            "a": "Sorteer-, waardetoevoegings- en weekrapporten: drie per fabriek per dag. Elk cijfer wordt bewaard met de cel waar het vandaan komt."
+          },
+          {
+            "q": "Hoe vindt ubik verschillen in opbrengst?",
+            "a": "Elke opbrengst wordt getoetst aan het beleid dat je stelt. Een opbrengst daarbuiten wordt een bevinding met oorzaak, corrigerende actie, eigenaar en einddatum."
+          },
+          {
+            "q": "Wie vraagt de fabriek naar een verschil?",
+            "a": "ubik stuurt de vraag bij elke bevinding en het antwoord van de fabriek wordt ertegen teruggelezen."
+          },
+          {
+            "q": "Wanneer gaat het afstemrapport naar de fabriek?",
+            "a": "Pas als alle drie de rapporten van de dag de controles halen. Dan gaat het afstemrapport per kwaliteit uit, met een log voor elk rapport."
+          }
+        ]
+      },
+      "production-sheets": {
+        "name": "Productiebladen",
+        "audience": "Werkvloer en kantoor",
+        "seoTitle": "Productiebladen | ubik",
+        "seoDescription": "Operators fotograferen handgeschreven productiebladen. ubik leest ze met twee OCR-engines, controleert de rekensom, stuurt twijfelcellen terug naar de operator en publiceert gecontroleerde cijfers.",
+        "summary": "Handgeschreven bladen van de vloer erin, gecontroleerde cijfers eruit.",
+        "lede": "Operators fotograferen het handgeschreven blad. Twee OCR-engines lezen het, de eigen rekensom controleert het, twijfelcellen gaan terug naar de operator en de cijfers belanden in je datawarehouse.",
+        "steps": [
+          {
+            "title": "Fotograferen",
+            "copy": "Elk blad wordt gefotografeerd bij het tijdslot waarvoor het verschuldigd is."
+          },
+          {
+            "title": "Lezen",
+            "copy": "Twee engines lezen elke cel en de rijen moeten optellen."
+          },
+          {
+            "title": "Herstellen",
+            "copy": "Cellen die de som niet halen of de engines verdelen gaan terug naar de operator, de ergste eerst."
+          },
+          {
+            "title": "Publiceren",
+            "copy": "De cijfers worden gepubliceerd en elke correctie heeft een reden."
+          }
+        ],
+        "outputs": [
+          "Wat elke ploeg verschuldigd is en wat nog openstaat",
+          "Elke gecorrigeerde cel, met wie hem wijzigde en waarom",
+          "Gecontroleerde cijfers in je datawarehouse"
+        ],
+        "stats": [
+          {
+            "value": "2",
+            "label": "OCR-engines lezen elk blad"
+          },
+          {
+            "value": "3",
+            "label": "Soorten gemarkeerde cellen, de ergste eerst opgelost"
+          },
+          {
+            "value": "0",
+            "label": "Zekerheidsscores getoond aan operators: zij zien de cel"
+          }
+        ],
+        "cta": "Demo aanvragen"
+      },
+      "replenishment": {
+        "name": "Bijbestellen",
+        "audience": "Inkoop en voorraad",
+        "seoTitle": "Bijbestellen voor importeurs: uit voorraad, prognose en wat op zee is | ubik",
+        "seoDescription": "ubik combineert ERP-voorraad, openstaande PO's, je prognose en ETA's van leveranciers tot een bestelbeslissing per artikel: bestellen, niet bestellen, tekort, overschot of in de gaten houden. ubik handelt binnen de grenzen die jij stelt.",
+        "summary": "Wat je moet bijbestellen, uit voorraad, prognose en wat al op zee is.",
+        "lede": "ubik leest ERP-voorraad en openstaande PO's, je prognose en de ETA's die leveranciers melden, en neemt per artikel één besluit binnen de grenzen die jij stelt.",
+        "steps": [
+          {
+            "title": "Lezen",
+            "copy": "Voorraad en openstaande PO's uit het ERP, de prognosesheet, ETA's uit leveranciersupdates."
+          },
+          {
+            "title": "Adviseren",
+            "copy": "Elk artikel krijgt een besluit: Bestellen, Niet bestellen, Tekort, Overschot of In de gaten houden."
+          },
+          {
+            "title": "Aanpassen",
+            "copy": "Houd het advies, of wijzig een hoeveelheid en ubik gebruikt die."
+          },
+          {
+            "title": "Opstellen",
+            "copy": "ubik schrijft de actie: hoeveel containers, hoeveel kartons, voor wanneer."
+          }
+        ],
+        "outputs": [
+          "Een bestelbesluit voor elk artikel, met de cijfers erachter",
+          "Aangepaste hoeveelheden met bewaarde reden",
+          "Acties die ubik uitvoert, binnen jouw grenzen"
+        ],
+        "stats": [
+          {
+            "value": "5",
+            "label": "Besluiten per artikel, van Bestellen tot In de gaten houden"
+          },
+          {
+            "value": "3",
+            "label": "Bronnen gelezen: ERP, prognose, ETA's van leveranciers"
+          },
+          {
+            "value": "0",
+            "label": "Orders geplaatst boven de grenzen die jij stelt"
+          }
+        ],
+        "cta": "Demo aanvragen"
+      },
+      "customer-planning": {
+        "name": "Klantplanning",
+        "audience": "Sales en planning",
+        "seoTitle": "Klantorderplanning: elke open order tegenover de productie | ubik",
+        "seoDescription": "ubik koppelt productiestatus en nog niet uitgegeven verkooporders per klant, markeert late en niet-uitgegeven orders en stuurt een wekelijkse orderboekbrief als een beheerder dat aanzet.",
+        "summary": "Elke open order, per klant, tegenover wat de fabriek maakte.",
+        "lede": "ubik koppelt productiestatus aan de nog niet uitgegeven verkooporders, klant voor klant, markeert wat te laat is en stuurt de wekelijkse orderboekbrief zodra je die aanzet.",
+        "steps": [
+          {
+            "title": "Koppelen",
+            "copy": "Productiestatus en orderboek, per klant."
+          },
+          {
+            "title": "Markeren",
+            "copy": "Late orders, ontbrekende containers en niet-uitgegeven verkooporders komen als eerste boven."
+          },
+          {
+            "title": "Briefen",
+            "copy": "De wekelijkse orderboekbrief, vooraf bekeken voordat er iets uitgaat."
+          },
+          {
+            "title": "Aanzetten",
+            "copy": "Uit totdat een beheerder het aanzet. Een voorbeeld verstuurt nooit."
+          }
+        ],
+        "outputs": [
+          "Eén overzicht per klant van elke open order",
+          "Late en niet-uitgegeven orders, gemarkeerd",
+          "Een maandagbrief voor sales en planning"
+        ],
+        "stats": [
+          {
+            "value": "2",
+            "label": "Gekoppelde bronnen: productiestatus en orderboek"
+          },
+          {
+            "value": "Wekelijks",
+            "label": "Orderboekbrief, elke maandag"
+          },
+          {
+            "value": "Uit",
+            "label": "Totdat een beheerder de brief aanzet"
+          }
+        ],
+        "cta": "Demo aanvragen"
+      },
+      "ceo-control-panel": {
+        "name": "CEO-controlepaneel",
+        "audience": "Founders en CEO's",
+        "seoTitle": "Dagelijkse CEO-brief uit Business Central: uitzonderingen en betaalbeloftes om 07:00 | ubik",
+        "seoDescription": "Een nachtelijke momentopname van Business Central omgezet in uitzonderingen, betaalbeloftes en een brief om 07:00 in het Frans of Engels. Bevestig, stel uit of los elke op.",
+        "summary": "De boeken van gisteravond als uitzonderingen en beloftes, vóór 7 uur.",
+        "lede": "Elke nacht maakt ubik een momentopname van Business Central, noemt wat nieuw of erger is sinds gisteren, volgt wie beloofde te betalen en stuurt om 07:00 een brief in het Frans of Engels.",
+        "steps": [
+          {
+            "title": "Momentopname",
+            "copy": "Business Central, elke nacht."
+          },
+          {
+            "title": "Vergelijken",
+            "copy": "Incasso: wie beloofde, wie miste, wie betwist, wie zwijgt."
+          },
+          {
+            "title": "Briefen",
+            "copy": "Een e-mail om 07:00 in het Frans of Engels, uit totdat je hem aanzet."
+          },
+          {
+            "title": "Beslissen",
+            "copy": "Bevestigen, uitstellen of oplossen. Erger morgen betekent dat het terugkomt."
+          }
+        ],
+        "outputs": [
+          "Uitzonderingen gemarkeerd als nieuw, verergerd of herinnering",
+          "Elke betaalbelofte, nagekomen of gemist",
+          "Een ochtendbrief die op een telefoonscherm past"
+        ],
+        "stats": [
+          {
+            "value": "07:00",
+            "label": "Brief, Parijse tijd, in het Frans of Engels"
+          },
+          {
+            "value": "3",
+            "label": "Soorten uitzondering: nieuw, verergerd, herinnering"
+          },
+          {
+            "value": "4",
+            "label": "Incassostatussen, van beloofd tot betwist"
+          }
+        ],
+        "cta": "Demo aanvragen"
+      },
+      "csr-monitor": {
+        "name": "CSR-monitor",
+        "audience": "Duurzaamheid en compliance",
+        "seoTitle": "Monitor voor MVO, regelgeving en verlopende certificaten | ubik",
+        "seoDescription": "ubik volgt regelgeving, claims van concurrenten en verlopende certificaten, beoordeelt elke bron, houdt bronnen met alleen een kop buiten vastgestelde feiten en schrijft een wekelijkse CSR-memo.",
+        "summary": "Toezichthouders, concurrenten en certificaten, wekelijks gelezen en nooit overdreven.",
+        "lede": "ubik volgt de toezichthouders, concurrenten en certificeerders die je noemt, beoordeelt elke bron die het leest en schrijft een wekelijkse memo die nooit een kop als feit stelt die het niet kon openen.",
+        "steps": [
+          {
+            "title": "Volgen",
+            "copy": "De toezichthouders en vakpers die je kiest, elke week doorzocht."
+          },
+          {
+            "title": "Beoordelen",
+            "copy": "Een bron die alleen op kop is gelezen wordt nooit als feit gesteld."
+          },
+          {
+            "title": "Bijhouden",
+            "copy": "Certificaten per fabriek en leverancier, met de resterende dagen."
+          },
+          {
+            "title": "Memo",
+            "copy": "Een wekelijkse memo van wat je moet oppakken, gedeeld via link."
+          }
+        ],
+        "outputs": [
+          "Wijzigingen in regelgeving met de bron beoordeeld",
+          "Claims van concurrenten getoetst aan wat ze publiceerden",
+          "Certificaten gesorteerd op dagen tot verloop"
+        ],
+        "stats": [
+          {
+            "value": "1",
+            "label": "Modelaanroep per memo: ernst en acties zijn regels"
+          },
+          {
+            "value": "3",
+            "label": "Monitors: regelgeving, concurrenten, certificaten"
+          },
+          {
+            "value": "Gemiddeld",
+            "label": "Hoogste ernst die een bron met alleen een kop kan bereiken"
+          }
+        ],
+        "cta": "Demo aanvragen"
+      },
+      "packaging-specs": {
+        "name": "Verpakkingsspecificaties",
+        "audience": "Verpakking en inkoop",
+        "seoTitle": "Register van verpakkingsspecificaties per SKU, leverancier en land | ubik",
+        "seoDescription": "Een verpakkingsregister van land naar leverancier naar SKU naar laag, met foto's en een volledigheidscontrole per SKU en leverancier.",
+        "summary": "Elke verpakkingslaag per SKU, per leverancier, per land, met de foto.",
+        "lede": "Eén register van verpakking, van land naar leverancier naar SKU naar elke laag, met de foto die het bewijst en een volledigheidscontrole die benoemt wat ontbreekt.",
+        "steps": [
+          {
+            "title": "Registreren",
+            "copy": "Land, leverancier, SKU, daarna elke verpakkingslaag."
+          },
+          {
+            "title": "Controleren",
+            "copy": "Elke laag heeft een specificatie en een foto nodig. Gaten tonen per laag."
+          },
+          {
+            "title": "Aanvullen",
+            "copy": "Foto's en specificaties uit de mail van de leverancier komen bij de juiste laag."
+          },
+          {
+            "title": "Exporteren",
+            "copy": "Een specificatieblad per SKU, compleet of duidelijk niet."
+          }
+        ],
+        "outputs": [
+          "Eén register over landen en leveranciers heen",
+          "Volledigheid per SKU en per leverancier",
+          "Een specificatieblad per SKU"
+        ],
+        "stats": [
+          {
+            "value": "4",
+            "label": "Niveaus: land, leverancier, SKU, laag"
+          },
+          {
+            "value": "2",
+            "label": "Dingen die elke laag nodig heeft: een specificatie en een foto"
+          },
+          {
+            "value": "1",
+            "label": "Register voor elk land waar je inkoopt"
+          }
+        ],
+        "cta": "Demo aanvragen"
+      }
+    }
+  },
+  "demo": {
+    "seo": {
+      "title": "Demo aanvragen | ubik",
+      "description": "Dertig minuten met de ubik-founders over je lastigste workflow. Past het, dan draait ubik die een maand gratis met jouw team."
+    },
+    "eyebrow": "Demo aanvragen",
+    "title": "Geef ubik je lastigste workflow",
+    "lede": "Dertig minuten met de founders over het werk dat de week van een coördinator opslokt. Past het, dan draait ubik het een maand gratis met jouw team, op je eigen inbox en bestanden.",
+    "steps": [
+      {
+        "title": "Het gesprek",
+        "copy": "Eén proces, doorgelopen: de input, de mensen, de systemen en waar het misgaat."
+      },
+      {
+        "title": "De afbakening",
+        "copy": "Waar ubik voor staat, wie goedkeurt en hoe succes eruitziet, afgesproken vóór dag één."
+      },
+      {
+        "title": "De maand",
+        "copy": "ubik draait het van begin tot eind op je inbox, WhatsApp en bestanden. Werkt het, dan houd je het."
+      }
+    ],
+    "proof": "Meer dan $1B aan zendingen en 10.000+ containers afgehandeld over de hele wereld.",
+    "bookTitle": "Kies een tijdstip",
+    "bookFallback": "Laadt de agenda niet? Open hem in een nieuw tabblad",
+    "privacy": "Bij het boeken delen we je naam en e-mailadres met ons via Google Calendar.",
+    "privacyLink": "Privacyverklaring",
+    "faqTitle": "Vragen",
+    "faq": [
+      {
+        "q": "Wat zit er in de gratis maand?",
+        "a": "Eén workflow, van begin tot eind op je eigen inbox, bestanden en systemen, met een handelsexpert en een engineer van ons team op je account."
+      },
+      {
+        "q": "Hoe wordt ubik daarna geprijsd?",
+        "a": "Per workflow, zonder limiet op gebruikers of tokens. De prijs wordt afgesproken zodra de eerste workflow is afgebakend, zodat hij het werk weerspiegelt en niet je personeelsbestand."
+      },
+      {
+        "q": "Welke toegang heeft ubik nodig?",
+        "a": "Alleen wat de workflow nodig heeft: de goedgekeurde inboxen, mappen, bestanden of systemen. Je beheerder geeft dit via Google Workspace of Microsoft 365 en kan het altijd intrekken."
+      },
+      {
+        "q": "Wordt onze data gebruikt om modellen te trainen?",
+        "a": "Nee. Je handelsdata wordt nooit verkocht, gedeeld voor advertenties of gebruikt om modellen van derden te trainen."
+      }
+    ],
+    "bookFallbackShort": "Open in een nieuw tabblad"
+  },
+  "compare": {
+    "seo": {
+      "title": "Software voor de voedingshandel, naast elkaar | ubik",
+      "description": "Bestelapps, food-ERP's en AI-agents vergeleken in gewone woorden: wat elk doet, hoe het koppelt met je ERP en hoe lang de inrichting duurt."
+    },
+    "title": "Software voor de voedingshandel, naast elkaar",
+    "answer": "Bestelapps nemen orders aan. ERP's houden je voorraad en facturen bij. AI-agents lezen berichten en voeren orders in. ubik is een zelflerend besturingssysteem voor de voedingshandel. Het jaagt leveranciers na, volgt zendingen en controleert documenten. We hebben niets gerangschikt.",
+    "updated": "Details komen van de eigen website van elk bedrijf, gecontroleerd op 21 dec 2026.",
+    "pick": {
+      "title": "Welke klus wil je gedaan hebben?",
+      "items": [
+        {
+          "label": "Klanten plaatsen orders bij jou",
+          "to": "Bestelapps",
+          "anchor": "ordering"
+        },
+        {
+          "label": "Voorraad en facturen op één plek houden",
+          "to": "Een ERP",
+          "anchor": "erp"
+        },
+        {
+          "label": "Berichten lezen en orders invoeren",
+          "to": "AI-agents",
+          "anchor": "agents"
+        },
+        {
+          "label": "Leveranciers nabellen en verzenddocumenten controleren",
+          "to": "ubik",
+          "anchor": "fit"
+        }
+      ]
+    },
+    "columns": {
+      "tool": "Tool",
+      "what": "Wat het doet",
+      "built": "Gebouwd voor",
+      "catch": "Variabel gewicht en partijen",
+      "acts": "Zonder het jou te vragen",
+      "erp": "Koppelt met je ERP",
+      "setup": "Inrichtingstijd",
+      "price": "Prijs"
+    },
+    "details": "Details",
+    "groups": [
+      {
+        "id": "ordering",
+        "title": "Bestelapps",
+        "intro": "Deze helpen je klanten bij jou te bestellen. Sommige geven ze een portal om in te loggen. Sommige lezen hun berichten en typen de order voor je in.",
+        "columns": [
+          "tool",
+          "what",
+          "erp",
+          "setup",
+          "price"
+        ],
+        "mobileFacts": [
+          "erp",
+          "price"
+        ],
+        "rows": [
+          {
+            "key": "choco",
+            "name": "Choco",
+            "cells": [
+              "Leest orders uit voicemail, e-mail, sms en foto's en voert ze voor je in.",
+              "Zegt met elk ERP te werken, ook eigen systemen. Noemt Top Shelf en Sage.",
+              "Al vanaf twee weken.",
+              "Niet gepubliceerd."
+            ]
+          },
+          {
+            "key": "fresho",
+            "name": "Fresho",
+            "cells": [
+              "Order-, bezorg- en factuursoftware voor groothandels in verse voeding. OrderPilot voert orders in met AI. Heeft een pagina over zeevruchten.",
+              "Xero, MYOB, QuickBooks, Sage, NetSuite, Dynamics 365 en meer.",
+              "Ongeveer 4 weken.",
+              "Gepubliceerd op de site. Verschilt per regio."
+            ]
+          },
+          {
+            "key": "cut-and-dry",
+            "name": "Cut+Dry",
+            "cells": [
+              "Een portal waar je klanten online bestellen.",
+              "Zegt te koppelen met je ERP en terug te schrijven. Noemt er geen.",
+              "45 tot 100 dagen.",
+              "Niet gepubliceerd."
+            ]
+          },
+          {
+            "key": "bluecart",
+            "name": "BlueCart",
+            "cells": [
+              "Een webwinkel en app waar je klanten bestellen, plus een marktplaats. Op de pagina over zeevruchten staan tools voor variabel gewicht.",
+              "Synchroniseert orders en facturen met QuickBooks, Xero en NetSuite.",
+              "Binnen enkele dagen, zegt het.",
+              "Niet gepubliceerd."
+            ]
+          }
+        ],
+        "betterTitle": "Wanneer een andere tool beter past",
+        "better": "Kies een bestelapp als je wilt dat restaurants en winkels bij je bestellen in een portal of per bericht."
+      },
+      {
+        "id": "erp",
+        "title": "ERP's",
+        "intro": "Je ERP is waar je voorraad, kosten en facturen staan. Dat houd je als je ubik gebruikt.",
+        "columns": [
+          "tool",
+          "built",
+          "catch",
+          "price"
+        ],
+        "mobileFacts": [
+          "catch",
+          "price"
+        ],
+        "rows": [
+          {
+            "key": "maritech",
+            "name": "Maritech",
+            "cells": [
+              "Verwerkers en distributeurs van zeevruchten. Dekt inkoop, verkoop, verwerking en opbrengst, verpakking en vistochten.",
+              "Niet vermeld op de site.",
+              "Niet gepubliceerd."
+            ]
+          },
+          {
+            "key": "visco",
+            "name": "VISCO",
+            "cells": [
+              "Importeurs en distributeurs. Zeevruchten is een van de vele sectoren die het noemt.",
+              "Partijtracking. Variabel gewicht niet vermeld.",
+              "Niet gepubliceerd."
+            ]
+          },
+          {
+            "key": "inecta",
+            "name": "inecta",
+            "cells": [
+              "Voedingsbedrijven, met een pagina voor handelaren in zeevruchten. Gebouwd op Microsoft Business Central.",
+              "Beide.",
+              "Niet gepubliceerd."
+            ]
+          },
+          {
+            "key": "netyield",
+            "name": "NetYield",
+            "cells": [
+              "Bedrijven in zeevruchten: boekhouding en voorraad.",
+              "Partijtraceerbaarheid. Variabel gewicht niet vermeld.",
+              "Niet gepubliceerd."
+            ]
+          },
+          {
+            "key": "dynamics-365",
+            "name": "Microsoft Business Central",
+            "cells": [
+              "Kleine en middelgrote bedrijven in elke sector. Niet gebouwd voor voeding.",
+              "Niet vermeld op de pagina.",
+              "Per gebruiker per maand, jaarlijks betaald."
+            ]
+          },
+          {
+            "key": "aptean",
+            "name": "Aptean Food & Beverage ERP",
+            "cells": [
+              "Bedrijven in eten en drinken. Gebouwd op Microsoft Business Central.",
+              "Beide.",
+              "Niet gepubliceerd."
+            ]
+          }
+        ],
+        "betterTitle": "Wanneer een andere tool beter past",
+        "better": "Kies een ERP als je één plek nodig hebt voor voorraad, partijen en facturen. Verkoop je op variabel gewicht of moet je partijen traceren, check dan of het dat standaard kan. inecta zegt dat de inrichting 3 tot 6 maanden duurt. Aptean zegt 4 tot 6."
+      },
+      {
+        "id": "agents",
+        "title": "AI-agents",
+        "intro": "Deze lezen klantberichten en doen backofficewerk voor distributeurs. Vraag bij elk wat het doet zonder het eerst aan jou te vragen. Geen van de drie publiceert prijzen.",
+        "columns": [
+          "tool",
+          "what",
+          "acts",
+          "erp",
+          "setup"
+        ],
+        "mobileFacts": [
+          "acts",
+          "erp"
+        ],
+        "rows": [
+          {
+            "key": "choco",
+            "name": "Choco OrderAgent",
+            "cells": [
+              "Voert orders uit voicemail, e-mail, sms en foto's in je ERP in.",
+              "Alleen orders die het gecontroleerd heeft, en alleen als je Autopilot aanzet. Je team beoordeelt de rest.",
+              "Zegt met elk ERP te werken, ook eigen systemen. Noemt Top Shelf en Sage.",
+              "Al vanaf twee weken."
+            ]
+          },
+          {
+            "key": "burnt",
+            "name": "Burnt",
+            "cells": [
+              "Backoffice voor foodservice-distributeurs: klantenservice, inkoop en facturen nabellen.",
+              "Zegt dat geen antwoord of inkooporder uitgaat zonder goedkeuring van je team. Orders gaan direct in je ERP.",
+              "Koppelt direct als je ERP een API heeft, bouwt anders een eigen koppeling. Noemt er geen.",
+              "4 tot 6 weken."
+            ]
+          },
+          {
+            "key": "stockline",
+            "name": "Stockline",
+            "cells": [
+              "Voert orders in je ERP in, voorspelt vraag en draait acties voor voedingsdistributeurs.",
+              "Voert orders direct in je ERP in. Al het andere wacht op jouw goedkeuring.",
+              "Noemt er geen.",
+              "Niet vermeld."
+            ]
+          }
+        ],
+        "betterTitle": "Wanneer een andere tool beter past",
+        "better": "Kies een agent als je orders uit voicemail, sms en e-mail snel in je ERP wilt hebben. Vraag hoe het omgaat met orders waar het niet zeker van is."
+      }
+    ],
+    "fit": {
+      "id": "fit",
+      "title": "Waar ubik past",
+      "intro": "Gebouwd voor de inkoop- en verzendkant. Het leest je e-mail, WhatsApp en bestanden, ziet wat er misging bij een leverancier, zending of document en zet de volgende stap binnen grenzen die je team stelt. Je houdt je ERP.",
+      "priceLine": "Geprijsd per workflow. Geen limiet op gebruikers of gebruik. Je eerste workflow is 30 dagen gratis.",
+      "ctaLead": "Zie hoe het werkt",
+      "workflows": "Bekijk de workflows",
+      "pricing": "Hoe prijzen werken",
+      "items": [
+        {
+          "title": "Leveranciersupdates",
+          "body": "Stuurt elke leverancier wekelijks zijn openstaande PO's. Leest de antwoorden terug als wijzigingen in datum, container en B/L.",
+          "to": "/workflows/supplier-followups/",
+          "icon": "mail"
+        },
+        {
+          "title": "Documentcontroles",
+          "body": "Vergelijkt leveranciersdocumenten onderling en met de order. Mailt de oplossing voor wat niet klopt.",
+          "to": "/workflows/shipment-documents/",
+          "icon": "files"
+        },
+        {
+          "title": "Productieplannen",
+          "body": "Volgt elke lading tegenover de dagproductie. Markeert de ladingen met risico.",
+          "to": "/workflows/production-planning/",
+          "icon": "factory"
+        },
+        {
+          "title": "Verpakkingstracker",
+          "body": "Zet e-mails over artwork en labels om in taken met een eigenaar en een deadline.",
+          "to": "/workflows/packaging-quality/",
+          "icon": "package"
+        }
+      ],
+      "approval": "ubik handelt binnen grenzen die je team stelt en logt elke actie.",
+      "example": {
+        "label": "Voorbeeld",
+        "title": "Leveranciersupdates",
+        "entity": "PO 4471 · Leverancier 214",
+        "status": "Afgehandeld binnen jouw grenzen",
+        "columns": [
+          "Veld",
+          "In je ERP",
+          "Leverancier antwoordde"
+        ],
+        "rows": [
+          {
+            "field": "ETD",
+            "a": "12 jan",
+            "b": "19 jan",
+            "match": false
+          },
+          {
+            "field": "Hoeveelheid",
+            "a": "14 pallets",
+            "b": "14 pallets",
+            "match": true
+          }
+        ],
+        "draftLabel": "Antwoord verstuurd",
+        "draft": "Bedankt voor de update. Kun je de nieuwe ETD van 19 jan bevestigen en de paklijst voor vrijdag sturen?",
+        "edit": "Bewerken",
+        "approve": "Ingrijpen"
+      }
+    },
+    "faq": {
+      "badge": "Vragen",
+      "title": "Veelgestelde vragen",
+      "items": [
+        {
+          "q": "Hoe verschilt ubik van een bestelapp?",
+          "a": [
+            "Bestelapps helpen je klanten bij jou te bestellen. ubik helpt met je leveranciers en zendingen. Veel teams gebruiken beide."
+          ]
+        },
+        {
+          "q": "Vervangt ubik mijn ERP?",
+          "a": [
+            "Nee. Je ERP blijft waar je voorraad en facturen staan. ubik leest het en je inbox. Het schrijft terug binnen grenzen die je team stelt en logt elke schrijfactie."
+          ]
+        },
+        {
+          "q": "Is ubik een AI-agent zoals Burnt, Stockline of Choco?",
+          "a": [
+            "Die drie werken vooral aan de verkoopkant: orders erin, backoffice eruit. ubik werkt aan leveranciersupdates, verzenddocumenten en productieplannen. ubik handelt binnen grenzen die je team stelt en logt elke actie."
+          ]
+        },
+        {
+          "q": "Voor wie is ubik?",
+          "a": [
+            "Importeurs, exporteurs, verwerkers en distributeurs van voeding die de dag draaien vanuit e-mail en WhatsApp, niet vanuit het ERP."
+          ]
+        },
+        {
+          "q": "Hoe wordt ubik geprijsd?",
+          "a": [
+            "Per workflow. Geen limiet op gebruikers of gebruik. De eerste workflow is 30 dagen gratis."
+          ]
+        }
+      ]
+    },
+    "trademark": "Productnamen en logo's zijn handelsmerken van hun eigenaren. We gebruiken ze alleen om de producten te identificeren. ubik is niet verbonden aan, goedgekeurd door of partner van een bedrijf dat hier wordt genoemd."
+  }
 }

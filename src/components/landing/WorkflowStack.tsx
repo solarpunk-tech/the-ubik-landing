@@ -12,8 +12,9 @@ import { AppIcon, WorkflowPanel, smooth, type Actor, type PanelFlow } from "./Wo
  * (buttons, arrow keys, a sideways swipe) drop the front card down and out and raise the next.
  *
  * The front card is a small working prototype of the workflow, not an animation of it. Each
- * workflow has its own five steps, each done by a named ubik agent or a person. The steps play
- * on their own while the card is on screen; clicking a step, an option or Approve takes over, and
+ * workflow has its own five steps: ubik's agents notice, link and act within limits the team set,
+ * then one thing is flagged to a person (a rule ubik suggests, to accept or dismiss) and it learns.
+ * The steps play on their own while the card is on screen; clicking a step, Accept or Dismiss takes over, and
  * the outcome figure, the picture on the left and the surface on the right all follow the step.
  * On the right the surface grows from the middle: the first thing ubik noticed sits centred, and
  * each new piece lands below and lifts the earlier ones up. On phones it opens on the last step,
@@ -39,16 +40,22 @@ export type WorkflowStackLabels = {
   viewAll: string;
   spine: Record<string, string>;
   stepsAria: string;
-  approve: string;
-  approved: string;
   learned: string;
   replay: string;
+  acted?: string;
+  flagged?: string;
+  rule?: string;
+  accept?: string;
+  dismiss?: string;
+  accepted?: string;
+  dismissed?: string;
+  agents?: string;
 };
 
 const BEHIND = 3; // cards whose edges show above the front one
 const SWIPE = 48;
 const ROUTE_STEP = 180; // px of route between two stops on the spine
-const STEPS = 5; // noticed, linked, decision, approved, learned
+const STEPS = 5; // noticed, linked, acted, flagged, learned
 const STEP_MS = 1500;
 /** Plays the steps while the stage is on screen, until someone clicks; then it is theirs. */
 function useStep(activeKey: string) {
@@ -116,6 +123,8 @@ export function WorkflowStack({
   const count = items.length;
   const pointer = useRef<{ x: number; y: number; id: number } | null>(null);
   const play = useStep(items[active]?.key ?? "");
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   const go = (next: number, dir: 1 | -1) => {
     setDirection(dir);
@@ -213,6 +222,17 @@ export function WorkflowStack({
               </article>
             );
           })}
+          {/* Unseen copies of every card at its tallest step set the deck's height, so the front card
+              keeps one size as you move through the workflows (wide screens only). */}
+          {mounted && (
+            <div className="wf-card-sizers" aria-hidden ref={(el) => { if (el) el.setAttribute("inert", ""); }}>
+              {items.map((item) => (
+                <div key={item.key} className="wf-card wf-card-sizer">
+                  <CardBody item={item} labels={labels} play={sizerPlay} />
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="container-page wf-stack-foot">
@@ -228,14 +248,23 @@ export function WorkflowStack({
 }
 
 type Play = ReturnType<typeof useStep>;
+const noop = () => {};
+const sizerPlay: Play = { ref: { current: null }, step: STEPS - 1, choose: noop, replay: noop };
 
 function CardBody({ item, labels, play }: { item: WorkflowStackItem; labels: WorkflowStackLabels; play: Play }) {
-  const { step, choose, replay } = play;
-  const [choice, setChoice] = useState(() => item.flow.options.findIndex((o) => o.good));
-  const good = item.flow.options[choice]?.good ?? true;
-  const decided = step >= 3;
-  const value = !decided ? item.outcome.before : good ? item.outcome.after : item.outcome.worse;
-  const tone = !decided ? "now" : good ? "good" : "bad";
+  const { step, choose, replay: replayPlay } = play;
+  const replay = () => {
+    setDismissed(false);
+    replayPlay();
+  };
+  // ubik acts on its own within the team's limits, so the outcome is the good one from step 3 on.
+  const choice = Math.max(0, item.flow.options.findIndex((o) => o.good));
+  const [dismissed, setDismissed] = useState(false);
+  const agents = Array.from(new Set(item.steps.filter((s) => s.by.agent).map((s) => s.by.name)));
+  const good = true;
+  const decided = step >= 2;
+  const value = decided ? item.outcome.after : item.outcome.before;
+  const tone = decided ? "good" : "now";
 
   return (
     <div className="wf-card-body">
@@ -291,11 +320,16 @@ function CardBody({ item, labels, play }: { item: WorkflowStackItem; labels: Wor
         labels={labels}
         step={step}
         choice={choice}
-        onChoose={(i) => {
-          setChoice(i);
-          if (step < 2) choose(2);
+        agents={agents}
+        dismissed={dismissed}
+        onDismiss={() => {
+          setDismissed(true);
+          choose(3);
         }}
-        onApprove={() => choose(4)}
+        onApprove={() => {
+          setDismissed(false);
+          choose(4);
+        }}
         onStep={choose}
       />
     </div>

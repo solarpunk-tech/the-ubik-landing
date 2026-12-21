@@ -21,7 +21,7 @@ export const heroTickerItems = [
   "Testing for Frozen Veggies"
 ];
 
-export const queueActions = ["Delegate", "Assign", "Analyse", "Approve"];
+export const queueActions = ["Delegate", "Assign", "Analyse", "Review"];
 
 export const liveQueueRows = [
   {
@@ -64,13 +64,13 @@ export const sourceSystems = [
 export const operatorSignals = [
   { label: "Signal", value: "Buyer asks if partial shipment can move." },
   { label: "Context", value: "Inventory, margin, and account state matched." },
-  { label: "Priority", value: "Finance approval needed before send." }
+  { label: "Priority", value: "Above the finance limit. ubik flags it to a person." }
 ];
 
 export const reviewedOutputs = [
   { label: "Buyer reply", value: "Confirm partial move." },
-  { label: "Partial shipment approval", value: "Finance reviews." },
-  { label: "ERP handoff", value: "Order packet waits." }
+  { label: "Partial shipment", value: "Finance sets the limit." },
+  { label: "ERP handoff", value: "Order packet written." }
 ];
 
 export const bottomCallouts = [
@@ -81,7 +81,7 @@ export const bottomCallouts = [
     title: "Local-first data privacy approach"
   },
   {
-    title: "Human approved → autonomous and audited"
+    title: "People set the limits, ubik acts and logs it"
   }
 ];
 
@@ -89,7 +89,7 @@ export const howWorkflows = [
   {
     title: "Operator home",
     eyebrow: "Workspace",
-    outcome: "See margin, approvals, and tasks in one operating queue.",
+    outcome: "See margin, decisions, and tasks in one operating queue.",
     media: {
       type: "video",
       src: "/prototypes/home-task-nav.mp4",
@@ -101,14 +101,14 @@ export const howWorkflows = [
   {
     title: "Inbox to reviewed action",
     eyebrow: "Buyer desk",
-    outcome: "Turn a blocked thread into a reply, task, or approval.",
+    outcome: "Turn a blocked thread into a reply, task, or decision.",
     media: {
       type: "video",
       src: "/prototypes/inbox-navigation.mp4",
       poster: "/prototypes/posters/inbox-navigation.jpg",
-      alt: "ubik inbox review surface showing a rate confirmation requiring approval"
+      alt: "ubik inbox review surface showing a rate confirmation needing a decision"
     },
-    steps: ["Read the thread", "Surface what changed", "Approve the reply"]
+    steps: ["Read the thread", "Surface what changed", "Send the reply"]
   },
   {
     title: "Meeting memory",
@@ -167,8 +167,8 @@ export const processSteps = [
     copy: "Match the thread to source-system state."
   },
   {
-    title: "Approve",
-    copy: "Approve, edit, or reject before it moves."
+    title: "Act",
+    copy: "ubik acts within your limits. Your team can step in."
   }
 ];
 
@@ -185,8 +185,8 @@ export const securityCards = [
   },
   {
     icon: FingerprintIcon,
-    title: "Human sign-off for sensitive actions",
-    copy: "Operators can inspect evidence, edit or reject a proposal, and retain a trace of the approved action."
+    title: "Limits for sensitive actions",
+    copy: "Your team sets the limits, can inspect the evidence behind any action, and keeps a trace of what ubik did."
   }
 ];
 
@@ -204,18 +204,18 @@ export const homepageFaqs: Faq[] = [
   {
     question: "How is ubik different from ChatGPT, Claude, Gemini, or Perplexity?",
     answer:
-      "General AI tools produce standalone answers. ubik keeps the source evidence, prepares the operational artifact, requires human review, and writes the approved action back to the system where work continues.",
+      "General AI tools produce standalone answers. ubik keeps the source evidence, prepares the operational artifact, acts within the limits your team sets, and writes the result back to the system where work continues.",
     seeMore: { label: "See the full comparison", href: "https://docs.theubik.com/getting-started/vs-other-llms" }
   },
   {
     question: "Does ubik replace my ERP or CRM?",
     answer:
-      "No. Your ERP and CRM remain systems of record. ubik works across them and the unstructured channels around them, then prepares reviewed actions and writes approved updates back."
+      "No. Your ERP and CRM remain systems of record. ubik works across them and the unstructured channels around them, then acts within the limits your team sets and writes updates back."
   },
   {
     question: "What workflows can ubik run?",
     answer:
-      "ubik can support RFQ-to-quote, PO ingestion, transit exceptions, VMI, margin review, lot traceability, follow-ups, and other workflows that combine scattered context with a human approval step."
+      "ubik can support RFQ-to-quote, PO ingestion, transit exceptions, VMI, margin review, lot traceability, follow-ups, and other workflows that combine scattered context with limits your team sets."
   },
   {
     question: "Which systems can ubik connect to?",

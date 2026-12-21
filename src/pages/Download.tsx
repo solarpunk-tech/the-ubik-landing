@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
   AppleLogoIcon,
@@ -15,7 +15,9 @@ import { StripHero } from "@/components/landing/download/StripHero";
 import { Seo } from "@/components/seo/Seo";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { pageLoaders } from "@/lib/i18n-data";
 import { useDownloadLinks } from "@/lib/use-download-links";
+import { splitEmphasis, useStrings } from "@/lib/use-localized";
 import { detectOS, type OS } from "@/lib/use-detected-os";
 import { trackEvent } from "@/lib/posthog";
 
@@ -96,6 +98,7 @@ function getDownloadHref(choice: DownloadChoice, links: ReturnType<typeof useDow
 }
 
 export default function Download() {
+  const tr = useStrings(pageLoaders);
   const links = useDownloadLinks();
   const [params] = useSearchParams();
   const [selectedId, setSelectedId] = useState<DownloadChoice>(() => getInitialChoice(params.get("os")));
@@ -111,15 +114,15 @@ export default function Download() {
   return (
     <PageShell>
       <Seo
-        title="Download ubik for Mac and Windows"
-        description="The ubik desktop app for Mac and Windows: meeting notes without a bot on the call, dictation into any app, Ask about the window you are in, and your tasks, mail and calendar in one pop-up."
+        title={tr("Download ubik for Mac and Windows")}
+        description={tr("The ubik desktop app for Mac and Windows: meeting notes without a bot on the call, dictation into any app, Ask about the window you are in, and your tasks, mail and calendar in one pop-up.")}
       />
       <main className="relative overflow-hidden">
         <section className="meetings-brand-hero relative border-b">
           <div className="container-page relative z-10 py-14 sm:py-16">
             <div>
               <h1 className="text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">
-                ubik lives across your devices to reach where you are
+                {tr("ubik lives across your devices to reach where you are")}
               </h1>
             </div>
 
@@ -143,7 +146,7 @@ export default function Download() {
                         {option.label}
                       </span>
                       <Badge variant="outline" className="tabular-nums text-[0.62rem]">
-                        {option.chip}
+                        {tr(option.chip)}
                       </Badge>
                     </div>
                     <p className="tabular-nums text-[0.66rem] text-muted-foreground">{option.fileLabel}</p>
@@ -157,7 +160,7 @@ export default function Download() {
                         }}
                       >
                         <DownloadSimpleIcon data-icon="inline-start" aria-hidden />
-                        {option.cta}
+                        {tr(option.cta)}
                       </a>
                     </Button>
                   </div>
@@ -178,10 +181,10 @@ export default function Download() {
                         variant="outline"
                         className={live ? "shrink-0 tabular-nums text-[0.62rem]" : "shrink-0 border-primary/30 tabular-nums text-[0.62rem] text-primary"}
                       >
-                        {live ? (option.id === "app_store" ? "iPhone" : "Android") : "Coming soon"}
+                        {live ? (option.id === "app_store" ? "iPhone" : "Android") : tr("Coming soon")}
                       </Badge>
                     </div>
-                    <p className="tabular-nums text-[0.66rem] text-muted-foreground">{live ? (option.id === "app_store" ? "iPhone and iPad" : "Capture app") : "iPhone and iPad"}</p>
+                    <p className="tabular-nums text-[0.66rem] text-muted-foreground">{tr(live ? (option.id === "app_store" ? "iPhone and iPad" : "Capture app") : "iPhone and iPad")}</p>
                     {live ? (
                       <Button asChild size="lg" variant="outline" className="mt-auto w-full">
                         <a
@@ -191,7 +194,7 @@ export default function Download() {
                           onClick={() => trackEvent("download_clicked", { os: option.id === "app_store" ? "ios" : "android", build: option.id })}
                         >
                           <OptionIcon data-icon="inline-start" aria-hidden />
-                          {option.id === "app_store" ? "Download on the App Store" : "Get it on Google Play"}
+                          {tr(option.id === "app_store" ? "Download on the App Store" : "Get it on Google Play")}
                         </a>
                       </Button>
                     ) : (
@@ -210,14 +213,16 @@ export default function Download() {
         <section className="container-page section-y" aria-labelledby="desktop-tour-title">
           <div className="max-w-3xl">
             <h2 id="desktop-tour-title" className="text-3xl font-semibold leading-tight sm:text-4xl">
-              What the desktop app <em className="not-italic text-primary">does</em>
+              {splitEmphasis(tr("What the desktop app [does]")).map((part, index) =>
+                part.em ? <em key={index} className="not-italic text-primary">{part.text}</em> : <Fragment key={index}>{part.text}</Fragment>
+              )}
             </h2>
           </div>
           <div className="mt-10">
             <DesktopTour />
           </div>
           <div className="mt-12 border-y py-6">
-            <p className={kickerClass}>Offers to record calls in</p>
+            <p className={kickerClass}>{tr("Offers to record calls in")}</p>
             <div className="mt-4 flex flex-wrap items-center gap-x-8 gap-y-3">
               {callApps.map((tool) => (
                 <div key={tool.label} className="inline-flex items-center gap-2 text-sm font-medium">
@@ -231,8 +236,8 @@ export default function Download() {
 
         <section className="container-page pb-16 sm:pb-20">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <h2 className="text-2xl font-semibold sm:text-3xl">Install on {selected.label}</h2>
-            <div className="inline-flex border" role="group" aria-label="Operating system">
+            <h2 className="text-2xl font-semibold sm:text-3xl">{tr("Install on {{label}}", { label: selected.label })}</h2>
+            <div className="inline-flex border" role="group" aria-label={tr("Operating system")}>
               {downloadOptions.map((option) => (
                 <button
                   key={option.id}
@@ -253,7 +258,7 @@ export default function Download() {
             <div className="mt-6 flex max-w-3xl gap-3 border border-primary/30 bg-primary/5 p-5">
               <InfoIcon className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
               <p className="text-sm leading-6 text-foreground">
-                <strong className="text-foreground">Download started for {selected.label}</strong>
+                <strong className="text-foreground">{tr("Download started for {{label}}", { label: selected.label })}</strong>
               </p>
             </div>
           ) : null}

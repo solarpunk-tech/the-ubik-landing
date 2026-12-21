@@ -4,7 +4,7 @@ import { feature } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
 import land110m from "world-atlas/land-110m.json";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { CheckCircleIcon, CheckIcon, ClockIcon, FilePdfIcon, TruckIcon, WarningCircleIcon, XIcon } from "@phosphor-icons/react";
+import { CheckCircleIcon, CheckIcon, ClockIcon, FilePdfIcon, FlagIcon, TruckIcon, WarningCircleIcon, XIcon } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -73,12 +73,14 @@ export type PanelFlow = {
   options: Option[];
   decider: Actor;
   learned: string;
+  rule?: string;
   action: string;
   done: string;
   panel: PanelSpec;
 };
 
-export type PanelLabels = { learned: string };
+export type PanelLabels = { learned: string; acted?: string; flagged?: string; rule?: string; accept?: string; dismiss?: string; accepted?: string; dismissed?: string; agents?: string };
+const DEFAULT_LABELS = { acted: "Done by ubik, within your limits", flagged: "Flagged to", rule: "Rule suggested", accept: "Accept", dismiss: "Dismiss", accepted: "Rule added", dismissed: "Dismissed", agents: "agents running in parallel" };
 
 export const smooth = { type: "spring", duration: 0.45, bounce: 0 } as const;
 
@@ -158,58 +160,55 @@ function Part({ at, step, children, className }: { at: number; step: number; chi
 
 const Mark = ({ good }: { good: boolean }) => (good ? <CheckCircleIcon weight="fill" aria-hidden /> : <WarningCircleIcon weight="fill" aria-hidden />);
 
-/** The options, drawn three ways so each surface keeps its own shape: chips, tiles or rows. */
-function Choice({ flow, choice, onChoose, variant, hideNotes }: { flow: PanelFlow; choice: number; onChoose: (i: number) => void; variant: "chips" | "tiles" | "rows"; hideNotes?: boolean }) {
+/** What ubik did on its own, within the limits the team set, and the agents that worked on it. */
+function Acted({ flow, labels, step, agents, onApprove, dismissed, onDismiss }: Pick<PanelProps, "flow" | "labels" | "step" | "agents" | "onApprove" | "dismissed" | "onDismiss">) {
+  const l = { ...DEFAULT_LABELS, ...labels };
+  const accepted = step >= 4 && !dismissed;
   return (
-    <div className={cn("wp-choice", `is-${variant}`)} role="radiogroup" aria-label={flow.question}>
-      {flow.options.map((option, i) => {
-        const on = i === choice;
-        return (
-          <button key={option.label} type="button" role="radio" aria-checked={on} className="wp-option" data-chosen={on ? "true" : undefined} onClick={() => onChoose(i)}>
-            <span className="df-radio" aria-hidden />
-            <span className="wp-option-label">{option.label}</span>
-            {hideNotes ? null : (
-              <span className={cn("df-impact", option.good ? "is-good" : "is-bad")}>
-                <Mark good={option.good} />
-                {option.note}
+    <>
+      <div className="wp-acted">
+        <p className="wp-acted-line">
+          <CheckCircleIcon weight="fill" aria-hidden />
+          <strong>{flow.done}</strong>
+          <span>{l.acted}</span>
+        </p>
+        {agents.length > 1 ? (
+          <p className="wp-acted-agents">
+            <i className="df-mark" aria-hidden />
+            <span>{agents.length} {l.agents}: {agents.join(", ")}</span>
+          </p>
+        ) : null}
+      </div>
+      <Part at={3} step={step}>
+        <div className="wp-flag">
+          <div className="wp-flag-head">
+            <FlagIcon weight="fill" aria-hidden />
+            <span>{l.flagged}</span>
+            <PersonCard actor={flow.decider}>
+              <span className="df-person">
+                <Avatar actor={flow.decider} />
+                <strong>{flow.decider.name}</strong>
               </span>
-            )}
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
-/** Who decides, and the one button that does it; once done, what was done. */
-function Approve({ flow, step, choice, onApprove }: { flow: PanelFlow; step: number; choice: number; onApprove: () => void }) {
-  const reduce = useReducedMotion();
-  const option = flow.options[choice];
-  const good = option?.good ?? true;
-  return (
-    <div className="wp-approve">
-      <PersonCard actor={flow.decider}>
-        <span className="df-person">
-          <Avatar actor={flow.decider} />
-          <span>
-            <strong>{flow.decider.name}</strong>
-            <span>{flow.decider.role}</span>
-          </span>
-        </span>
-      </PersonCard>
-      <AnimatePresence mode="popLayout" initial={false}>
-        {step >= 3 ? (
-          <motion.span key="done" className={cn("df-approved", !good && "is-bad")} initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={smooth}>
-            <Mark good={good} />
-            {good ? flow.done : `${flow.done}: ${option?.note.toLowerCase()}`}
-          </motion.span>
-        ) : (
-          <motion.button key="go" type="button" className="df-btn is-primary" onClick={onApprove} exit={reduce ? undefined : { opacity: 0, scale: 0.96, transition: { duration: 0.14 } }}>
-            {flow.action}
-          </motion.button>
-        )}
-      </AnimatePresence>
-    </div>
+            </PersonCard>
+            <div className="wp-flag-actions">
+              {accepted ? (
+                <span className="df-approved"><CheckCircleIcon weight="fill" aria-hidden />{l.accepted}</span>
+              ) : dismissed ? (
+                <span className="df-approved is-muted">{l.dismissed}</span>
+              ) : (
+                <>
+                  <button type="button" className="df-btn is-primary" onClick={onApprove}>{l.accept}</button>
+                  <button type="button" className="df-btn" onClick={onDismiss}>{l.dismiss}</button>
+                </>
+              )}
+            </div>
+          </div>
+          <p className="wp-flag-rule">
+            <strong>{l.rule}:</strong> {flow.rule ?? flow.learned}
+          </p>
+        </div>
+      </Part>
+    </>
   );
 }
 
@@ -231,7 +230,9 @@ type PanelProps = {
   labels: PanelLabels;
   step: number;
   choice: number;
-  onChoose: (i: number) => void;
+  agents: string[];
+  dismissed: boolean;
+  onDismiss: () => void;
   onApprove: () => void;
   onStep: (i: number) => void;
 };
@@ -259,11 +260,11 @@ export function WorkflowPanel(props: PanelProps) {
 
 type Of<K extends PanelSpec["kind"]> = PanelProps & { spec: Extract<PanelSpec, { kind: K }> };
 
-const decided = (step: number) => step >= 3;
+const decided = (step: number) => step >= 2;
 const goodChoice = (flow: PanelFlow, choice: number) => flow.options[choice]?.good ?? true;
 
 /* 1. Quotes: the buyer's mail, the cost under it, and the reply being written with the price in it. */
-function MailPanel({ flow, labels, step, choice, onChoose, onApprove, onStep, spec }: Of<"mail">) {
+function MailPanel({ flow, labels, step, choice, agents, dismissed, onDismiss, onApprove, onStep, spec }: Of<"mail">) {
   const [before, after] = spec.reply.split("{price}");
   return (
     <div className="wp wp-mail">
@@ -297,8 +298,7 @@ function MailPanel({ flow, labels, step, choice, onChoose, onApprove, onStep, sp
           </AnimatePresence>
           {after}
         </p>
-        <Choice flow={flow} choice={choice} onChoose={onChoose} variant="chips" />
-        <Approve flow={flow} step={step} choice={choice} onApprove={onApprove} />
+        <Acted flow={flow} labels={labels} step={step} agents={agents} onApprove={onApprove} dismissed={dismissed} onDismiss={onDismiss} />
       </Part>
       <Learned flow={flow} labels={labels} step={step} onStep={onStep} />
     </div>
@@ -325,7 +325,7 @@ function PriceRuler({ ruler, price, good }: { ruler: Extract<PanelSpec, { kind: 
 }
 
 /* 2. Credit: the customer's ledger, the order on top of what they owe, and the limit line. */
-function LedgerPanel({ flow, labels, step, choice, onChoose, onApprove, onStep, spec }: Of<"ledger">) {
+function LedgerPanel({ flow, labels, step, choice, agents, dismissed, onDismiss, onApprove, onStep, spec }: Of<"ledger">) {
   const pct = (v: number) => `${(v / spec.scale) * 100}%`;
   const cleared = decided(step) && goodChoice(flow, choice);
   const split = step >= 1;
@@ -370,8 +370,7 @@ function LedgerPanel({ flow, labels, step, choice, onChoose, onApprove, onStep, 
         </span>
       </div>
       <Part at={2} step={step} className="wp-decide">
-        <Choice flow={flow} choice={choice} onChoose={onChoose} variant="tiles" />
-        <Approve flow={flow} step={step} choice={choice} onApprove={onApprove} />
+        <Acted flow={flow} labels={labels} step={step} agents={agents} onApprove={onApprove} dismissed={dismissed} onDismiss={onDismiss} />
       </Part>
       <Learned flow={flow} labels={labels} step={step} onStep={onStep} />
     </div>
@@ -379,7 +378,7 @@ function LedgerPanel({ flow, labels, step, choice, onChoose, onApprove, onStep, 
 }
 
 /* 3. Supplier orders: the supplier's own sheet, the changed cell, and the customer date beside it. */
-function SheetPanel({ flow, labels, step, choice, onChoose, onApprove, onStep, spec }: Of<"sheet">) {
+function SheetPanel({ flow, labels, step, choice, agents, dismissed, onDismiss, onApprove, onStep, spec }: Of<"sheet">) {
   const settled = decided(step);
   return (
     <div className="wp wp-sheet">
@@ -412,9 +411,7 @@ function SheetPanel({ flow, labels, step, choice, onChoose, onApprove, onStep, s
         ))}
       </div>
       <Part at={2} step={step} className="wp-decide">
-        <p className="wp-question">{flow.question}</p>
-        <Choice flow={flow} choice={choice} onChoose={onChoose} variant="tiles" />
-        <Approve flow={flow} step={step} choice={choice} onApprove={onApprove} />
+        <Acted flow={flow} labels={labels} step={step} agents={agents} onApprove={onApprove} dismissed={dismissed} onDismiss={onDismiss} />
       </Part>
       <Learned flow={flow} labels={labels} step={step} onStep={onStep} />
     </div>
@@ -431,7 +428,7 @@ const land = (() => {
 const MAP_W = 600;
 const MAP_H = 440;
 
-function FeedPanel({ flow, labels, step, choice, onChoose, onApprove, onStep, spec }: Of<"feed">) {
+function FeedPanel({ flow, labels, step, choice, agents, dismissed, onDismiss, onApprove, onStep, spec }: Of<"feed">) {
   const send = goodChoice(flow, choice);
   const map = useMemo(() => {
     const projection = geoMercator().fitExtent([[40, 70], [MAP_W - 130, 200]], { type: "LineString", coordinates: spec.path });
@@ -493,29 +490,14 @@ function FeedPanel({ flow, labels, step, choice, onChoose, onApprove, onStep, sp
           </Part>
           <div className="wp-map-dock">
             <Part at={2} step={step} className="wp-map-card">
-              <p className="wp-question">{flow.question}</p>
-              <Choice flow={flow} choice={choice} onChoose={onChoose} variant="chips" hideNotes />
-              <AnimatePresence mode="popLayout" initial={false}>
-                {decided(step) ? null : (
-                <motion.div key={send ? "send" : "wait"} className={cn("wp-bubble", !send && "is-quiet")} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, transition: { duration: 0.14 } }} transition={smooth}>
-                  {send ? (
-                    <>
-                      <span className="wp-bubble-to">
-                        <AppIcon app="outlook" />
-                        {spec.to}
-                      </span>
-                      {spec.draft}
-                    </>
-                  ) : (
-                    <>
-                      <ClockIcon aria-hidden weight="bold" />
-                      {spec.quiet}
-                    </>
-                  )}
-                </motion.div>
-                )}
-              </AnimatePresence>
-              <Approve flow={flow} step={step} choice={choice} onApprove={onApprove} />
+              <div className="wp-bubble">
+                <span className="wp-bubble-to">
+                  <AppIcon app="outlook" />
+                  {spec.to}
+                </span>
+                {spec.draft}
+              </div>
+              <Acted flow={flow} labels={labels} step={step} agents={agents} onApprove={onApprove} dismissed={dismissed} onDismiss={onDismiss} />
             </Part>
             <Learned flow={flow} labels={labels} step={step} onStep={onStep} />
           </div>
@@ -528,7 +510,7 @@ function FeedPanel({ flow, labels, step, choice, onChoose, onApprove, onStep, sp
 type CSSVars = CSSProperties & Record<`--${string}`, string>;
 
 /* 5. Document packs: the invoice and the order side by side, checked line by line. */
-function ComparePanel({ flow, labels, step, choice, onChoose, onApprove, onStep, spec }: Of<"compare">) {
+function ComparePanel({ flow, labels, step, choice, agents, dismissed, onDismiss, onApprove, onStep, spec }: Of<"compare">) {
   const fixed = decided(step) && goodChoice(flow, choice);
   return (
     <div className="wp wp-compare" data-checked={step >= 1 ? "true" : undefined}>
@@ -558,9 +540,7 @@ function ComparePanel({ flow, labels, step, choice, onChoose, onApprove, onStep,
         );
       })}
       <Part at={2} step={step} className="wp-decide">
-        <p className="wp-question">{flow.question}</p>
-        <Choice flow={flow} choice={choice} onChoose={onChoose} variant="rows" />
-        <Approve flow={flow} step={step} choice={choice} onApprove={onApprove} />
+        <Acted flow={flow} labels={labels} step={step} agents={agents} onApprove={onApprove} dismissed={dismissed} onDismiss={onDismiss} />
       </Part>
       <Learned flow={flow} labels={labels} step={step} onStep={onStep} />
     </div>
@@ -568,7 +548,7 @@ function ComparePanel({ flow, labels, step, choice, onChoose, onApprove, onStep,
 }
 
 /* 6. Customs: the entry as filed, the rate that matters, and the deposit it comes to. */
-function EntryPanel({ flow, labels, step, choice, onChoose, onApprove, onStep, spec }: Of<"entry">) {
+function EntryPanel({ flow, labels, step, choice, agents, dismissed, onDismiss, onApprove, onStep, spec }: Of<"entry">) {
   const picked = step >= 2 ? choice : 0;
   const good = goodChoice(flow, picked);
   return (
@@ -601,8 +581,7 @@ function EntryPanel({ flow, labels, step, choice, onChoose, onApprove, onStep, s
         </span>
       </Part>
       <Part at={2} step={step} className="wp-decide">
-        <Choice flow={flow} choice={choice} onChoose={onChoose} variant="chips" />
-        <Approve flow={flow} step={step} choice={choice} onApprove={onApprove} />
+        <Acted flow={flow} labels={labels} step={step} agents={agents} onApprove={onApprove} dismissed={dismissed} onDismiss={onDismiss} />
       </Part>
       <Learned flow={flow} labels={labels} step={step} onStep={onStep} />
     </div>
@@ -611,7 +590,7 @@ function EntryPanel({ flow, labels, step, choice, onChoose, onApprove, onStep, s
 
 /* 7. Free days: the box's week at the terminal, free days and charged days, with the trucks that
    can collect it pinned on the day they come. Picking a truck moves the pickup and the bill. */
-function SlotsPanel({ flow, labels, step, choice, onChoose, onApprove, onStep, spec }: Of<"slots">) {
+function SlotsPanel({ flow, labels, step, choice, agents, dismissed, onDismiss, onApprove, onStep, spec }: Of<"slots">) {
   const shown = step >= 2;
   const pickup = shown ? spec.slots.find((slot) => slot.option === choice)?.day ?? spec.today : spec.today;
   return (
@@ -647,20 +626,16 @@ function SlotsPanel({ flow, labels, step, choice, onChoose, onApprove, onStep, s
         </span>
       </div>
       <Part at={2} step={step} className="wp-trucks">
-        <div className="wp-trucks-row" role="radiogroup" aria-label={flow.question} style={{ "--n": String(spec.days.length) } as CSSVars}>
+        <div className="wp-trucks-row" style={{ "--n": String(spec.days.length) } as CSSVars}>
           {spec.slots.map((slot) => {
             const option = flow.options[slot.option];
             const on = slot.option === choice;
             return (
-              <button
+              <div
                 key={slot.carrier}
-                type="button"
-                role="radio"
-                aria-checked={on}
                 className={cn("wp-truck", option?.good ? "is-good" : "is-bad")}
                 data-chosen={on ? "true" : undefined}
                 style={{ "--day": String(slot.day) } as CSSVars}
-                onClick={() => onChoose(slot.option)}
               >
                 <TruckIcon weight="fill" aria-hidden />
                 <span>
@@ -671,13 +646,13 @@ function SlotsPanel({ flow, labels, step, choice, onChoose, onApprove, onStep, s
                   <Mark good={option?.good ?? true} />
                   {option?.note}
                 </span>
-              </button>
+              </div>
             );
           })}
         </div>
       </Part>
       <Part at={2} step={step} className="wp-decide">
-        <Approve flow={flow} step={step} choice={choice} onApprove={onApprove} />
+        <Acted flow={flow} labels={labels} step={step} agents={agents} onApprove={onApprove} dismissed={dismissed} onDismiss={onDismiss} />
       </Part>
       <Learned flow={flow} labels={labels} step={step} onStep={onStep} />
     </div>
@@ -685,7 +660,7 @@ function SlotsPanel({ flow, labels, step, choice, onChoose, onApprove, onStep, s
 }
 
 /* 8. Payments: the remittance advice, each deduction with its proof, and what comes back. */
-function RemitPanel({ flow, labels, step, choice, onChoose, onApprove, onStep, spec }: Of<"remit">) {
+function RemitPanel({ flow, labels, step, choice, agents, dismissed, onDismiss, onApprove, onStep, spec }: Of<"remit">) {
   const contest = goodChoice(flow, choice);
   return (
     <div className="wp wp-remit">
@@ -716,9 +691,8 @@ function RemitPanel({ flow, labels, step, choice, onChoose, onApprove, onStep, s
         </div>
       ))}
       <Part at={2} step={step} className="wp-decide">
-        <Choice flow={flow} choice={choice} onChoose={onChoose} variant="rows" />
         <p className={cn("wp-remit-result tabular-nums", contest ? "text-ok-text" : "text-destructive")}>{spec.results[choice]}</p>
-        <Approve flow={flow} step={step} choice={choice} onApprove={onApprove} />
+        <Acted flow={flow} labels={labels} step={step} agents={agents} onApprove={onApprove} dismissed={dismissed} onDismiss={onDismiss} />
       </Part>
       <Learned flow={flow} labels={labels} step={step} onStep={onStep} />
     </div>

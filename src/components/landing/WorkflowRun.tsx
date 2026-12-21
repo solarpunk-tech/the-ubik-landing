@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
-import { CheckIcon, CircleNotchIcon, LockSimpleIcon, MinusIcon, PaperPlaneTiltIcon, WarningIcon } from "@phosphor-icons/react";
+import { CheckIcon, CircleNotchIcon, FlagIcon, LockSimpleIcon, MinusIcon, WarningIcon } from "@phosphor-icons/react";
 import { useReducedMotion } from "motion/react";
 import { Badge } from "@/components/ui/badge";
 import { AppMark, fileLogo } from "@/components/landing/AppMark";
 import { appIcons, workflowApps } from "@/lib/apps";
-import { Button } from "@/components/ui/button";
 import { useInView } from "@/lib/use-in-view";
 import { cn } from "@/lib/utils";
 import {
@@ -50,13 +49,12 @@ function Working({ on, pill, className, delay = 0 }: { on: boolean; pill: Pill; 
   );
 }
 
-/* A pointer that travels to the primary action and presses it. */
-function Cursor({ on }: { on: boolean }) {
-  if (!on) return null;
+/* A chip that shows ubik is doing the work: a spinner and a short word, then the receipt takes its place. */
+function Doing({ text, className }: { text: string; className?: string }) {
   return (
-    <svg aria-hidden viewBox="0 0 16 20" className="run-cursor pointer-events-none absolute right-3 top-1/2 z-10 size-5 drop-shadow">
-      <path d="M1 1v15l4.2-4 2.6 6.2 2.6-1.1-2.6-6.1H14z" fill="hsl(var(--foreground))" stroke="hsl(var(--card))" strokeWidth="1.4" strokeLinejoin="round" />
-    </svg>
+    <span className={cn("inline-flex items-center gap-1 rounded-md border border-dashed border-border px-1.5 py-0.5 text-[11px] font-medium leading-4 text-muted-foreground", className)}>
+      <CircleNotchIcon aria-hidden weight="bold" className="animate-spin" /> {text}
+    </span>
   );
 }
 
@@ -202,12 +200,7 @@ function DraftPanel({ s, phase, mail }: { s: DraftScreen; phase: number; mail?: 
         {phase >= 2 ? (
           <span className="run-pop inline-flex items-center gap-1.5 text-[12.5px] font-medium text-primary-text"><CheckIcon aria-hidden weight="bold" /> {s.sent}</span>
         ) : (
-          <span className="relative">
-            <Button size="sm" className={cn("transition-transform", phase === 1 && "run-press")}>
-              <PaperPlaneTiltIcon data-icon="inline-start" aria-hidden /> {s.send}
-            </Button>
-            <Cursor on={phase === 1} />
-          </span>
+          <Doing text={phase === 1 ? "Sending" : "Writing"} />
         )}
       </div>
     </div>
@@ -241,14 +234,21 @@ function ApprovePanel({ s, phase }: { s: ApproveScreen; phase: number }) {
             );
           })}
         </ul>
-        {phase >= 2 ? (
-          <p className="run-pop mt-4 flex items-center gap-1.5 text-[12.5px] font-medium text-primary-text"><CheckIcon aria-hidden weight="bold" /> {s.done}</p>
-        ) : (
-          <span className="relative mt-4 block">
-            <Button size="sm" className={cn("w-full", phase === 1 && "run-press")}>{s.button}</Button>
-            <Cursor on={phase === 1} />
-          </span>
-        )}
+        <div className="mt-4 grid gap-2">
+          <div className="flex min-h-7 flex-wrap items-center gap-x-2.5 gap-y-1">
+            {phase >= 2 ? (
+              <>
+                <p className="run-pop flex items-center gap-1.5 text-[12.5px] font-medium text-primary-text"><CheckIcon aria-hidden weight="bold" /> {s.done}</p>
+                <span className="run-pop inline-flex items-center rounded-md border border-border bg-background px-1.5 py-0.5 text-[11px] font-medium leading-4 text-muted-foreground">Logged</span>
+              </>
+            ) : (
+              <Doing text={phase === 1 ? "Working" : "Checking"} />
+            )}
+          </div>
+          {s.flag ? (
+            <p className={cn("flex items-center gap-1.5 text-[12.5px] font-medium text-support-text", reveal(phase >= 2))}><FlagIcon aria-hidden weight="fill" /> {s.flag}</p>
+          ) : null}
+        </div>
         {s.footnote ? <p className="mt-3 text-[11px] leading-4 text-muted-foreground">{s.footnote}</p> : null}
       </div>
       {s.side ? (
@@ -262,11 +262,13 @@ function ApprovePanel({ s, phase }: { s: ApproveScreen; phase: number }) {
               </div>
             ))}
           </dl>
-          {phase >= 2 ? (
-            <p className="run-pop mt-4 flex items-center gap-1.5 text-[12.5px] font-medium text-primary-text"><CheckIcon aria-hidden weight="bold" /> {s.side.done}</p>
-          ) : (
-            <Button size="sm" variant="outline" className="mt-4 w-full">{s.side.button}</Button>
-          )}
+          <div className="mt-4 flex min-h-7 items-center">
+            {phase >= 2 ? (
+              <p className="run-pop flex items-center gap-1.5 text-[12.5px] font-medium text-primary-text"><CheckIcon aria-hidden weight="bold" /> {s.side.done}</p>
+            ) : (
+              <Doing text="Working" />
+            )}
+          </div>
         </div>
       ) : null}
     </div>

@@ -10,7 +10,7 @@ import type { WorkflowSlug } from "@/lib/workflows";
  * lib/apps.ts, and four screens here. WorkflowRun renders the rest.
  *
  * Each screen plays in three phases: 0 the screen as it lands, 1 ubik's
- * verdicts appear, 2 the result (sent, approved, moved).
+ * verdicts appear, 2 the result (sent, moved).
  */
 
 export type Tone = "ok" | "warn" | "bad" | "muted";
@@ -47,6 +47,7 @@ export type ApproveScreen = {
   button: string;
   done: string;
   footnote?: string;
+  flag?: string;
   side?: { title: string; icon?: string; rows: [string, string][]; button: string; done: string };
 };
 export type RunScreen = ListScreen | CompareScreen | DraftScreen | ApproveScreen;
@@ -164,18 +165,18 @@ export const workflowRuns: Record<WorkflowSlug, WorkflowRunData> = {
           "The packing list for PO-20418 shows 21,450 kg net. The invoice and the PO show 21,600 kg. Please send a corrected packing list, or confirm which figure is right."
         ],
         attached: "PL-7781.xlsx, INV-7781.pdf",
-        note: "Drafted from this PO. Change anything before you send.",
+        note: "Written from this PO. Your team can step in on any email.",
         send: "Send email",
         sent: "Sent · logged under Emails sent from this PO"
       },
       {
         kind: "approve",
-        title: "Approve verification",
+        title: "Verification registered",
         badge: "v2",
         checks: ["All required documents received", "Net weight corrected by the supplier", "No open blockers"],
-        button: "Approve verification",
-        done: "Approved · v2",
-        footnote: "Approval registers document verification only. It does not authorise payment, create a bill or release a shipment.",
+        button: "See verification",
+        done: "Registered · v2",
+        footnote: "Registering verification covers document verification only. It does not authorise payment, create a bill or release a shipment.",
         side: {
           title: "Create the bill in Zoho",
           icon: Zoho,
@@ -275,8 +276,9 @@ export const workflowRuns: Record<WorkflowSlug, WorkflowRunData> = {
         badge: "+3 working days",
         checks: ["Our reply went out Monday", "No answer from the customer since", "Second prompt at +7, auto-close at +15"],
         button: "Open in Gmail",
-        done: "Reminder sent from Gmail · detected",
-        footnote: "ubik prompts the owner to chase. The owner sends it; ubik sees it in the thread."
+        done: "Reminder sent from Gmail",
+        flag: "Flagged to the owner: second prompt due at +7",
+        footnote: "ubik sends the reminder within your limits and sees any reply in the thread."
       },
       {
         kind: "approve",
@@ -328,8 +330,8 @@ export const workflowRuns: Record<WorkflowSlug, WorkflowRunData> = {
         to: "Forwarder · documentation desk",
         subject: "SHP-0412 · draft BL corrections",
         body: ["Hello,", "Please correct the HS code on the draft B/L for MSK 2841 from 0306.16 to 0306.17, as per the SI. Everything else is approved."],
-        note: "Draft, approve, then send. The sent copy becomes evidence.",
-        send: "Approve and send",
+        note: "ubik sends it within your limits. The sent copy becomes evidence.",
+        send: "Send email",
         sent: "Sent · waiting on forwarder"
       },
       {
@@ -380,9 +382,9 @@ export const workflowRuns: Record<WorkflowSlug, WorkflowRunData> = {
       },
       {
         kind: "approve",
-        title: "Publish these figures to the warehouse?",
+        title: "Publish these figures to the warehouse",
         checks: ["Every flagged cell fixed by the operator", "Two corrections, each with a reason", "Totals add up"],
-        button: "Approve",
+        button: "Publish",
         done: "Published",
         side: { title: "Data", icon: appIcons.BigQuery, rows: [["Table", "production_grading"], ["Rows", "48"], ["Shift", "A · 30 Oct"]], button: "Open data", done: "In the warehouse" }
       }
@@ -420,14 +422,14 @@ export const workflowRuns: Record<WorkflowSlug, WorkflowRunData> = {
         subject: "29 Oct · peeling yield below policy",
         body: ["Hello,", "Peeling yield on 29 Oct was 61.0% against a floor of 64%. Please fill in root cause, corrective action, owner and due date in the attached sheet."],
         attached: "clarification_29-10.xlsx",
-        note: "Drafted by ubik. You pick the findings and edit before sending.",
+        note: "Written by ubik from the findings. Your team can step in.",
         send: "Send clarification",
         sent: "Sent · reply parsed: root cause, owner, due date"
       },
       {
         kind: "approve",
         title: "Send the tallying report",
-        checks: ["All three reports approved", "Plant's explanation accepted", "Figures unchanged since the draft"],
+        checks: ["All three reports pass the checks", "Plant's explanation accepted", "Figures unchanged since the draft"],
         button: "Send to plant",
         done: "Sent to plant",
         side: { title: "Attachment", icon: Excel, rows: [["File", "Plant1_Cashew_Grade_Wise_Tallying_29-10.xlsx"], ["Grades", "14"]], button: "Preview", done: "Attached" }
@@ -463,20 +465,20 @@ export const workflowRuns: Record<WorkflowSlug, WorkflowRunData> = {
       },
       {
         kind: "approve",
-        title: "Approve adjusted",
+        title: "Adjusted call",
         badge: "W240 · 2 kg",
         checks: ["Recommended: 2 containers, 3,200 cases", "Adjusted to 2 containers, 3,000 cases", "Reason: buyer moved 200 cases to December"],
-        button: "Approve adjusted",
-        done: "Approved · action draft written"
+        button: "Use adjusted",
+        done: "Used · action written"
       },
       {
         kind: "draft",
         to: "Purchasing team",
         subject: "Action draft · Cashew W240 · 2 kg",
         body: ["Prepare 2 containers, 3,000 cases, for week 49 arrival.", "Supplier: Supplier 214. Latest ETD reported: 18 Nov."],
-        note: "Nothing is sent to suppliers. A person places the order.",
-        send: "Copy draft",
-        sent: "Copied"
+        note: "ubik places the order within the limits you set.",
+        send: "Place order",
+        sent: "Placed · logged"
       }
     ]
   },
@@ -565,9 +567,10 @@ export const workflowRuns: Record<WorkflowSlug, WorkflowRunData> = {
         title: "Receivables over 60 days",
         badge: "Worsened",
         checks: ["Customer A accounts for 71% of the rise", "Finance owns the follow-up", "Comes back tomorrow if it worsens again"],
-        button: "Acknowledge",
-        done: "Acknowledged",
-        side: { title: "Or", rows: [["Snooze", "Until Monday"], ["Resolve", "With a note"]], button: "Snooze", done: "Snoozed" }
+        button: "Add to brief",
+        done: "Added to the brief",
+        flag: "Flagged to finance: needs an owner decision",
+        side: { title: "Finance can", rows: [["Snooze", "Until Monday"], ["Resolve", "With a note"]], button: "Snooze", done: "Waiting on finance" }
       }
     ]
   },

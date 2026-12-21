@@ -96,7 +96,7 @@ export function ProductSurface() {
             ))}
           </div>
           <div className="mt-5 flex flex-wrap gap-2">
-            <StatusPill tone="alert">Approval required before send</StatusPill>
+            <StatusPill tone="alert">Above the limit: flagged to a person</StatusPill>
             <StatusPill tone="success">Systems unchanged</StatusPill>
           </div>
         </section>

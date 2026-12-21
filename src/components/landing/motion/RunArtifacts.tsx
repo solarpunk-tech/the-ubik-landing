@@ -30,7 +30,7 @@ function Window({ title, badge, dark = false, children }: { title: string; badge
 
 const PsBadge = () => <AppMark src="/logos/photoshop.svg" />;
 
-/** Sales: the buyer reply writes itself, the ETA chip changes, send waits for approval. */
+/** Sales: the buyer reply writes itself, the ETA chip changes, ubik sends within limits. */
 export function BuyerEmailArtifact({ step }: { step: number }) {
   const lines = [
     "Hi Dana,",
@@ -60,8 +60,8 @@ export function BuyerEmailArtifact({ step }: { step: number }) {
         </div>
       </div>
       <div className={cn("absolute inset-x-4 bottom-4 flex items-center justify-between rounded-lg border border-border px-3 py-2 text-[12.5px]", show(step >= 5))}>
-        <span className="text-muted-foreground">2 more replies drafted</span>
-        <span className="rounded-md bg-primary px-2.5 py-1 font-medium text-primary-foreground">Send after approval</span>
+        <span className="text-muted-foreground">2 more replies sent</span>
+        <span className="rounded-md bg-primary px-2.5 py-1 font-medium text-primary-foreground">Sent by ubik</span>
       </div>
     </Window>
   );

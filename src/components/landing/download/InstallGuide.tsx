@@ -207,20 +207,6 @@ function WinStart() {
   );
 }
 
-function ChromeUnzip() {
-  return (
-    <div className="relative grid place-items-center">
-      <div className="ig-disk flex flex-col items-center gap-2">
-        <span className="relative grid size-20 place-items-center rounded-2xl border bg-gradient-to-b from-card to-secondary shadow-sm" aria-hidden>
-          <AppIcon className="size-12" />
-        </span>
-        <span className="text-[11px] font-medium text-foreground">ubik-for-chrome.zip</span>
-      </div>
-      <Cursor className="ig-click" />
-    </div>
-  );
-}
-
 function ChromeDevMode() {
   return (
     <Win title="chrome://extensions">
@@ -235,16 +221,15 @@ function ChromeDevMode() {
   );
 }
 
-function ChromeLoad() {
+function ChromeDrop() {
   return (
-    <Win title="chrome://extensions">
-      <span className="ig-next relative inline-flex h-8 items-center rounded-md bg-primary px-4 text-[12px] font-medium text-primary-foreground">
-        Load unpacked
-        <Cursor className="ig-nextc" />
-      </span>
-      <div className="ig-row mt-5 flex items-center gap-3 rounded-md border bg-card p-3" style={{ ["--d" as string]: "2100ms" }}>
-        <span className="block h-5 w-7 rounded-[4px] bg-primary/30" />
-        <span className="text-[12.5px] font-medium text-foreground">ubik-for-chrome</span>
+    <Win title="chrome://extensions" className="relative">
+      <div className="grid h-28 place-items-center rounded-md border border-dashed border-primary/50 bg-primary/5">
+        <div className="ig-drop relative flex flex-col items-center gap-2">
+          <AppIcon className="size-11" />
+          <span className="text-[11px] font-medium text-foreground">ubik-for-chrome.zip</span>
+          <Cursor className="ig-dropc" />
+        </div>
       </div>
     </Win>
   );
@@ -277,10 +262,9 @@ const WINDOWS: Step[] = [
 ];
 
 const CHROME: Step[] = [
-  { title: "Unzip it into a folder you will keep", scene: () => <ChromeUnzip /> },
   { title: "Open chrome://extensions and turn on Developer mode", scene: () => <ChromeDevMode /> },
-  { title: "Press Load unpacked and choose the folder", scene: () => <ChromeLoad /> },
-  { title: "Press the ubik cube, read the notice, then Turn on ubik", scene: () => <ChromeTurnOn /> }
+  { title: "Drag the downloaded file onto that page", scene: () => <ChromeDrop /> },
+  { title: "Open ubik from the puzzle icon and press Turn on ubik", scene: () => <ChromeTurnOn /> }
 ];
 
 const STEPS: Record<InstallOS, Step[]> = { mac: MAC, windows: WINDOWS, chrome: CHROME };

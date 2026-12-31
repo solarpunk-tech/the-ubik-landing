@@ -3,8 +3,9 @@ import { useSearchParams } from "react-router-dom";
 import {
   AppleLogoIcon,
   AppStoreLogoIcon,
+  CheckIcon,
+  CopyIcon,
   DownloadSimpleIcon,
-  GoogleChromeLogoIcon,
   GooglePlayLogoIcon,
   InfoIcon,
   WindowsLogoIcon
@@ -111,9 +112,18 @@ export default function Download() {
   const [params] = useSearchParams();
   const [selectedId, setSelectedId] = useState<DownloadChoice>(() => getInitialChoice(params.get("os")));
   const [guideId, setGuideId] = useState<GuideChoice>(() => (params.get("os") === "chrome" ? "chrome" : getInitialChoice(params.get("os"))));
+  const [copied, setCopied] = useState(false);
   const [showInstallGuide, setShowInstallGuide] = useState(false);
 
   const guide = guideOptions.find((option) => option.id === guideId) ?? guideOptions[0];
+
+  // Browsers block links to chrome:// pages, so people paste the address themselves.
+  function copyExtensionsAddress() {
+    navigator.clipboard?.writeText("chrome://extensions").then(() => {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 4000);
+    }, () => undefined);
+  }
 
   function handleChromeClick() {
     setGuideId("chrome");
@@ -226,19 +236,19 @@ export default function Download() {
               <div className="flex flex-col gap-4 bg-card p-5 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between lg:col-span-4">
                 <div className="flex flex-col gap-2">
                   <span className="inline-flex items-center gap-2 text-base font-semibold text-foreground">
-                    <GoogleChromeLogoIcon weight="fill" className="text-primary" aria-hidden />
+                    <img src="/logos/chrome.svg" alt="" className="size-5" />
                     Chrome
                     <Badge variant="outline" className="tabular-nums text-[0.62rem]">
                       {tr("Early version")}
                     </Badge>
                   </span>
                   <p className="max-w-2xl text-sm leading-6 text-muted-foreground">
-                    {tr("ubik beside Gmail, Outlook, Calendar, LinkedIn and X. Save articles and tables from any site.")}
+                    {tr("Better meetings, browsing and social media work, right from your browser.")}
                   </p>
                 </div>
                 <Button asChild size="lg" variant="outline" className="w-full shrink-0 sm:w-auto">
                   <a href={chromeExtension.zip} download="ubik-for-chrome.zip" onClick={handleChromeClick}>
-                    <DownloadSimpleIcon data-icon="inline-start" aria-hidden />
+                    <img src="/logos/chrome.svg" alt="" data-icon="inline-start" className="size-4" />
                     {tr("Download for Chrome")}
                   </a>
                 </Button>
@@ -292,9 +302,15 @@ export default function Download() {
             <InstallGuide os={guide.id} />
           </div>
           {guide.id === "chrome" ? (
-            <p className="mt-6 max-w-3xl text-sm leading-6 text-muted-foreground">
-              {tr("To update, download it again, unzip it over the same folder and press Reload on ubik in chrome://extensions. Removing ubik erases what it saved in that browser.")}
-            </p>
+            <div className="mt-6 flex max-w-3xl flex-col items-start gap-4">
+              <Button type="button" variant="outline" onClick={copyExtensionsAddress}>
+                {copied ? <CheckIcon data-icon="inline-start" aria-hidden /> : <CopyIcon data-icon="inline-start" aria-hidden />}
+                <span aria-live="polite">{copied ? tr("Copied. Paste it in a new tab") : tr("Copy chrome://extensions")}</span>
+              </Button>
+              <p className="text-sm leading-6 text-muted-foreground">
+              {tr("To update, download it again and drag it on the same way. Do not remove ubik first: that erases what it saved in that browser.")}
+              </p>
+            </div>
           ) : null}
           {showInstallGuide ? (
             <div className="mt-6 flex max-w-3xl gap-3 border border-primary/30 bg-primary/5 p-5">

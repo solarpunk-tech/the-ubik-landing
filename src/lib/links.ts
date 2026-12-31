@@ -23,8 +23,8 @@ export const downloads = {
   windows: `${TAURI_BASE}/Ubik-Setup.exe`,
 };
 
-// The Chrome extension as a ZIP, until its Chrome Web Store listing is live. Same
-// file name every time, so people can unzip an update over the same folder.
+// The Chrome extension as a ZIP, until its Chrome Web Store listing is live. With
+// Developer mode on, Chrome installs it when dropped on chrome://extensions.
 // Built from ubik-chrome-extension main with `python3 package.py`.
 export const chromeExtension = {
   zip: "/downloads/ubik-for-chrome.zip",

@@ -56,6 +56,11 @@
 @keyframes ig-cursor-in { from { transform: translate(60px, 50px); opacity: 0; } 25% { opacity: 1; } to { transform: none; } }
 .ig-tile { animation: ig-press 500ms ease-in-out 1900ms both; box-shadow: 0 0 0 0 hsl(var(--primary) / 0.4); }
 
+/* Chrome: the downloaded file is dragged onto the extensions page. */
+.ig-drop { animation: ig-drop 1500ms cubic-bezier(0.3, 0.7, 0.2, 1) 500ms both; }
+@keyframes ig-drop { from { transform: translate(110px, 90px); opacity: 0; } 20% { opacity: 1; } to { transform: none; } }
+.ig-dropc { right: -8px; bottom: -8px; }
+
 @media (prefers-reduced-motion: reduce) {
   .ig *, .ig-pop { animation: none !important; opacity: 1 !important; transition: none !important; }
   .ig-toggle { background: hsl(var(--primary)); }

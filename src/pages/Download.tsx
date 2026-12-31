@@ -4,6 +4,7 @@ import {
   AppleLogoIcon,
   AppStoreLogoIcon,
   DownloadSimpleIcon,
+  GoogleChromeLogoIcon,
   GooglePlayLogoIcon,
   InfoIcon,
   WindowsLogoIcon
@@ -16,6 +17,7 @@ import { Seo } from "@/components/seo/Seo";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { pageLoaders } from "@/lib/i18n-data";
+import { chromeExtension } from "@/lib/links";
 import { useDownloadLinks } from "@/lib/use-download-links";
 import { splitEmphasis, useStrings } from "@/lib/use-localized";
 import { detectOS, type OS } from "@/lib/use-detected-os";
@@ -25,6 +27,7 @@ import { trackEvent } from "@/lib/posthog";
 // DesktopTour.tsx lists the file behind each chapter.
 
 type DownloadChoice = "mac" | "windows";
+type GuideChoice = DownloadChoice | "chrome";
 
 type DownloadOption = {
   id: DownloadChoice;
@@ -88,6 +91,11 @@ function getInitialChoice(requested: string | null): DownloadChoice {
   return detectOS() === "windows" ? "windows" : "mac";
 }
 
+const guideOptions: { id: GuideChoice; label: string }[] = [
+  ...downloadOptions.map(({ id, label }) => ({ id, label })),
+  { id: "chrome", label: "Chrome" }
+];
+
 function favicon(domain: string, size = 64) {
   return `https://www.google.com/s2/favicons?domain=${domain}&sz=${size}`;
 }
@@ -102,9 +110,17 @@ export default function Download() {
   const links = useDownloadLinks();
   const [params] = useSearchParams();
   const [selectedId, setSelectedId] = useState<DownloadChoice>(() => getInitialChoice(params.get("os")));
+  const [guideId, setGuideId] = useState<GuideChoice>(() => (params.get("os") === "chrome" ? "chrome" : getInitialChoice(params.get("os"))));
   const [showInstallGuide, setShowInstallGuide] = useState(false);
 
-  const selected = downloadOptions.find((option) => option.id === selectedId) ?? downloadOptions[0];
+  const guide = guideOptions.find((option) => option.id === guideId) ?? guideOptions[0];
+
+  function handleChromeClick() {
+    setGuideId("chrome");
+    setShowInstallGuide(true);
+    trackEvent("download_clicked", { os: "chrome", build: "chrome_extension_zip", version: chromeExtension.version });
+    document.getElementById("install")?.scrollIntoView({ block: "start" });
+  }
 
   function handleDownloadClick(option: DownloadOption) {
     setShowInstallGuide(true);
@@ -156,6 +172,7 @@ export default function Download() {
                         aria-current={isSelected ? "true" : undefined}
                         onClick={() => {
                           setSelectedId(option.id);
+                          setGuideId(option.id);
                           handleDownloadClick(option);
                         }}
                       >
@@ -206,6 +223,26 @@ export default function Download() {
                   </div>
                 );
               })}
+              <div className="flex flex-col gap-4 bg-card p-5 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between lg:col-span-4">
+                <div className="flex flex-col gap-2">
+                  <span className="inline-flex items-center gap-2 text-base font-semibold text-foreground">
+                    <GoogleChromeLogoIcon weight="fill" className="text-primary" aria-hidden />
+                    Chrome
+                    <Badge variant="outline" className="tabular-nums text-[0.62rem]">
+                      {tr("Early version")}
+                    </Badge>
+                  </span>
+                  <p className="max-w-2xl text-sm leading-6 text-muted-foreground">
+                    {tr("ubik beside Gmail, Outlook, Calendar, LinkedIn and X. Save articles and tables from any site.")}
+                  </p>
+                </div>
+                <Button asChild size="lg" variant="outline" className="w-full shrink-0 sm:w-auto">
+                  <a href={chromeExtension.zip} download="ubik-for-chrome.zip" onClick={handleChromeClick}>
+                    <DownloadSimpleIcon data-icon="inline-start" aria-hidden />
+                    {tr("Download for Chrome")}
+                  </a>
+                </Button>
+              </div>
             </div>
           </div>
         </section>
@@ -234,17 +271,17 @@ export default function Download() {
           </div>
         </section>
 
-        <section className="container-page pb-16 sm:pb-20">
+        <section id="install" className="container-page scroll-mt-24 pb-16 sm:pb-20">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <h2 className="text-2xl font-semibold sm:text-3xl">{tr("Install on {{label}}", { label: selected.label })}</h2>
+            <h2 className="text-2xl font-semibold sm:text-3xl">{tr("Install on {{label}}", { label: guide.label })}</h2>
             <div className="inline-flex border" role="group" aria-label={tr("Operating system")}>
-              {downloadOptions.map((option) => (
+              {guideOptions.map((option) => (
                 <button
                   key={option.id}
                   type="button"
-                  aria-pressed={option.id === selectedId}
-                  onClick={() => setSelectedId(option.id)}
-                  className={`h-9 px-4 text-sm font-medium ${option.id === selectedId ? "bg-primary text-primary-foreground" : "bg-card text-foreground hover:bg-secondary"}`}
+                  aria-pressed={option.id === guideId}
+                  onClick={() => setGuideId(option.id)}
+                  className={`h-9 px-4 text-sm font-medium ${option.id === guideId ? "bg-primary text-primary-foreground" : "bg-card text-foreground hover:bg-secondary"}`}
                 >
                   {option.label}
                 </button>
@@ -252,13 +289,18 @@ export default function Download() {
             </div>
           </div>
           <div className="mt-8">
-            <InstallGuide os={selected.os === "windows" ? "windows" : "mac"} />
+            <InstallGuide os={guide.id} />
           </div>
+          {guide.id === "chrome" ? (
+            <p className="mt-6 max-w-3xl text-sm leading-6 text-muted-foreground">
+              {tr("To update, download it again, unzip it over the same folder and press Reload on ubik in chrome://extensions. Removing ubik erases what it saved in that browser.")}
+            </p>
+          ) : null}
           {showInstallGuide ? (
             <div className="mt-6 flex max-w-3xl gap-3 border border-primary/30 bg-primary/5 p-5">
               <InfoIcon className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
               <p className="text-sm leading-6 text-foreground">
-                <strong className="text-foreground">{tr("Download started for {{label}}", { label: selected.label })}</strong>
+                <strong className="text-foreground">{tr("Download started for {{label}}", { label: guide.label })}</strong>
               </p>
             </div>
           ) : null}

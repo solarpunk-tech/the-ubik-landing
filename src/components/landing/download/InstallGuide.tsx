@@ -1,9 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { AppleLogoIcon, CheckIcon } from "@phosphor-icons/react";
+import { pageLoaders } from "@/lib/i18n-data";
+import { useStrings } from "@/lib/use-localized";
 import { cn } from "@/lib/utils";
 import "./install-guide.css";
 
-export type InstallOS = "mac" | "windows";
+export type InstallOS = "mac" | "windows" | "chrome";
 
 type Step = { title: string; scene: (os: InstallOS) => ReactNode };
 
@@ -205,6 +207,61 @@ function WinStart() {
   );
 }
 
+function ChromeUnzip() {
+  return (
+    <div className="relative grid place-items-center">
+      <div className="ig-disk flex flex-col items-center gap-2">
+        <span className="relative grid size-20 place-items-center rounded-2xl border bg-gradient-to-b from-card to-secondary shadow-sm" aria-hidden>
+          <AppIcon className="size-12" />
+        </span>
+        <span className="text-[11px] font-medium text-foreground">ubik-for-chrome.zip</span>
+      </div>
+      <Cursor className="ig-click" />
+    </div>
+  );
+}
+
+function ChromeDevMode() {
+  return (
+    <Win title="chrome://extensions">
+      <div className="flex items-center justify-between gap-4 text-[13px] font-medium">
+        Extensions
+        <span className="flex items-center gap-2.5">
+          Developer mode
+          <Toggle on delay={900} />
+        </span>
+      </div>
+    </Win>
+  );
+}
+
+function ChromeLoad() {
+  return (
+    <Win title="chrome://extensions">
+      <span className="ig-next relative inline-flex h-8 items-center rounded-md bg-primary px-4 text-[12px] font-medium text-primary-foreground">
+        Load unpacked
+        <Cursor className="ig-nextc" />
+      </span>
+      <div className="ig-row mt-5 flex items-center gap-3 rounded-md border bg-card p-3" style={{ ["--d" as string]: "2100ms" }}>
+        <span className="block h-5 w-7 rounded-[4px] bg-primary/30" />
+        <span className="text-[12.5px] font-medium text-foreground">ubik-for-chrome</span>
+      </div>
+    </Win>
+  );
+}
+
+function ChromeTurnOn() {
+  return (
+    <Win title="ubik">
+      <div className="flex items-center gap-3">
+        <AppIcon className="size-10" />
+        <p className="text-[13px] font-medium text-foreground">ubik reads · ubik sends</p>
+      </div>
+      <span className="ig-allow mt-5 inline-flex h-8 items-center rounded-md bg-primary px-4 text-[12px] font-medium text-primary-foreground">Turn on ubik</span>
+    </Win>
+  );
+}
+
 const MAC: Step[] = [
   { title: "Open the installer", scene: () => <MacOpen /> },
   { title: "Move to Applications", scene: () => <MacDrag /> },
@@ -219,6 +276,15 @@ const WINDOWS: Step[] = [
   { title: "Allow the microphone, sign in, finish setup", scene: () => <SignIn /> }
 ];
 
+const CHROME: Step[] = [
+  { title: "Unzip it into a folder you will keep", scene: () => <ChromeUnzip /> },
+  { title: "Open chrome://extensions and turn on Developer mode", scene: () => <ChromeDevMode /> },
+  { title: "Press Load unpacked and choose the folder", scene: () => <ChromeLoad /> },
+  { title: "Press the ubik cube, read the notice, then Turn on ubik", scene: () => <ChromeTurnOn /> }
+];
+
+const STEPS: Record<InstallOS, Step[]> = { mac: MAC, windows: WINDOWS, chrome: CHROME };
+
 /**
  * Numbered steps on the left, an animated scene for the active step on the
  * right: the disk image opening, ubik dragged onto Applications, the toggles
@@ -226,7 +292,8 @@ const WINDOWS: Step[] = [
  * picks a step and keeps it. Under reduced motion nothing advances or moves.
  */
 export function InstallGuide({ os }: { os: InstallOS }) {
-  const steps = os === "mac" ? MAC : WINDOWS;
+  const tr = useStrings(pageLoaders);
+  const steps = STEPS[os];
   const [active, setActive] = useState(0);
   const [held, setHeld] = useState(false);
   const [inView, setInView] = useState(false);
@@ -274,7 +341,7 @@ export function InstallGuide({ os }: { os: InstallOS }) {
                 >
                   {i + 1}
                 </span>
-                <span className={cn("text-base font-medium sm:text-lg", on ? "text-foreground" : "text-muted-foreground")}>{step.title}</span>
+                <span className={cn("text-base font-medium sm:text-lg", on ? "text-foreground" : "text-muted-foreground")}>{tr(step.title)}</span>
               </button>
               {on && !held && !reduced ? (
                 <span className="dt-progress mb-3 ml-12" aria-hidden>

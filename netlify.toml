@@ -18,6 +18,13 @@
     Content-Type = "application/x-apple-diskimage"
     Content-Disposition = "attachment"
 
+[[headers]]
+  for = "/downloads/*.zip"
+  [headers.values]
+    Content-Type = "application/zip"
+    Content-Disposition = "attachment"
+    Cache-Control = "public, max-age=0, must-revalidate"
+
 [build.processing]
   skip_processing = true
 

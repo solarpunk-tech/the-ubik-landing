@@ -23,6 +23,14 @@ export const downloads = {
   windows: `${TAURI_BASE}/Ubik-Setup.exe`,
 };
 
+// The Chrome extension as a ZIP, until its Chrome Web Store listing is live. Same
+// file name every time, so people can unzip an update over the same folder.
+// Built from ubik-chrome-extension main with `python3 package.py`.
+export const chromeExtension = {
+  zip: "/downloads/ubik-for-chrome.zip",
+  version: "0.11.0",
+};
+
 /**
  * A link into the app that carries where the visitor came from, so a signup
  * can be attributed without a cookie: the app forwards these params to the

@@ -28,7 +28,7 @@ export const downloads = {
 // Built from ubik-chrome-extension main with `python3 package.py`.
 export const chromeExtension = {
   zip: "/downloads/ubik-for-chrome.zip",
-  version: "0.11.0",
+  version: "0.12.0",
 };
 
 /**

@@ -6250,10 +6250,5 @@
 .pilot-cells i.is-agent { width: 0.75rem; height: 0.75rem; }
 .pilot-cells i.is-agent.is-on { border-color: hsl(var(--primary)); background: hsl(var(--primary)); }
 .pilot-ok { font-weight: 600; color: hsl(var(--ok-text)); }
-.pilot-crowd { display: inline-flex; gap: 2px; }
-.pilot-crowd i { width: 0.4375rem; height: 0.875rem; border-radius: 999px 999px 2px 2px; background: hsl(var(--foreground)); transition: background-color 400ms var(--ease-out); }
-.pilot-crowd i.is-freed { background: hsl(var(--border)); }
-.pilot-delta { font-weight: 600; }
-.pilot-delta s { font-weight: 500; text-decoration-color: hsl(var(--destructive)); }
 .pilot-next { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.125rem 0.625rem; border: 1px solid hsl(var(--border)); border-radius: 999px; font-size: 12px; font-weight: 500; }
-@media (prefers-reduced-motion: reduce) { .pilot-steps i, .pilot-tick, .pilot-cells i, .pilot-crowd i { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .pilot-steps i, .pilot-tick, .pilot-cells i { transition: none; } }

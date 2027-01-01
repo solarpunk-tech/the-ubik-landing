@@ -127,7 +127,7 @@ export const WatchPrototype = () => {
     <div className="ubik-demo__tabs" role="tablist" aria-label={label}>{tabs.map((tab) => <label htmlFor={`${id}-${tab.id}`} key={tab.id}>{tab.label}</label>)}</div>
     <div className="ubik-demo__panels">{children}</div>
   </div>;
-  const tabs = [{ id: "ask", label: "Ask ubik" }, { id: "inbox", label: "Inbox" }, { id: "tasks", label: "Tasks" }, { id: "workflows", label: "Workflows" }, { id: "memory", label: "Trade memory" }, { id: "finetuning", label: "Finetuning" }];
+  const tabs = [{ id: "ask", label: "Ask ubik" }, { id: "inbox", label: "Inbox" }, { id: "tasks", label: "Tasks" }, { id: "workflows", label: "Workflows" }, { id: "memory", label: "Trade memory" }, { id: "finetuning", label: "Tuning" }];
   const steps = [
     ["ask", "01 / 06", "Question becomes an artifact", "Attach only context that can change the answer."],
     ["inbox", "02 / 06", "Thread becomes a reviewed move", "Read the source, inspect the deciding context, then reply or assign."],
@@ -164,11 +164,6 @@ export const ProductSurfacePreview = () => {
     <div className="ubik-demo__panels">{children}</div>
   </div>;
   return <section className="ubik-demo ubik-surface-preview" aria-label="ubik product surfaces">
-    <div className="ubik-surface-preview__stats">
-      <div><strong>$700M+</strong><span>Perishables traded</span></div>
-      <div><strong>20x</strong><span>Faster operations</span></div>
-      <div><strong>$200K</strong><span>Average annual savings</span></div>
-    </div>
     <StateTabs id="surface" label="Product surface" tabs={surfaces}>
       {surfaces.map((surface) => (
         <div className="ubik-demo__panel" data-state={surface.id} key={surface.id}>

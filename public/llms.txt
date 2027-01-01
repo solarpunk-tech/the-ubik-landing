@@ -1,18 +1,17 @@
 # ubik
 
-> ubik is a self-improving operating system for food trade. It reads your email, WhatsApp, ERP and documents, works order changes and supplier, shipment and document exceptions under your rules, and takes the next action itself within limits your team sets. ubik shows your team the decisions that need a person, proposes improvements to the loop, and logs every action. People stay on the loop: they set outcomes, goals and limits, and improve the loop.
+> ubik is an operating system for food trade. It reads your email, ERP and documents, works order changes and supplier, shipment and document exceptions under your rules, and takes the next step within limits your team sets. ubik shows your team the decisions that need a person, and logs every action. People set the outcomes, goals and limits.
 
-Last updated: December 2026.
+Last updated: January 2027.
 
 ubik is a product of Solarpunk Technology, at theubik.com. It is not the Philip K. Dick novel of the same name, and not the unrelated cube, band, card and hardware products that share the word.
 
 ## What it does
 
-Trade context arrives as email, WhatsApp threads, spreadsheets, PDFs, meetings and ERP records, and the decision that matters usually depends on several of them disagreeing. ubik reads those sources, keeps what it learns as searchable memory, and routes the decision to an operator with its evidence attached before anything is written back.
+Trade context arrives as email, spreadsheets, PDFs, meetings and ERP records, and the decision that matters usually depends on several of them disagreeing. ubik reads those sources, keeps what it learns as searchable memory, and routes the decision to an operator with its evidence attached before anything is written back.
 
-- RFQ-to-quote, PO ingestion and ERP handoff, VMI, margin protection, traceability
-- Memory that compounds across inbox, meetings, projects and trade artifacts, and stays reviewable
-- Live market intelligence and import/export project tracking
+- Supplier updates, shipment documents, packaging, production planning and plant reconciliation
+- Searchable memory across inbox, meetings and documents, which people can review
 
 ## Workflows
 
@@ -41,7 +40,7 @@ Importers, exporters, processors and distributors in perishable food trade whose
 
 ## Products
 
-- Pricing (December 2026): priced per workflow, not per person, with no user or token limit. The first workflow runs with your team for a month, free. Each workflow includes the full Workspace (including the mobile app for the floor) and connectors for ERP, CRM and 100+ more apps.
+- Pricing (December 2026): priced per workflow, not per person, with no user or token limit. The first workflow runs with your team for a month, free. Each workflow includes the full Workspace (including the mobile app for the floor) and connectors for Gmail, Outlook, Zoho, Business Central, Google Sheets and Excel. From chat, ubik can connect to more apps.
 - Enterprise: custom. Platform plus workflows, priced each, custom decision logic on the customer's own context graph, policy engine and audit trail, and a trade expert and a product engineer on the account
 - ubik Meetings: desktop app for Mac (Apple silicon and Intel) and Windows 10 or 11. It records, transcribes and summarizes from your own machine, so no extra bot appears in the guest list.
 - ubik mobile, listed as "ubik" on Google Play (https://play.google.com/store/apps/details?id=technology.solarpunk.ubik.capture) and as "ubik app" on the App Store (https://apps.apple.com/us/app/ubik-app/id6808150067): invite-only app for floor staff to photograph paper production records so office teams can review them
@@ -49,7 +48,7 @@ Importers, exporters, processors and distributors in perishable food trade whose
 
 ## Security and data handling
 
-ubik minimizes what reaches external models. Models plan, reason and draft actions; they do not ingest bulk raw data. Sensitive data stays in ubik's context layer. Audit trail on every change. SOC 2 in progress. Customer data is not used to train third-party models.
+We host ubik. Each step sends outside models only what it needs to read, plan or draft, and the model vendors are named on the subprocessors page. Audit trail on every change. A SOC 2 Type I audit is in progress, and no report has been issued. Customer data is not used to train third-party models.
 
 ## Pages worth reading
 

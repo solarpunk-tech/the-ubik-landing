@@ -95,7 +95,7 @@ const trustBaselines = [
   {
     title: "ISO 27001",
     copy: "Security controls mapped for certification readiness.",
-    status: "In progress"
+    status: "No audit yet"
   },
   {
     title: "AES-256 at rest",

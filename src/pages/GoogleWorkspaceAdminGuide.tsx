@@ -155,7 +155,7 @@ export default function GoogleWorkspaceAdminGuide() {
         title="ubik | Google Workspace Setup & Security"
         description="Approve ubik in your Google Workspace Admin console, and see exactly what it accesses and why."
         canonical="https://theubik.com/google-workspace-admin-guide/"
-        image="/og-image.jpg?v=4"
+        image="/og-image.jpg?v=5"
         imageAlt="ubik: Google Workspace setup and security"
       />
       <main className="relative">

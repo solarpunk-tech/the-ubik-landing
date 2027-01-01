@@ -12,7 +12,6 @@ import { BlueLattice } from "@/components/landing/BlueLattice";
 import { StatCard } from "@/components/landing/StatCard";
 import { HeroJourney } from "@/components/landing/iso-scenes/HeroJourney";
 import { WorkflowVisual } from "@/components/landing/WorkflowVisuals";
-import { OwnYourStack } from "@/components/landing/OwnYourStack";
 import { AppIcon } from "@/components/landing/WorkflowPanels";
 import { WorkflowStack, type DecisionFlowCopy, type WorkflowStackItem, type WorkflowStackLabels } from "@/components/landing/WorkflowStack";
 import { cn } from "@/lib/utils";
@@ -32,15 +31,11 @@ type TeamCompany = {
 };
 
 const teamCompanies: readonly TeamCompany[] = [
-  { label: "AZ Gems", domain: "azgems.com" },
   { label: "Sandhya Aqua", logo: "https://sandhyaaqua.com/wp-content/uploads/2020/07/SA-Logo.png" },
   { label: "Dr. Reddy's", domain: "drreddys.com" },
   { label: "Airtel", domain: "airtel.in" },
   { label: "Udaan", domain: "udaan.com" },
   { label: "Ola", logo: "https://upload.wikimedia.org/wikipedia/commons/0/0f/Ola_Cabs_logo.svg" },
-  { label: "Walmart", domain: "walmart.com" },
-  { label: "Whole Foods Market", domain: "wholefoodsmarket.com" },
-  { label: "Costco", domain: "costco.com" },
   { label: "AquaExchange", domain: "aquaexchange.com" },
   { label: "ClearTax", domain: "cleartax.in" },
   { label: "Arintra", domain: "arintra.com" },
@@ -87,7 +82,12 @@ function WorkflowLibrary() {
         labels={labels}
         viewAllHref="/workflows/"
         label={t("home.workflows.title")}
-        heading={<SectionHead id="home-workflows-title" title={t("home.workflows.title")} />}
+        heading={
+          <div>
+            <SectionHead id="home-workflows-title" title={t("home.workflows.title")} />
+            <p className="mt-4 text-muted-foreground">{t("home.workflows.lede")}</p>
+          </div>
+        }
       />
     </section>
   );
@@ -105,8 +105,8 @@ type PilotWidgetCopy = {
   access: { app: string; label: string }[];
   approved: string;
   drafts: string;
-  people: { before: string; after: string };
-  time: { before: string; after: string; label: string };
+  decides: string;
+  cycle: string;
   next: string;
 };
 
@@ -225,20 +225,14 @@ function PilotWidget({ step, copy, on }: { step: number; copy: PilotWidgetCopy; 
   return (
     <div className="pilot-rows">
       <PilotRow label={k.people}>
-        <span className="pilot-crowd">
-          {Array.from({ length: 12 }, (_, index) => (
-            <i key={index} className={cn(index >= 2 && on && "is-freed")} style={{ transitionDelay: `${300 + (11 - index) * 60}ms` }} />
-          ))}
-        </span>
-        <span className="tabular-nums pilot-delta">
-          <s>{copy.people.before}</s> {copy.people.after}
-        </span>
+        <span className="wf-avatar is-person pilot-avatar">{pilotPeople[0]}</span>
+        <span>{copy.decides}</span>
       </PilotRow>
       <PilotRow label={k.process}>
-        <span className="tabular-nums pilot-delta">
-          <s>{copy.time.before}</s> {copy.time.after}
+        <span className={cn("pilot-tick", on && "is-on")} style={{ transitionDelay: "500ms" }}>
+          <CheckIcon weight="bold" />
         </span>
-        <span>{copy.time.label}</span>
+        <span>{copy.cycle}</span>
       </PilotRow>
       <PilotRow label={k.tech}>
         <span {...late(1200, "pilot-next")}>
@@ -343,8 +337,8 @@ export default function Index() {
         title={t("home.seo.title")}
         description={t("home.seo.description")}
         canonical="https://theubik.com/"
-        image="/og-image.jpg?v=4"
-        imageAlt="ubik: decision-making engine for importers and exporters, reading email, conversations and the ERP. An engraving of a harbour quay piled with food cargo, dairy, soy, grain and fruit beside a cargo ship."
+        image="/og-image.jpg?v=5"
+        imageAlt="ubik: decision-making engine for importers and exporters, reading email, supplier documents and the ERP. An engraving of a harbour quay piled with food cargo, dairy, soy, grain and fruit beside a cargo ship."
       />
       <JsonLd
         data={{
@@ -415,8 +409,6 @@ export default function Index() {
         </section>
 
         <WorkflowLibrary />
-
-        <OwnYourStack />
 
         <PilotSteps />
 

@@ -55,7 +55,7 @@ export const appIcons: Record<string, string> = {
 export const workflowApps: Record<WorkflowSlug, { core: string[]; more: string[] }> = {
   "supplier-followups": {
     core: ["Zoho", "Gmail", "Excel"],
-    more: ["Outlook", "Google Sheets", "NetSuite", "Odoo", "QuickBooks", "Microsoft Teams", "WhatsApp", "Wati"]
+    more: ["Outlook", "Google Sheets", "NetSuite", "Odoo", "QuickBooks", "Microsoft Teams"]
   },
   "shipment-documents": {
     core: ["Gmail", "Outlook", "Zoho", "Excel", "Slack"],
@@ -71,7 +71,7 @@ export const workflowApps: Record<WorkflowSlug, { core: string[]; more: string[]
   },
   "export-shipments": {
     core: ["Gmail", "Outlook"],
-    more: ["Maersk", "Google Maps", "Google Drive", "Dropbox", "WhatsApp", "Microsoft Teams"]
+    more: ["Maersk", "Google Maps", "Google Drive", "Dropbox", "Microsoft Teams"]
   },
   "production-sheets": {
     core: ["BigQuery"],

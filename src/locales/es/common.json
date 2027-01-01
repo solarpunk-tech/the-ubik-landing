@@ -77,12 +77,12 @@
     "platform": "Plataforma",
     "pricing": "Precios",
     "notes": "Trade Notes",
-    "tagline": "Sistema operativo que se mejora solo para el comercio de alimentos.",
+    "tagline": "Sistema operativo para el comercio de alimentos.",
     "product": "Producto",
     "resources": "Recursos",
     "legal": "Legal",
     "backedBy": "Con el respaldo de",
-    "socTitle": "SOC 2 Type II",
+    "socTitle": "SOC 2 Type I",
     "socStatus": "Auditoría en curso, aún sin certificar",
     "socBadge": "En curso",
     "socLink": "Seguridad y cumplimiento",
@@ -99,27 +99,27 @@
   },
   "home": {
     "seo": {
-      "title": "ubik | Sistema operativo que se mejora solo para el comercio de alimentos",
-      "description": "ubik es un sistema operativo que se mejora solo para el comercio de alimentos. Gestiona pedidos, documentos y pagos en un solo sistema, lee correo, WhatsApp, el ERP y los documentos, y actúa dentro de los límites que fija tu equipo."
+      "title": "ubik | Sistema operativo para el comercio de alimentos",
+      "description": "ubik es un sistema operativo para el comercio de alimentos. Trabaja con pedidos, novedades de proveedores y documentos de embarque, lee el correo, el ERP y los documentos, y actúa dentro de los límites que fija tu equipo."
     },
     "hero": {
-      "eyebrow": "Sistema operativo que se mejora solo para el comercio de alimentos",
-      "titleLead": "El sistema operativo que se mejora solo para el",
+      "eyebrow": "Sistema operativo para el comercio de alimentos",
+      "titleLead": "El sistema operativo para el",
       "titleEmphasis": "comercio de alimentos",
-      "lede": "Pedidos, documentos y pagos en un solo sistema. Actúa dentro de los límites que fija tu equipo.",
-      "definition": "ubik es un sistema operativo que se mejora solo para el comercio de alimentos. Lee tu correo, WhatsApp, ERP y documentos, atiende los cambios de pedidos y las excepciones de proveedores, embarques y documentos según tus reglas, da el siguiente paso por sí mismo, muestra a tu equipo las decisiones que requieren a una persona y aprende de cada una.",
+      "lede": "Pedidos, proveedores y documentos en un solo sistema. Actúa dentro de los límites que fija tu equipo.",
+      "definition": "ubik es un sistema operativo para el comercio de alimentos. Lee tu correo, ERP y documentos, atiende los cambios de pedidos y las excepciones de proveedores, embarques y documentos según tus reglas, da el siguiente paso dentro de los límites que fija tu equipo y muestra a tu equipo las decisiones que requieren a una persona.",
       "example": "Ver los flujos de trabajo",
       "scaleLabel": "Pensado para equipos que mueven",
       "scale": [
         {
-          "label": "Volumen gestionado",
-          "value": "5,000+",
-          "note": "contenedores al año"
+          "label": "Flujos de trabajo construidos",
+          "value": "12",
+          "note": "cada uno descrito en este sitio"
         },
         {
-          "label": "Flujo comercial gestionado",
-          "value": "$700M+",
-          "note": "en comercio al año"
+          "label": "Sistemas con los que trabajan",
+          "value": "6",
+          "note": "Gmail, Outlook, Zoho, Business Central, Google Sheets y Excel"
         }
       ],
       "card": {
@@ -220,7 +220,7 @@
     },
     "buyers": {
       "title": "Optimiza tus flujos de trabajo sobrecargados",
-      "lede": "ubik ya gestiona más de $1B en embarques y más de 10,000 contenedores en todo el mundo.",
+      "lede": "Pensado para importadores y exportadores que llevan el día entre correos, hojas y un ERP.",
       "items": [
         {
           "id": "importers",
@@ -297,8 +297,8 @@
       "live": "Esta semana"
     },
     "workflows": {
-      "title": "Lo que importadores y exportadores ya ejecutan en ubik",
-      "lede": "Cuatro flujos de trabajo que hoy corren en equipos reales, cada uno a partir del correo, la hoja o el registro del ERP que ya recibes",
+      "title": "Hecho para importadores y exportadores",
+      "lede": "Cada tarjeta es un ejemplo con nombres y cifras inventados.",
       "spineLabel": "Cómo funciona ubik en todos tus equipos",
       "rail": "ubik está trabajando",
       "railFlow": "evidencia → memoria → acción",
@@ -794,7 +794,7 @@
         "illustrative": "Ejemplo",
         "systems": [
           "Correo",
-          "WhatsApp",
+          "Calendario",
           "ERP",
           "Unidad compartida",
           "Informes de planta",
@@ -881,21 +881,14 @@
             "label": "Redactar"
           },
           {
-            "app": "sap",
+            "app": "zoho",
             "label": "Preguntar"
           }
         ],
         "approved": "Cada escritura registrada",
         "drafts": "Los agentes actúan",
-        "people": {
-          "before": "12",
-          "after": "2"
-        },
-        "time": {
-          "before": "7 días",
-          "after": "3 horas",
-          "label": "a la PO"
-        },
+        "decides": "Decide lo señalado",
+        "cycle": "Los 5 pasos, con pedidos reales",
         "next": "Añade el siguiente flujo de trabajo"
       },
       "steps": [
@@ -939,7 +932,7 @@
       "items": [
         {
           "q": "¿Qué es ubik?",
-          "a": "ubik es un sistema operativo que se mejora solo para el comercio de alimentos. Gestiona pedidos, embarques, documentos y novedades de proveedores en el correo, WhatsApp y tu ERP, con un solo registro por embarque."
+          "a": "ubik es un sistema operativo para el comercio de alimentos. Gestiona pedidos, embarques, documentos y novedades de proveedores en el correo y tu ERP, con un solo registro por embarque."
         },
         {
           "q": "¿Para quién es ubik?",
@@ -959,7 +952,7 @@
         },
         {
           "q": "¿Con qué herramientas se conecta ubik?",
-          "a": "Gmail, Outlook, WhatsApp, Zoho, Dynamics 365 Business Central y otros CRM mediante conectores."
+          "a": "Los flujos de trabajo corren sobre Gmail, Outlook, Zoho, Dynamics 365 Business Central, Google Sheets y Excel. Desde el chat, ubik puede conectarse a más apps."
         },
         {
           "q": "¿Cómo se cobra ubik?",
@@ -967,7 +960,7 @@
         },
         {
           "q": "¿ubik tiene certificación SOC 2?",
-          "a": "Aún no: hay una auditoría SOC 2 Type II en curso."
+          "a": "Aún no: hay una auditoría SOC 2 Type I en curso y todavía no se ha emitido ningún informe."
         },
         {
           "q": "¿ubik tiene app de escritorio?",
@@ -1034,7 +1027,7 @@
                 "name": "Agente de precios",
                 "agent": true
               },
-              "app": "sap"
+              "app": "zoho"
             },
             {
               "name": "Contraoferta enviada",
@@ -1058,7 +1051,7 @@
                 "name": "Agente de memoria",
                 "agent": true
               },
-              "app": "sap"
+              "app": "ubik"
             }
           ],
           "app": "outlook",
@@ -1186,7 +1179,7 @@
                 "name": "Agente de memoria",
                 "agent": true
               },
-              "app": "powerbi"
+              "app": "ubik"
             }
           ],
           "app": "slack",
@@ -1269,7 +1262,7 @@
                 "name": "Agente de proveedores",
                 "agent": true
               },
-              "app": "whatsapp"
+              "app": "outlook"
             },
             {
               "name": "Fecha del cliente encontrada",
@@ -1277,7 +1270,7 @@
                 "name": "Agente de memoria",
                 "agent": true
               },
-              "app": "odoo"
+              "app": "zoho"
             },
             {
               "name": "Planta presionada",
@@ -1293,7 +1286,7 @@
                 "name": "Tomás Reyes",
                 "role": "Líder de control de proveedores"
               },
-              "app": "whatsapp"
+              "app": "outlook"
             },
             {
               "name": "Aprendido",
@@ -1301,10 +1294,10 @@
                 "name": "Agente de memoria",
                 "agent": true
               },
-              "app": "odoo"
+              "app": "ubik"
             }
           ],
-          "app": "whatsapp",
+          "app": "outlook",
           "from": {
             "name": "Tran Van Hieu",
             "role": "Gerente de exportación, Mekong Delta Seafood"
@@ -1404,7 +1397,7 @@
                 "name": "Agente de memoria",
                 "agent": true
               },
-              "app": "sap"
+              "app": "zoho"
             },
             {
               "name": "Comprador avisado",
@@ -1428,7 +1421,7 @@
                 "name": "Agente de memoria",
                 "agent": true
               },
-              "app": "powerbi"
+              "app": "ubik"
             }
           ],
           "app": "cma",
@@ -1702,7 +1695,7 @@
                 "name": "Agente de memoria",
                 "agent": true
               },
-              "app": "sap"
+              "app": "ubik"
             }
           ],
           "app": "outlook",
@@ -1740,7 +1733,7 @@
             ],
             "icons": [
               "pdf",
-              "sap"
+              "zoho"
             ],
             "rows": [
               {
@@ -1835,7 +1828,7 @@
                 "name": "Agente de memoria",
                 "agent": true
               },
-              "app": "bc"
+              "app": "ubik"
             }
           ],
           "app": "outlook",
@@ -1951,7 +1944,7 @@
                 "name": "Agente de patio",
                 "agent": true
               },
-              "app": "whatsapp"
+              "app": "outlook"
             },
             {
               "name": "Regla sugerida",
@@ -1959,7 +1952,7 @@
                 "name": "Priya Nair",
                 "role": "Líder de logística"
               },
-              "app": "whatsapp"
+              "app": "outlook"
             },
             {
               "name": "Aprendido",
@@ -1967,7 +1960,7 @@
                 "name": "Agente de memoria",
                 "agent": true
               },
-              "app": "powerbi"
+              "app": "ubik"
             }
           ],
           "app": "outlook",
@@ -2101,7 +2094,7 @@
                 "name": "Agente de memoria",
                 "agent": true
               },
-              "app": "powerbi"
+              "app": "ubik"
             }
           ],
           "app": "outlook",
@@ -2195,7 +2188,7 @@
     "lede": "Enviamos cada paso al modelo de frontera que puede resolverlo y pagamos los tokens, así que tu factura es igual en una semana tranquila que en una intensa.",
     "teammate": {
       "connectors": "Conectores",
-      "connectorsMore": "y más de 100 · MCP, API y CLI próximamente"
+      "connectorsMore": "y más apps desde el chat · MCP, API y CLI próximamente"
     },
     "enterprise": {
       "name": "Enterprise",
@@ -2243,7 +2236,7 @@
         {
           "q": "¿Qué incluye un flujo de trabajo?",
           "a": [
-            "El espacio de trabajo completo para todo tu equipo: la app móvil para la planta, entrada por correo y WhatsApp, memoria de la organización, conectores para tu ERP, CRM y más de 100 apps, y un registro de auditoría de cada cambio."
+            "El espacio de trabajo completo para todo tu equipo: la app móvil para la planta, entrada por correo, memoria de la organización, conectores para tu correo, tus hojas y tu ERP, y un registro de auditoría de cada cambio."
           ]
         },
         {
@@ -2273,13 +2266,13 @@
         {
           "q": "¿Qué datos llegan a los modelos de IA?",
           "a": [
-            "Solo lo que un paso necesita para planificar o redactar. Precios de proveedores, márgenes, nombres de clientes y credenciales se quedan en la capa de contexto propia de ubik, y tus datos nunca entrenan modelos de terceros."
+            "Solo lo que un paso necesita para leer, planificar o redactar. Los modelos son de proveedores externos, que figuran en nuestra página de subencargados, y tus datos nunca entrenan modelos de terceros."
           ]
         },
         {
-          "q": "¿Cómo se protegen las credenciales y los archivos?",
+          "q": "¿Cómo se protegen los archivos?",
           "a": [
-            "Las credenciales se quedan en tu dispositivo y los archivos van cifrados. Cada cambio queda registrado y hay una auditoría SOC 2 Type II en curso."
+            "Los archivos van cifrados en reposo y en tránsito, y cada cambio queda registrado. Hay una auditoría SOC 2 Type I en curso y todavía no se ha emitido ningún informe."
           ]
         }
       ]
@@ -2291,9 +2284,9 @@
       "cta": "Solicitar demo",
       "features": [
         "Define los resultados, metas y métricas de los que se encarga ubik",
-        "Corre en nuestra nube, en tus servidores o con inferencia local, o una mezcla de ellos",
+        "Alojado y operado por nosotros, sin servidores que tengas que gestionar",
         "Tus mejores personas gobiernan los ciclos de los agentes, no los construyen, operan ni mantienen",
-        "Sin precios abusivos ni dependencia del proveedor: migra con un clic"
+        "Sin dependencia: tu ERP sigue siendo el sistema de registro"
       ]
     }
   },
@@ -2478,8 +2471,8 @@
       ]
     },
     "seo": {
-      "title": "Cómo funciona ubik | Sistema operativo que se mejora solo para el comercio de alimentos",
-      "description": "Cómo ubik lee tu correo, WhatsApp, ERP y documentos, señala lo que cambió y da el siguiente paso dentro de los límites que fija tu equipo."
+      "title": "Cómo funciona ubik | Sistema operativo para el comercio de alimentos",
+      "description": "Cómo ubik lee tu correo, ERP y documentos, señala lo que cambió y da el siguiente paso dentro de los límites que fija tu equipo."
     },
     "eyebrow": "Plataforma",
     "title": "Cómo funciona ubik",
@@ -2494,7 +2487,7 @@
       "items": [
         {
           "label": "Lee",
-          "copy": "Buzones aprobados, WhatsApp, carpetas, archivos y registros del ERP o CRM, limitados al flujo de trabajo."
+          "copy": "Buzones aprobados, carpetas, archivos y registros del ERP o CRM, limitados al flujo de trabajo."
         },
         {
           "label": "Redacta",
@@ -2628,10 +2621,10 @@
   "workflows": {
     "seo": {
       "title": "Flujos de trabajo | ubik, el sistema operativo para el comercio de alimentos",
-      "description": "Novedades de proveedores, verificación de documentos, embarques de exportación, reposición, producción y empaque: los flujos de trabajo que ubik ejecuta hoy para importadores y exportadores de alimentos."
+      "description": "Novedades de proveedores, verificación de documentos, embarques de exportación, reposición, producción y empaque: los flujos de trabajo que ubik ha construido para importadores y exportadores de alimentos."
     },
     "eyebrow": "Flujos de trabajo",
-    "title": "Flujos de trabajo que ya corren en el producto",
+    "title": "Flujos de trabajo que hemos construido",
     "lede": "Cada uno parte del correo, la hoja o el registro del ERP que tu equipo ya recibe, y termina con el siguiente paso hecho, o señalado a una persona cuando hace falta una.",
     "labels": {
       "all": "Todos los flujos de trabajo",
@@ -2733,7 +2726,7 @@
           },
           {
             "q": "¿Con qué sistemas funciona?",
-            "a": "Hoy con Zoho, Gmail y Excel, y con Outlook, Google Sheets, NetSuite, Odoo, QuickBooks y WhatsApp a través de los conectores de ubik."
+            "a": "Hoy con Zoho, Gmail y Excel. Desde el chat, ubik también llega a Outlook, Google Sheets y otras apps."
           }
         ]
       },
@@ -3422,10 +3415,10 @@
       },
       {
         "title": "El mes",
-        "copy": "ubik lo ejecuta de principio a fin en tu correo, WhatsApp y archivos. Si funcionó, te lo quedas."
+        "copy": "ubik lo ejecuta de principio a fin en tu correo, tus archivos y tu ERP. Si funcionó, te lo quedas."
       }
     ],
-    "proof": "Más de $1B en embarques y más de 10,000 contenedores gestionados en todo el mundo.",
+    "proof": "Doce flujos de trabajo construidos para importadores y exportadores de alimentos.",
     "bookTitle": "Elige un horario",
     "bookFallback": "¿No carga el calendario? Ábrelo en una pestaña nueva",
     "privacy": "Al reservar, compartes tu nombre y correo con nosotros mediante Google Calendar.",
@@ -3457,7 +3450,7 @@
       "description": "Apps de pedidos, ERP para alimentos y agentes de IA comparados en palabras sencillas: qué hace cada uno, cómo se conecta a tu ERP y cuánto tarda la puesta en marcha."
     },
     "title": "Software para el comercio de alimentos, lado a lado",
-    "answer": "Las apps de pedidos toman pedidos. Los ERP llevan tu inventario y tus facturas. Los agentes de IA leen mensajes y cargan pedidos. ubik es un sistema operativo que se mejora solo para el comercio de alimentos. Da seguimiento a proveedores, controla embarques y verifica documentos. No clasificamos nada.",
+    "answer": "Las apps de pedidos toman pedidos. Los ERP llevan tu inventario y tus facturas. Los agentes de IA leen mensajes y cargan pedidos. ubik es un sistema operativo para el comercio de alimentos. Da seguimiento a proveedores, controla embarques y verifica documentos. No clasificamos nada.",
     "updated": "Los datos vienen del sitio web de cada empresa, verificados el 21 dic 2026.",
     "pick": {
       "title": "¿Qué trabajo necesitas resolver?",
@@ -3683,7 +3676,7 @@
     "fit": {
       "id": "fit",
       "title": "Dónde encaja ubik",
-      "intro": "Pensado para el lado de compras y embarques. Lee tu correo, WhatsApp y archivos, detecta lo que salió mal con un proveedor, un embarque o un documento, y da el siguiente paso dentro de los límites que fija tu equipo. Tú conservas tu ERP.",
+      "intro": "Pensado para el lado de compras y embarques. Lee tu correo, tus archivos y tu ERP, detecta lo que salió mal con un proveedor, un embarque o un documento, y da el siguiente paso dentro de los límites que fija tu equipo. Tú conservas tu ERP.",
       "priceLine": "Se cobra por flujo de trabajo. Sin límite de usuarios ni de uso. Tu primer flujo es gratis durante 30 días.",
       "ctaLead": "Mira cómo funciona",
       "workflows": "Ver los flujos de trabajo",

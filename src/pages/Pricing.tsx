@@ -26,24 +26,21 @@ import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/posthog";
 
 const connectorApps = [
-  ["SAP", "sap.com"],
-  ["Oracle", "oracle.com"],
-  ["Zoho", "zoho.com"],
-  ["NetSuite", "netsuite.com"],
-  ["Dynamics 365", "dynamics.microsoft.com"],
-  ["Salesforce", "salesforce.com"],
-  ["HubSpot", "hubspot.com"]
+  ["Gmail", "/logos/gmail.svg"],
+  ["Outlook", "/logos/outlook.svg"],
+  ["Zoho", "/logos/zoho.png"],
+  ["Business Central", "/logos/business-central.png"],
+  ["Google Sheets", "/logos/google-sheets.svg"],
+  ["Excel", "/logos/excel.svg"]
 ] as const;
-
-const favicon = (domain: string) => `https://www.google.com/s2/favicons?domain=${domain}&sz=64`;
 
 const ConnectorsFeature = ({ label, more }: { label: string; more: string }) => (
   <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
     {label}
     <span className="flex items-center gap-1">
-      {connectorApps.map(([label, domain]) => (
+      {connectorApps.map(([label, logo]) => (
         <span key={label} className="flex size-5 items-center justify-center bg-white" title={label}>
-          <img src={favicon(domain)} alt={label} className="size-3.5 object-contain" loading="lazy" />
+          <img src={logo} alt={label} className="size-3.5 object-contain" loading="lazy" />
         </span>
       ))}
     </span>

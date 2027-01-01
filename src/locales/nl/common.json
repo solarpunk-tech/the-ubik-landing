@@ -77,12 +77,12 @@
     "platform": "Platform",
     "pricing": "Prijzen",
     "notes": "Trade Notes",
-    "tagline": "Zelflerend besturingssysteem voor de voedingshandel.",
+    "tagline": "Besturingssysteem voor de voedingshandel.",
     "product": "Product",
     "resources": "Bronnen",
     "legal": "Juridisch",
     "backedBy": "Gesteund door",
-    "socTitle": "SOC 2 Type II",
+    "socTitle": "SOC 2 Type I",
     "socStatus": "Audit loopt, nog niet gecertificeerd",
     "socBadge": "Lopend",
     "socLink": "Beveiliging en compliance",
@@ -99,27 +99,27 @@
   },
   "home": {
     "seo": {
-      "title": "ubik | Zelflerend besturingssysteem voor de voedingshandel",
-      "description": "ubik is een zelflerend besturingssysteem voor de voedingshandel. Het draait orders, papieren en betalingen in één systeem, leest e-mail, WhatsApp, het ERP en documenten, en handelt binnen grenzen die je team stelt."
+      "title": "ubik | Besturingssysteem voor de voedingshandel",
+      "description": "ubik is een besturingssysteem voor de voedingshandel. Het werkt aan orders, leveranciersupdates en zendingsdocumenten, leest e-mail, het ERP en documenten, en handelt binnen grenzen die je team stelt."
     },
     "hero": {
-      "eyebrow": "Zelflerend besturingssysteem voor de voedingshandel",
-      "titleLead": "Het zelflerende besturingssysteem voor",
+      "eyebrow": "Besturingssysteem voor de voedingshandel",
+      "titleLead": "Het besturingssysteem voor",
       "titleEmphasis": "de voedingshandel",
-      "lede": "Orders, papieren en betalingen in één systeem. Het handelt binnen grenzen die je team stelt.",
-      "definition": "ubik is een zelflerend besturingssysteem voor de voedingshandel. Het leest je e-mail, WhatsApp, ERP en documenten, werkt orderwijzigingen en uitzonderingen bij leveranciers, zendingen en documenten af volgens jouw regels, zet zelf de volgende stap, toont je team de beslissingen waar een persoon voor nodig is en leert van elke beslissing.",
+      "lede": "Orders, leveranciers en zendingspapieren in één systeem. Het handelt binnen grenzen die je team stelt.",
+      "definition": "ubik is een besturingssysteem voor de voedingshandel. Het leest je e-mail, ERP en documenten, werkt orderwijzigingen en uitzonderingen bij leveranciers, zendingen en documenten af volgens jouw regels, zet de volgende stap binnen grenzen die je team stelt en toont je team de beslissingen waar een persoon voor nodig is.",
       "example": "Bekijk de workflows",
       "scaleLabel": "Gebouwd voor teams die verplaatsen",
       "scale": [
         {
-          "label": "Verwerkt volume",
-          "value": "5.000+",
-          "note": "containers per jaar"
+          "label": "Gebouwde workflows",
+          "value": "12",
+          "note": "elk beschreven op deze site"
         },
         {
-          "label": "Handelsstroom gedraaid",
-          "value": "$700M+",
-          "note": "handel per jaar"
+          "label": "Systemen waarmee ze werken",
+          "value": "6",
+          "note": "Gmail, Outlook, Zoho, Business Central, Google Sheets en Excel"
         }
       ],
       "card": {
@@ -220,7 +220,7 @@
     },
     "buyers": {
       "title": "Optimaliseer je opgeblazen workflows",
-      "lede": "ubik verwerkt al meer dan $1B aan zendingen en meer dan 10.000 containers over de hele wereld.",
+      "lede": "Gebouwd voor importeurs en exporteurs die hun dag draaien op e-mail, sheets en een ERP.",
       "items": [
         {
           "id": "importers",
@@ -297,8 +297,8 @@
       "live": "Deze week"
     },
     "workflows": {
-      "title": "Wat importeurs en exporteurs al op ubik draaien",
-      "lede": "Vier workflows die vandaag voor teams draaien, elk beginnend bij de e-mail, sheet of ERP-record die je al krijgt",
+      "title": "Gebouwd voor importeurs en exporteurs",
+      "lede": "Elke kaart is een voorbeeld met verzonnen namen en cijfers.",
       "spineLabel": "Hoe ubik werkt in je teams",
       "rail": "ubik is aan het werk",
       "railFlow": "bewijs → geheugen → actie",
@@ -794,7 +794,7 @@
         "illustrative": "Voorbeeld",
         "systems": [
           "E-mail",
-          "WhatsApp",
+          "Agenda",
           "ERP",
           "Gedeelde schijf",
           "Fabrieksrapporten",
@@ -881,21 +881,14 @@
             "label": "Stelt op"
           },
           {
-            "app": "sap",
+            "app": "zoho",
             "label": "Vraagt"
           }
         ],
         "approved": "Elke schrijfactie gelogd",
         "drafts": "Agents handelen",
-        "people": {
-          "before": "12",
-          "after": "2"
-        },
-        "time": {
-          "before": "7 dagen",
-          "after": "3 uur",
-          "label": "tot PO"
-        },
+        "decides": "Beslist over wat gemarkeerd is",
+        "cycle": "Alle 5 stappen, met echte orders",
         "next": "Voeg de volgende workflow toe"
       },
       "steps": [
@@ -939,7 +932,7 @@
       "items": [
         {
           "q": "Wat is ubik?",
-          "a": "ubik is een zelflerend besturingssysteem voor de voedingshandel dat orders, zendingen, documenten en leveranciersupdates afhandelt via e-mail, WhatsApp en je ERP, met één record per zending."
+          "a": "ubik is een besturingssysteem voor de voedingshandel dat orders, zendingen, documenten en leveranciersupdates afhandelt via e-mail en je ERP, met één record per zending."
         },
         {
           "q": "Voor wie is ubik?",
@@ -959,7 +952,7 @@
         },
         {
           "q": "Met welke tools koppelt ubik?",
-          "a": "Gmail, Outlook, WhatsApp, Zoho, Dynamics 365 Business Central en andere CRM's via koppelingen."
+          "a": "Workflows draaien op Gmail, Outlook, Zoho, Dynamics 365 Business Central, Google Sheets en Excel. Vanuit de chat kan ubik op meer apps aansluiten."
         },
         {
           "q": "Hoe wordt ubik geprijsd?",
@@ -967,7 +960,7 @@
         },
         {
           "q": "Is ubik SOC 2-gecertificeerd?",
-          "a": "Nog niet: een SOC 2 Type II-audit loopt."
+          "a": "Nog niet: een SOC 2 Type I-audit loopt en er is nog geen rapport uitgebracht."
         },
         {
           "q": "Heeft ubik een desktop-app?",
@@ -1034,7 +1027,7 @@
                 "name": "Prijsagent",
                 "agent": true
               },
-              "app": "sap"
+              "app": "zoho"
             },
             {
               "name": "Tegenbod verstuurd",
@@ -1058,7 +1051,7 @@
                 "name": "Geheugenagent",
                 "agent": true
               },
-              "app": "sap"
+              "app": "ubik"
             }
           ],
           "app": "outlook",
@@ -1186,7 +1179,7 @@
                 "name": "Geheugenagent",
                 "agent": true
               },
-              "app": "powerbi"
+              "app": "ubik"
             }
           ],
           "app": "slack",
@@ -1269,7 +1262,7 @@
                 "name": "Leveranciersagent",
                 "agent": true
               },
-              "app": "whatsapp"
+              "app": "outlook"
             },
             {
               "name": "Klantdatum gevonden",
@@ -1277,7 +1270,7 @@
                 "name": "Geheugenagent",
                 "agent": true
               },
-              "app": "odoo"
+              "app": "zoho"
             },
             {
               "name": "Fabriek onder druk gezet",
@@ -1293,7 +1286,7 @@
                 "name": "Tomás Reyes",
                 "role": "Lead leveranciersbeheer"
               },
-              "app": "whatsapp"
+              "app": "outlook"
             },
             {
               "name": "Geleerd",
@@ -1301,10 +1294,10 @@
                 "name": "Geheugenagent",
                 "agent": true
               },
-              "app": "odoo"
+              "app": "ubik"
             }
           ],
-          "app": "whatsapp",
+          "app": "outlook",
           "from": {
             "name": "Tran Van Hieu",
             "role": "Exportmanager, Mekong Delta Seafood"
@@ -1404,7 +1397,7 @@
                 "name": "Geheugenagent",
                 "agent": true
               },
-              "app": "sap"
+              "app": "zoho"
             },
             {
               "name": "Koper ingelicht",
@@ -1428,7 +1421,7 @@
                 "name": "Geheugenagent",
                 "agent": true
               },
-              "app": "powerbi"
+              "app": "ubik"
             }
           ],
           "app": "cma",
@@ -1702,7 +1695,7 @@
                 "name": "Geheugenagent",
                 "agent": true
               },
-              "app": "sap"
+              "app": "ubik"
             }
           ],
           "app": "outlook",
@@ -1740,7 +1733,7 @@
             ],
             "icons": [
               "pdf",
-              "sap"
+              "zoho"
             ],
             "rows": [
               {
@@ -1835,7 +1828,7 @@
                 "name": "Geheugenagent",
                 "agent": true
               },
-              "app": "bc"
+              "app": "ubik"
             }
           ],
           "app": "outlook",
@@ -1951,7 +1944,7 @@
                 "name": "Terreinagent",
                 "agent": true
               },
-              "app": "whatsapp"
+              "app": "outlook"
             },
             {
               "name": "Regel voorgesteld",
@@ -1959,7 +1952,7 @@
                 "name": "Priya Nair",
                 "role": "Logistiek lead"
               },
-              "app": "whatsapp"
+              "app": "outlook"
             },
             {
               "name": "Geleerd",
@@ -1967,7 +1960,7 @@
                 "name": "Geheugenagent",
                 "agent": true
               },
-              "app": "powerbi"
+              "app": "ubik"
             }
           ],
           "app": "outlook",
@@ -2101,7 +2094,7 @@
                 "name": "Geheugenagent",
                 "agent": true
               },
-              "app": "powerbi"
+              "app": "ubik"
             }
           ],
           "app": "outlook",
@@ -2195,7 +2188,7 @@
     "lede": "We sturen elke stap naar het topmodel dat het kan en betalen zelf de tokens, zodat je rekening in een rustige week hetzelfde is als in een drukke.",
     "teammate": {
       "connectors": "Koppelingen",
-      "connectorsMore": "en 100+ meer · MCP, API en CLI binnenkort"
+      "connectorsMore": "en meer apps vanuit de chat · MCP, API en CLI binnenkort"
     },
     "enterprise": {
       "name": "Enterprise",
@@ -2243,7 +2236,7 @@
         {
           "q": "Wat zit er in een workflow?",
           "a": [
-            "De volledige werkruimte voor je hele team: de mobiele app voor de werkvloer, intake via e-mail en WhatsApp, organisatiegeheugen, koppelingen met je ERP, CRM en 100+ apps, en een audittrail bij elke wijziging."
+            "De volledige werkruimte voor je hele team: de mobiele app voor de werkvloer, intake via e-mail, organisatiegeheugen, koppelingen met je inbox, sheets en ERP, en een audittrail bij elke wijziging."
           ]
         },
         {
@@ -2273,13 +2266,13 @@
         {
           "q": "Welke data gaat naar AI-modellen?",
           "a": [
-            "Alleen wat een stap nodig heeft om te plannen of op te stellen. Leveranciersprijzen, marges, klantnamen en inloggegevens blijven in de eigen contextlaag van ubik, en je data traint nooit modellen van derden."
+            "Alleen wat een stap nodig heeft om te lezen, te plannen of op te stellen. De modellen komen van externe aanbieders, die op onze pagina met subverwerkers staan, en je data traint nooit modellen van derden."
           ]
         },
         {
-          "q": "Hoe worden inloggegevens en bestanden beschermd?",
+          "q": "Hoe worden bestanden beschermd?",
           "a": [
-            "Inloggegevens blijven op je apparaat en bestanden zijn versleuteld. Elke wijziging wordt gelogd en een SOC 2 Type II-audit loopt."
+            "Bestanden zijn versleuteld, opgeslagen en onderweg, en elke wijziging wordt gelogd. Een SOC 2 Type I-audit loopt en er is nog geen rapport uitgebracht."
           ]
         }
       ]
@@ -2291,9 +2284,9 @@
       "cta": "Demo aanvragen",
       "features": [
         "Bepaal de uitkomsten, doelen en metrics waar ubik voor staat",
-        "Draait in onze cloud, op je eigen servers of met lokale inferentie, of een mix daarvan",
+        "Door ons gehost en beheerd, zonder servers voor jou",
         "Je beste mensen sturen de agentloops aan, ze bouwen, beheren of onderhouden ze niet",
-        "Geen uitbuitende prijzen of vendor lock-in: migreer met één klik"
+        "Geen lock-in: je ERP blijft het systeem van record"
       ]
     }
   },
@@ -2478,8 +2471,8 @@
       ]
     },
     "seo": {
-      "title": "Hoe ubik werkt | Zelflerend besturingssysteem voor de voedingshandel",
-      "description": "Hoe ubik je inbox, WhatsApp, ERP en documenten leest, markeert wat veranderde en de volgende stap zet binnen grenzen die je team stelt."
+      "title": "Hoe ubik werkt | Besturingssysteem voor de voedingshandel",
+      "description": "Hoe ubik je inbox, ERP en documenten leest, markeert wat veranderde en de volgende stap zet binnen grenzen die je team stelt."
     },
     "eyebrow": "Platform",
     "title": "Hoe ubik werkt",
@@ -2494,7 +2487,7 @@
       "items": [
         {
           "label": "Leest",
-          "copy": "Goedgekeurde inboxen, WhatsApp, mappen, bestanden en ERP- of CRM-records, afgebakend tot de workflow."
+          "copy": "Goedgekeurde inboxen, mappen, bestanden en ERP- of CRM-records, afgebakend tot de workflow."
         },
         {
           "label": "Stelt op",
@@ -2628,10 +2621,10 @@
   "workflows": {
     "seo": {
       "title": "Workflows | ubik, het besturingssysteem voor de voedingshandel",
-      "description": "Leveranciersupdates, documentcontrole, exportzendingen, bijbestelling, productie en verpakking: de workflows die ubik vandaag draait voor importeurs en exporteurs van voeding."
+      "description": "Leveranciersupdates, documentcontrole, exportzendingen, bijbestelling, productie en verpakking: de workflows die ubik heeft gebouwd voor importeurs en exporteurs van voeding."
     },
     "eyebrow": "Workflows",
-    "title": "Workflows die vandaag in het product draaien",
+    "title": "Workflows die we hebben gebouwd",
     "lede": "Elke workflow begint bij de e-mail, sheet of ERP-record die je team al krijgt en eindigt met de volgende stap gezet, of gemeld aan een persoon als dat nodig is.",
     "labels": {
       "all": "Alle workflows",
@@ -2733,7 +2726,7 @@
           },
           {
             "q": "Met welke systemen werkt het?",
-            "a": "Vandaag Zoho, Gmail en Excel, en Outlook, Google Sheets, NetSuite, Odoo, QuickBooks en WhatsApp via de koppelingen van ubik."
+            "a": "Vandaag Zoho, Gmail en Excel. Vanuit de chat bereikt ubik ook Outlook, Google Sheets en andere apps."
           }
         ]
       },
@@ -3422,10 +3415,10 @@
       },
       {
         "title": "De maand",
-        "copy": "ubik draait het van begin tot eind op je inbox, WhatsApp en bestanden. Werkt het, dan houd je het."
+        "copy": "ubik draait het van begin tot eind op je inbox, bestanden en ERP. Werkt het, dan houd je het."
       }
     ],
-    "proof": "Meer dan $1B aan zendingen en 10.000+ containers afgehandeld over de hele wereld.",
+    "proof": "Twaalf workflows gebouwd voor importeurs en exporteurs van voeding.",
     "bookTitle": "Kies een tijdstip",
     "bookFallback": "Laadt de agenda niet? Open hem in een nieuw tabblad",
     "privacy": "Bij het boeken delen we je naam en e-mailadres met ons via Google Calendar.",
@@ -3457,7 +3450,7 @@
       "description": "Bestelapps, food-ERP's en AI-agents vergeleken in gewone woorden: wat elk doet, hoe het koppelt met je ERP en hoe lang de inrichting duurt."
     },
     "title": "Software voor de voedingshandel, naast elkaar",
-    "answer": "Bestelapps nemen orders aan. ERP's houden je voorraad en facturen bij. AI-agents lezen berichten en voeren orders in. ubik is een zelflerend besturingssysteem voor de voedingshandel. Het jaagt leveranciers na, volgt zendingen en controleert documenten. We hebben niets gerangschikt.",
+    "answer": "Bestelapps nemen orders aan. ERP's houden je voorraad en facturen bij. AI-agents lezen berichten en voeren orders in. ubik is een besturingssysteem voor de voedingshandel. Het jaagt leveranciers na, volgt zendingen en controleert documenten. We hebben niets gerangschikt.",
     "updated": "Details komen van de eigen website van elk bedrijf, gecontroleerd op 21 dec 2026.",
     "pick": {
       "title": "Welke klus wil je gedaan hebben?",
@@ -3683,7 +3676,7 @@
     "fit": {
       "id": "fit",
       "title": "Waar ubik past",
-      "intro": "Gebouwd voor de inkoop- en verzendkant. Het leest je e-mail, WhatsApp en bestanden, ziet wat er misging bij een leverancier, zending of document en zet de volgende stap binnen grenzen die je team stelt. Je houdt je ERP.",
+      "intro": "Gebouwd voor de inkoop- en verzendkant. Het leest je e-mail, bestanden en ERP, ziet wat er misging bij een leverancier, zending of document en zet de volgende stap binnen grenzen die je team stelt. Je houdt je ERP.",
       "priceLine": "Geprijsd per workflow. Geen limiet op gebruikers of gebruik. Je eerste workflow is 30 dagen gratis.",
       "ctaLead": "Zie hoe het werkt",
       "workflows": "Bekijk de workflows",

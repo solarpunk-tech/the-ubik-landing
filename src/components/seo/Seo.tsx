@@ -59,7 +59,7 @@ const ORGANIZATION_JSON_LD = {
   // company, and the repo has only the founders' personal LinkedIn URLs; a
   // guessed URL asserts a false identity, which is worse than none. Add the
   // company LinkedIn (plus Crunchbase/X if they exist) here once confirmed.
-  description: "ubik is a self-improving operating system for food trade, built by Solarpunk Tech Inc.",
+  description: "ubik is an operating system for food trade, built by Solarpunk Tech Inc.",
   disambiguatingDescription:
     "Ubik, the operating system for food importers, exporters, processors and distributors at theubik.com. Not the 1969 Philip K. Dick novel, and not any other unrelated product or company also named Ubik."
 };

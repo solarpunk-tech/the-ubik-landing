@@ -18,12 +18,12 @@
     "platform": "Platform",
     "pricing": "Pricing",
     "notes": "Trade Notes",
-    "tagline": "Self-improving operating system for food trade.",
+    "tagline": "Operating system for food trade.",
     "product": "Product",
     "resources": "Resources",
     "legal": "Legal",
     "backedBy": "Backed by",
-    "socTitle": "SOC 2 Type II",
+    "socTitle": "SOC 2 Type I",
     "socStatus": "Audit in progress, not yet certified",
     "socBadge": "In progress",
     "socLink": "Security and compliance",
@@ -40,27 +40,27 @@
   },
   "home": {
     "seo": {
-      "title": "ubik | Self-improving operating system for food trade",
-      "description": "ubik is a self-improving operating system for food trade. It runs orders, papers and payments in one system, reading email, WhatsApp, the ERP and documents, and acts within limits your team sets."
+      "title": "ubik | Operating system for food trade",
+      "description": "ubik is an operating system for food trade. It works on orders, supplier updates and shipment papers, reading email, the ERP and documents, and acts within limits your team sets."
     },
     "hero": {
-      "eyebrow": "Self-improving operating system for food trade",
-      "titleLead": "The self-improving operating system for",
+      "eyebrow": "Operating system for food trade",
+      "titleLead": "The operating system for",
       "titleEmphasis": "food trade",
-      "lede": "Orders, papers and payments in one system. It acts within limits your team sets.",
-      "definition": "ubik is a self-improving operating system for food trade. It reads your email, WhatsApp, ERP and documents, works order changes and supplier, shipment and document exceptions under your rules, takes the next action itself, shows your team the decisions that need a person, and learns from every one.",
+      "lede": "Orders, suppliers and shipment papers in one system. It acts within limits your team sets.",
+      "definition": "ubik is an operating system for food trade. It reads your email, ERP and documents, works order changes and supplier, shipment and document exceptions under your rules, takes the next step within limits your team sets, and shows your team the decisions that need a person.",
       "example": "See the workflows",
       "scaleLabel": "Built for teams moving",
       "scale": [
         {
-          "label": "Volume handled",
-          "value": "5,000+",
-          "note": "containers a year"
+          "label": "Workflows built",
+          "value": "12",
+          "note": "each one described on this site"
         },
         {
-          "label": "Trade flow run",
-          "value": "$700M+",
-          "note": "in trade a year"
+          "label": "Systems they work with",
+          "value": "6",
+          "note": "Gmail, Outlook, Zoho, Business Central, Google Sheets and Excel"
         }
       ],
       "card": {
@@ -161,7 +161,7 @@
     },
     "buyers": {
       "title": "Optimise your bloated workflows",
-      "lede": "ubik already handles over $1B in shipments and more than 10,000 containers across the globe.",
+      "lede": "Built for importers and exporters who run the day from email, sheets and an ERP.",
       "items": [
         {
           "id": "importers",
@@ -238,8 +238,8 @@
       "live": "This week"
     },
     "workflows": {
-      "title": "What importers and exporters already run on ubik",
-      "lede": "Four workflows running for teams today, each starting from the email, sheet or ERP record you already get",
+      "title": "Built for importers and exporters",
+      "lede": "Each card is an example with invented names and figures.",
       "spineLabel": "How ubik works across your teams",
       "rail": "ubik is working",
       "railFlow": "evidence → memory → action",
@@ -735,7 +735,7 @@
         "illustrative": "Example",
         "systems": [
           "Email",
-          "WhatsApp",
+          "Calendar",
           "ERP",
           "Shared drive",
           "Plant reports",
@@ -822,21 +822,14 @@
             "label": "Draft"
           },
           {
-            "app": "sap",
+            "app": "zoho",
             "label": "Ask"
           }
         ],
         "approved": "Every write logged",
         "drafts": "Agents act",
-        "people": {
-          "before": "12",
-          "after": "2"
-        },
-        "time": {
-          "before": "7 days",
-          "after": "3 hours",
-          "label": "to PO"
-        },
+        "decides": "Decides what is flagged",
+        "cycle": "All 5 steps, on live orders",
         "next": "Add the next workflow"
       },
       "steps": [
@@ -880,7 +873,7 @@
       "items": [
         {
           "q": "What is ubik?",
-          "a": "ubik is a self-improving operating system for food trade that works orders, shipments, documents and supplier updates across email, WhatsApp and your ERP, with one record per shipment."
+          "a": "ubik is an operating system for food trade that works orders, shipments, documents and supplier updates across email and your ERP, with one record per shipment."
         },
         {
           "q": "Who is ubik for?",
@@ -900,7 +893,7 @@
         },
         {
           "q": "Which tools does ubik connect to?",
-          "a": "Gmail, Outlook, WhatsApp, Zoho, Dynamics 365 Business Central and other CRMs through connectors."
+          "a": "Workflows run on Gmail, Outlook, Zoho, Dynamics 365 Business Central, Google Sheets and Excel. From chat, ubik can connect to more apps."
         },
         {
           "q": "How is ubik priced?",
@@ -908,7 +901,7 @@
         },
         {
           "q": "Is ubik SOC 2 certified?",
-          "a": "Not yet: a SOC 2 Type II audit is in progress."
+          "a": "Not yet: a SOC 2 Type I audit is in progress, and no report has been issued."
         },
         {
           "q": "Does ubik have a desktop app?",
@@ -975,7 +968,7 @@
                 "name": "Pricing agent",
                 "agent": true
               },
-              "app": "sap"
+              "app": "zoho"
             },
             {
               "name": "Counter sent",
@@ -999,7 +992,7 @@
                 "name": "Memory agent",
                 "agent": true
               },
-              "app": "sap"
+              "app": "ubik"
             }
           ],
           "app": "outlook",
@@ -1127,7 +1120,7 @@
                 "name": "Memory agent",
                 "agent": true
               },
-              "app": "powerbi"
+              "app": "ubik"
             }
           ],
           "app": "slack",
@@ -1210,7 +1203,7 @@
                 "name": "Supplier agent",
                 "agent": true
               },
-              "app": "whatsapp"
+              "app": "outlook"
             },
             {
               "name": "Customer date found",
@@ -1218,7 +1211,7 @@
                 "name": "Memory agent",
                 "agent": true
               },
-              "app": "odoo"
+              "app": "zoho"
             },
             {
               "name": "Plant pushed",
@@ -1234,7 +1227,7 @@
                 "name": "Tomás Reyes",
                 "role": "Supplier control lead"
               },
-              "app": "whatsapp"
+              "app": "outlook"
             },
             {
               "name": "Learned",
@@ -1242,10 +1235,10 @@
                 "name": "Memory agent",
                 "agent": true
               },
-              "app": "odoo"
+              "app": "ubik"
             }
           ],
-          "app": "whatsapp",
+          "app": "outlook",
           "from": {
             "name": "Tran Van Hieu",
             "role": "Export manager, Mekong Delta Seafood"
@@ -1345,7 +1338,7 @@
                 "name": "Memory agent",
                 "agent": true
               },
-              "app": "sap"
+              "app": "zoho"
             },
             {
               "name": "Buyer told",
@@ -1369,7 +1362,7 @@
                 "name": "Memory agent",
                 "agent": true
               },
-              "app": "powerbi"
+              "app": "ubik"
             }
           ],
           "app": "cma",
@@ -1643,7 +1636,7 @@
                 "name": "Memory agent",
                 "agent": true
               },
-              "app": "sap"
+              "app": "ubik"
             }
           ],
           "app": "outlook",
@@ -1681,7 +1674,7 @@
             ],
             "icons": [
               "pdf",
-              "sap"
+              "zoho"
             ],
             "rows": [
               {
@@ -1776,7 +1769,7 @@
                 "name": "Memory agent",
                 "agent": true
               },
-              "app": "bc"
+              "app": "ubik"
             }
           ],
           "app": "outlook",
@@ -1892,7 +1885,7 @@
                 "name": "Yard agent",
                 "agent": true
               },
-              "app": "whatsapp"
+              "app": "outlook"
             },
             {
               "name": "Rule suggested",
@@ -1900,7 +1893,7 @@
                 "name": "Priya Nair",
                 "role": "Logistics lead"
               },
-              "app": "whatsapp"
+              "app": "outlook"
             },
             {
               "name": "Learned",
@@ -1908,7 +1901,7 @@
                 "name": "Memory agent",
                 "agent": true
               },
-              "app": "powerbi"
+              "app": "ubik"
             }
           ],
           "app": "outlook",
@@ -2042,7 +2035,7 @@
                 "name": "Memory agent",
                 "agent": true
               },
-              "app": "powerbi"
+              "app": "ubik"
             }
           ],
           "app": "outlook",
@@ -2136,7 +2129,7 @@
     "lede": "We route each step to the frontier model that can do it and pay for the tokens, so your bill reads the same in a quiet week and a full one.",
     "teammate": {
       "connectors": "Connectors",
-      "connectorsMore": "and 100+ more · MCP, API and CLI coming soon"
+      "connectorsMore": "and more apps from chat · MCP, API and CLI coming soon"
     },
     "enterprise": {
       "name": "Enterprise",
@@ -2184,7 +2177,7 @@
         {
           "q": "What does a workflow include?",
           "a": [
-            "The full workspace for your whole team: the mobile app for the floor, email and WhatsApp intake, organisational memory, connectors for your ERP, CRM and 100+ apps, and an audit trail on every change."
+            "The full workspace for your whole team: the mobile app for the floor, email intake, organisational memory, connectors for your inbox, sheets and ERP, and an audit trail on every change."
           ]
         },
         {
@@ -2214,13 +2207,13 @@
         {
           "q": "What data goes to AI models?",
           "a": [
-            "Only what a step needs to plan or draft. Supplier pricing, margins, customer names and credentials stay in ubik's own context layer, and your data never trains third-party models."
+            "Only what a step needs to read, plan or draft. The models come from outside vendors, named on our subprocessors page, and your data never trains third-party models."
           ]
         },
         {
-          "q": "How are credentials and files protected?",
+          "q": "How are files protected?",
           "a": [
-            "Credentials stay on your device and files are encrypted. Every change is logged, and a SOC 2 Type II audit is in progress."
+            "Files are encrypted at rest and in transit, and every change is logged. A SOC 2 Type I audit is in progress, and no report has been issued."
           ]
         }
       ]
@@ -2232,9 +2225,9 @@
       "cta": "Request demo",
       "features": [
         "Define the outcomes, goals and metrics ubik owns",
-        "Runs on our cloud, your servers or local inference, or a mix of them",
+        "Hosted and run by us, with no servers for you to manage",
         "Your best people govern the agent loops, not build, operate or maintain them",
-        "No predatory pricing or vendor lock-in: migrate in one click"
+        "No lock-in: your ERP stays the system of record"
       ]
     }
   },
@@ -2419,8 +2412,8 @@
       ]
     },
     "seo": {
-      "title": "How ubik works | Self-improving operating system for food trade",
-      "description": "How ubik reads your inbox, WhatsApp, ERP and documents, flags what changed, and takes the next step within limits your team sets."
+      "title": "How ubik works | Operating system for food trade",
+      "description": "How ubik reads your inbox, ERP and documents, flags what changed, and takes the next step within limits your team sets."
     },
     "eyebrow": "Platform",
     "title": "How ubik works",
@@ -2435,7 +2428,7 @@
       "items": [
         {
           "label": "Reads",
-          "copy": "Approved inboxes, WhatsApp, folders, files and ERP or CRM records, scoped to the workflow."
+          "copy": "Approved inboxes, folders, files and ERP or CRM records, scoped to the workflow."
         },
         {
           "label": "Drafts",
@@ -2569,10 +2562,10 @@
   "workflows": {
     "seo": {
       "title": "Workflows | ubik, the operating system for food trade",
-      "description": "Supplier updates, document verification, export shipments, replenishment, production and packaging: the workflows ubik runs for food importers and exporters today."
+      "description": "Supplier updates, document verification, export shipments, replenishment, production and packaging: the workflows ubik has built for food importers and exporters."
     },
     "eyebrow": "Workflows",
-    "title": "Workflows that run in the product today",
+    "title": "Workflows we have built",
     "lede": "Each one starts from the email, sheet or ERP record your team already gets, and ends with the next step done, or flagged to a person when it needs one.",
     "labels": {
       "all": "All workflows",
@@ -2674,7 +2667,7 @@
           },
           {
             "q": "Which systems does it work with?",
-            "a": "Zoho, Gmail and Excel today, and Outlook, Google Sheets, NetSuite, Odoo, QuickBooks and WhatsApp through ubik's connectors."
+            "a": "Zoho, Gmail and Excel today. From chat, ubik can also reach Outlook, Google Sheets and other apps."
           }
         ]
       },
@@ -3363,10 +3356,10 @@
       },
       {
         "title": "The month",
-        "copy": "ubik runs it end to end on your inbox, WhatsApp and files. You keep it if it worked."
+        "copy": "ubik runs it end to end on your inbox, files and ERP. You keep it if it worked."
       }
     ],
-    "proof": "Over $1B in shipments and 10,000+ containers handled across the globe.",
+    "proof": "Twelve workflows built for food importers and exporters.",
     "bookTitle": "Pick a time",
     "bookFallback": "Calendar not loading? Open it in a new tab",
     "privacy": "Booking shares your name and email with us through Google Calendar.",
@@ -3398,7 +3391,7 @@
       "description": "Ordering apps, food ERPs and AI agents compared in plain words: what each does, how it connects to your ERP and how long set-up takes."
     },
     "title": "Food trade software, side by side",
-    "answer": "Ordering apps take orders. ERPs keep your stock and invoices. AI agents read messages and enter orders. ubik is a self-improving operating system for food trade. It chases suppliers, tracks shipments and checks documents. We didn't rank anything.",
+    "answer": "Ordering apps take orders. ERPs keep your stock and invoices. AI agents read messages and enter orders. ubik is an operating system for food trade. It chases suppliers, tracks shipments and checks documents. We didn't rank anything.",
     "updated": "Details come from each company's own website, checked 21 Dec 2026.",
     "pick": {
       "title": "Which job do you need done?",
@@ -3624,7 +3617,7 @@
     "fit": {
       "id": "fit",
       "title": "Where ubik fits",
-      "intro": "Built for the buying and shipping side. It reads your email, WhatsApp and files, spots what has gone wrong with a supplier, shipment or document, and takes the next step within limits your team sets. You keep your ERP.",
+      "intro": "Built for the buying and shipping side. It reads your email, files and ERP, spots what has gone wrong with a supplier, shipment or document, and takes the next step within limits your team sets. You keep your ERP.",
       "priceLine": "Priced per workflow. No limit on users or usage. Your first workflow is free for 30 days.",
       "ctaLead": "See how it works",
       "workflows": "See the workflows",

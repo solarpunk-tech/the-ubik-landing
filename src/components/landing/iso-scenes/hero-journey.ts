@@ -509,19 +509,19 @@ export interface Callout {
 }
 
 const ORIGIN_APPS: Record<Origin, string[]> = {
-  shrimp: ["whatsapp.com", "zoho.com"],
-  farm: ["whatsapp.com", "sap.com"],
-  pharma: ["sap.com", "veeva.com"],
+  shrimp: ["outlook.com", "zoho.com"],
+  farm: ["gmail.com", "zoho.com"],
+  pharma: ["outlook.com", "dynamics.microsoft.com"],
   packaging: ["gmail.com", "zoho.com"]
 };
 
 export const calloutsFor = (origin: Origin): Callout[] => [
   { id: "origin", from: 0.6, to: 4.8, point: [34, 24, 4], apps: ORIGIN_APPS[origin], key: `origin.${origin}` },
-  { id: "line", from: 3.2, to: 7.6, point: [118, 30, 30], apps: ["gmail.com", "sap.com"], key: "line" },
+  { id: "line", from: 3.2, to: 7.6, point: [118, 30, 30], apps: ["gmail.com", "zoho.com"], key: "line" },
   { id: "booking", from: 8.4, to: 12.2, point: [334, 43, 12], apps: ["maersk.com", "gmail.com"], key: "booking" },
-  { id: "ship", from: 12.6, to: 17.2, point: [400, 42, 26], apps: ["whatsapp.com", "gmail.com"], key: "ship" },
+  { id: "ship", from: 12.6, to: 17.2, point: [400, 42, 26], apps: ["outlook.com", "gmail.com"], key: "ship" },
   { id: "customs", from: 20.0, to: 24.0, point: [512, 42, 28], apps: ["dhl.com", "gmail.com"], key: "customs" },
-  { id: "delivered", from: 25.2, to: 29.4, point: [650, 38, 22], apps: ["zoho.com", "sap.com"], key: "delivered" }
+  { id: "delivered", from: 25.2, to: 29.4, point: [650, 38, 22], apps: ["zoho.com", "outlook.com"], key: "delivered" }
 ];
 
 export const calloutPx = (c: Callout) => at(c.point);
